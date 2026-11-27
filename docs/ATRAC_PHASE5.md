@@ -1,6 +1,6 @@
 # Investigação ATRAC — fase 5
 
-O runtime Nakagawa recusou um pacote de 1120 bytes cujo endereço guest estava alinhado a 16 bytes. A sequência completa não foi encontrada literalmente na ISO; ela pode ter sido transformada pelo carregador do jogo, e a ausência não demonstra corrupção. Os bytes, hash, metadados e relatórios de captura permanecem privados.
+O runtime Nakagawa recusou um pacote de 1120 bytes; o endereço guest registrado como `src` estava alinhado a 16 bytes. Na rota de streaming esse endereço é diagnóstico: o decoder recebe uma cópia da FIFO host, portanto o alinhamento registrado não prova a origem física dos bytes. A sequência completa não foi encontrada literalmente na ISO; ela pode ter sido transformada pelo carregador do jogo, e a ausência não demonstra corrupção. Os bytes, hash, metadados e relatórios de captura permanecem privados.
 
 Busca adicional local encontrou uma ocorrência do prefixo de 64 bytes na ISO. Comparado aos 1120 bytes contíguos a partir dessa ocorrência, o pacote capturado coincide nos primeiros 456 bytes e diverge a partir daí. Isso sugere investigar montagem descontínua ou transformação dos dados; não demonstra, por si só, corrupção nem a identidade do frame esperado pelo PPSSPP. Offset e hashes estão no relatório privado.
 

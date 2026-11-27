@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "b74a645",
+  "last_checkpoint_before_snapshot": "c77df3a",
   "phase": "continuous-development",
-  "current_task": "captura diagnóstica ATRAC e comparação PPSSPP",
+  "current_task": "instrumentar janela circular ATRAC e capturar referência PPSSPP",
   "last_relevant_command": "inspecionar atrac3plus.c e logs/run-extended-phase4.log",
-  "last_result": "captura ATRAC de 1120 bytes combina dois trechos ISO; candidato contíguo decodifica 2048 amostras; pacote PPSSPP não capturado",
+  "last_result": "janela FIFO interna copia bytes guest; origem dos fragmentos ainda não estabelecida",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -25,8 +25,10 @@
     "runtime Switch ainda contém Ben10 e interpretadores",
     "hardware não validado"
   ],
-  "active_processes": [],
-  "next_action": "instrumentar montagem guest e capturar pacote correspondente no PPSSPP; verificar wrap e estado do stream",
+  "active_processes": [
+    "agentes investigam montagem ATRAC, oráculo PPSSPP e testes VFPU em áreas isoladas"
+  ],
+  "next_action": "coletar eventos seletivos da janela ATRAC e comparar com captura PPSSPP antes de modificar semântica",
   "artifacts": [
     "original/private/phase5-atrac/",
     "logs/run-phase5-start.log",
