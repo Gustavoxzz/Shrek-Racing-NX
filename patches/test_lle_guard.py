@@ -22,9 +22,9 @@ static void sr_oor(uint32_t a,uint32_t v,int w){(void)a;(void)v;(void)w;err++;}
 static void sr_unimplemented(uint32_t p,const char*m){(void)p;(void)m;err++;}
 static int sr_cpu_guard_access(CpuState*s,uint32_t a,unsigned width,int store,uint32_t pc,uint32_t branch,unsigned delay){
   guard_calls++; if(width!=16 || store!=STORE || pc!=0x1234 || branch!=BRANCH || delay!=DELAY)err++;
-  if((a&15) || a>48){s->pc=0x80000180;return 1;} return 0;}
+  if((a&15) || a>=0x80000000u){s->pc=0x80000180;return 1;} return 0;}
 static void generated(CpuState*s){ LINE }
-int main(void){for(unsigned a=0;a<=65;a++){CpuState s;memset(&s,0,sizeof(s));for(int i=0;i<64;i++)mem[i]=(unsigned char)(i+1);for(int i=0;i<4;i++)s.vi[i]=0x12345678+i;unsigned char old[64];memcpy(old,mem,64);s.r[4]=a;s.pc=0x9999;ends=guard_calls=err=0;generated(&s);if(guard_calls!=1||err)return 1;if((a&15)||a>48){if(ends!=1||s.pc!=0x80000180||memcmp(old,mem,64))return 2;for(int i=0;i<4;i++)if(s.vi[i]!=0x12345678u+(unsigned)i)return 3;}else{if(s.pc!=0x9999)return 4;for(int i=0;i<4;i++){uint32_t expected;memcpy(&expected,old+a+4*i,4);if(STORE){uint32_t v;memcpy(&v,mem+a+4*i,4);if(v!=0x12345678u+(unsigned)i)return 5;}else if(s.vi[i]!=expected)return 6;}}}return 0;}
+int main(void){for(unsigned k=0;k<70;k++){unsigned a=k<66?k:(0xfffffffcu+k-66);CpuState s;memset(&s,0,sizeof(s));for(int i=0;i<64;i++)mem[i]=(unsigned char)(i+1);for(int i=0;i<4;i++)s.vi[i]=0x12345678+i;unsigned char old[64];memcpy(old,mem,64);s.r[4]=a;s.pc=0x9999;ends=guard_calls=err=0;generated(&s);if(guard_calls!=1)return 1;if((a&15)||a>=0x80000000u){if(err||ends!=1||s.pc!=0x80000180||memcmp(old,mem,64))return 2;for(int i=0;i<4;i++)if(s.vi[i]!=0x12345678u+(unsigned)i)return 3;}else if(a>48){if(err!=2||ends!=1||s.pc!=0x1234||memcmp(old,mem,64))return 7;for(int i=0;i<4;i++)if(s.vi[i]!=0x12345678u+(unsigned)i)return 8;}else{if(err||s.pc!=0x9999)return 4;for(int i=0;i<4;i++){uint32_t expected;memcpy(&expected,old+a+4*i,4);if(STORE){uint32_t v;memcpy(&v,mem+a+4*i,4);if(v!=0x12345678u+(unsigned)i)return 5;}else if(s.vi[i]!=expected)return 6;}}}return 0;}
 '''.replace('LINE',line).replace('STORE',str(int(store))).replace('BRANCH',hex(delay or 0)).replace('DELAY',str(int(delay is not None)))
         with tempfile.TemporaryDirectory() as d:
             src=pathlib.Path(d)/'test.c'; exe=pathlib.Path(d)/'test'; src.write_text(c)
