@@ -1,12 +1,11 @@
 {
-  "last_checkpoint_before_snapshot": "927af02",
+  "last_checkpoint_before_snapshot": "7f688f6",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "original/private/phase6-trace/run-phase7-live-control.sh <ISO local>",
-  "last_result": "matriz VFPU de 256 casos alinhados e cpu-lle-selftest aprovados; ensaio de corrida segue ativo na abertura",
+  "last_result": "corrida offscreen respondeu a aceleração e direção sintéticas; obstáculos e volta 1/3; máscara zerada",
   "changed_files": [
-    "patches/vfpu-lle-differential-phase7.patch",
-    "docs/STRICT_AOT_PHASE7.md",
+    "docs/RUNTIME_PHASE7.md",
     "docs/RESUME.md",
     "docs/EXECUTION_STATE.json"
   ],
@@ -51,16 +50,16 @@
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
   ],
   "blockers": [
-    "direção e corrida completa não validadas",
-    "áudio real e controles humanos não validados",
-    "patch de refill experimental requer regressões de sobrescrita e sincronização",
+    "corrida completa e tela de resultados não validadas",
+    "áudio real ouvido e controles humanos não validados",
+    "refill ATRAC experimental ainda requer validação integral de concorrência e reuso",
     "backend Switch e strict-AOT pendentes",
     "validação física no Switch pendente"
   ],
   "active_processes": [
     "ensaio offscreen de controle ajustável: original/private/phase6-trace/run-phase7-live-control.log"
   ],
-  "next_action": "ao alcançar corrida, inspecionar capturas e ajustar live-pad.txt atomicamente; confirmar direção, voltas e resultados",
+  "next_action": "verificar processo e imagens atuais; continuar controle e tentar concluir corrida sem supor fidelidade física",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
