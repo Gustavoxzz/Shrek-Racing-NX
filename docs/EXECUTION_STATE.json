@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "dd26321",
+  "last_checkpoint_before_snapshot": "5a52f23",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "original/private/phase6-trace/run-live-drive.sh <ISO local>",
-  "last_result": "Windows com dois patches: janela Vulkan e WASAPI inicializados, exit 0 em 900 vblanks; underruns; direção desktop em análise",
+  "last_result": "auditoria conservadora rejeitou ELF Switch: 5670 linhas de fallback e cinco símbolos conhecidos; nove testes públicos passaram",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -38,7 +38,9 @@
     "link ELF/NRO Switch experimental e inspeção estrutural",
     "refill parcial, sobrescrita e reconfiguração com ASan/UBSan nas duas bases",
     "build Windows incremental reproduzido com dois patches",
-    "smoke Windows Vulkan/WASAPI exit 0 em 900 vblanks"
+    "smoke Windows Vulkan/WASAPI exit 0 em 900 vblanks",
+    "nove testes públicos incluindo verificador strict-AOT",
+    "verificador rejeitou o ELF Switch transitório como esperado"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -51,9 +53,9 @@
     "validação física no Switch pendente"
   ],
   "active_processes": [
-    "ensaio de aceleração e direção: original/private/phase6-trace/run-phase7-steer.log"
+    "ensaio de direção desktop: original/private/phase6-trace/run-phase7-steer.log"
   ],
-  "next_action": "comparar trajetórias e progressão na corrida; verificar áudio audível, controles humanos e estabilidade",
+  "next_action": "verificar resultado da direção e corrida; eliminar fallbacks VFPU com testes diferenciais e auditar destinos em runtime",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -71,6 +73,8 @@
     "original/private/phase7-switch/",
     "tools/build-windows-phase7.ps1",
     "original/private/phase7-windows/",
-    "original/private/phase7-windows-build/"
+    "original/private/phase7-windows-build/",
+    "tools/check_strict_aot.py",
+    "original/private/phase7-switch/strict-aot-audit.txt"
   ]
 }

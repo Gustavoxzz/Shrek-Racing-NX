@@ -2,6 +2,8 @@
 
 ## Fase 7 — ensaio de aceleração recuperado
 
+- Verificação conservadora de strict-AOT rejeitou corretamente o ELF Switch experimental: cinco símbolos conhecidos de interpretação e 5670 linhas de fallback no código gerado. Nove testes públicos passaram; a ferramenta não prova cobertura dinâmica nem ausência de caminhos desconhecidos. Ver `STRICT_AOT_PHASE7.md`.
+
 - Windows: linkagem incremental separada com os dois patches e script reproduzível; smoke com janela Vulkan e áudio padrão WASAPI terminou código 0 aos 900 vblanks. Houve underruns; áudio audível, corrida e controles humanos não foram validados. Ver `RUNTIME_PHASE7.md`.
 
 - As correções ATRAC foram adaptadas à base Switch isolada; regressão sintética passou e o ELF/NRO diagnóstico ligou. O ELF contém interpretadores e não foi testado em hardware; ver `SWITCH_PHASE7.md`.
