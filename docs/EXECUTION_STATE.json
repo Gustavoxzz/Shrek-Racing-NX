@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "411c735",
+  "last_checkpoint_before_snapshot": "35adaf7",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
-  "last_relevant_command": "cmake --build /var/tmp/shrek-oracle-fresh/build-oracle --target PPSSPPHeadless -j 2 com includes locais",
-  "last_result": "dois pacotes Nakagawa iguais; instrumentação e scripts PPSSPP preparados, compilação ainda em andamento",
+  "last_relevant_command": "original/private/phase6-trace/run-oracle.sh <ISO local>",
+  "last_result": "PPSSPPHeadless instrumentado compilado com exit 0; execução de captura em andamento",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -13,7 +13,8 @@
     "native-core-tests exit 0 com skips",
     "smokes Windows e WSL controlados",
     "teste isolado videorec",
-    "sintaxe dos scripts privados de captura e comparação"
+    "sintaxe dos scripts privados de captura e comparação",
+    "PPSSPPHeadless instrumentado compilou com exit 0"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -26,9 +27,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "build PPSSPPHeadless isolado no WSL Ubuntu; verificar /var/tmp/shrek-oracle-build-3.log"
+    "PPSSPPHeadless com timeout de 360 segundos; verificar processo e original/private/phase6-trace/ppsspp-run.log"
   ],
-  "next_action": "verificar build; executar original/private/phase6-trace/run-oracle.sh com ISO local; correlacionar streams e comparar pacotes",
+  "next_action": "aguardar execução limitada; verificar capturas, resultados e identidade do stream no log, comparar os pacotes",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
