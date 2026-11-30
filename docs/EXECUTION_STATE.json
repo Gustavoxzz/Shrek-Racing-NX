@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "febd154",
+  "last_checkpoint_before_snapshot": "03fb00a",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
-  "last_relevant_command": "cmake --build /var/tmp/shrek-oracle-fresh/build-oracle --target PPSSPPHeadless -j 2",
-  "last_result": "rastreio local associa prefixo ao fim do anel e sufixo à posição 456; não confirma corrupção",
+  "last_relevant_command": "C_INCLUDE_PATH=/var/tmp/shrek-oracle-deps/sysroot/usr/include CPLUS_INCLUDE_PATH=/var/tmp/shrek-oracle-deps/sysroot/usr/include cmake --build /var/tmp/shrek-oracle-fresh/build-oracle --target PPSSPPHeadless -j 2",
+  "last_result": "capturas repetidas Nakagawa idênticas; build PPSSPP retomado com cabeçalho GLU extraído localmente",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -25,7 +25,7 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "build PPSSPPHeadless isolado no WSL Ubuntu; verificar estado e /var/tmp/shrek-oracle-build.log"
+    "build PPSSPPHeadless isolado no WSL Ubuntu; verificar /var/tmp/shrek-oracle-build-2.log e processos"
   ],
   "next_action": "verificar build, executar PPSSPP instrumentado com ISO local e correlacionar frames por stream e amostra antes de comparar",
   "artifacts": [
@@ -33,6 +33,7 @@
     "original/private/phase5-atrac/",
     "/var/tmp/shrek-oracle-fresh",
     "/var/tmp/shrek-oracle-build.log",
-    "patches/switch-shrek-diagnostic-experimental.patch"
+    "patches/switch-shrek-diagnostic-experimental.patch",
+    "/var/tmp/shrek-oracle-deps"
   ]
 }
