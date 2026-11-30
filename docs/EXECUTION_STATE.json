@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "af0c66b",
+  "last_checkpoint_before_snapshot": "5f2cb81",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "cmake -S /var/tmp/shrek-oracle-fresh -B /var/tmp/shrek-oracle-fresh/build-oracle -DUSE_FFMPEG=ON -DUSE_SYSTEM_FFMPEG=OFF",
-  "last_result": "ensaio sem FFmpeg interrompido após descobrir limitação; zero capturas; nova configuração e build integrado em andamento",
+  "last_result": "PPSSPP sem FFmpeg gerou zero capturas; build corrigido em andamento; binário isolado de rastreio do anel compilou e iniciou",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -15,7 +15,8 @@
     "teste isolado videorec",
     "sintaxe dos scripts privados de captura e comparação",
     "PPSSPPHeadless instrumentado compilou com exit 0",
-    "compilação e link PPSSPP com ambos os caminhos ATRAC instrumentados"
+    "compilação e link PPSSPP com ambos os caminhos ATRAC instrumentados",
+    "objeto e link do binário isolado de rastreio ATRAC"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -28,9 +29,10 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "configuração e build PPSSPP com FFmpeg integrado; verificar /var/tmp/shrek-oracle-ffmpeg-config.log e /var/tmp/shrek-oracle-ffmpeg-build.log"
+    "build PPSSPP com FFmpeg integrado: /var/tmp/shrek-oracle-ffmpeg-build.log",
+    "rastreio ATRAC Nakagawa com timeout de 200 s: original/private/phase6-trace/run-events.log"
   ],
-  "next_action": "verificar configuração e build com FFmpeg; executar run-oracle.sh com ISO local e comparar eventos e pacotes",
+  "next_action": "coletar eventos de get/add e validar offsets; verificar build com FFmpeg e executar captura diferencial",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
