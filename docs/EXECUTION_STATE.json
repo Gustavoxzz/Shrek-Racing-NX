@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "c4adb45",
+  "last_checkpoint_before_snapshot": "690d7b4",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-oracle.sh <ISO local>",
-  "last_result": "primeira execução PPSSPP ainda ativa sem eventos; fonte Atrac2 instrumentada e objeto compilado, falta relinkar",
+  "last_result": "primeira execução PPSSPP terminou por timeout interno com zero capturas no caminho antigo; ambos os caminhos foram instrumentados e relinkados",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -14,7 +14,8 @@
     "smokes Windows e WSL controlados",
     "teste isolado videorec",
     "sintaxe dos scripts privados de captura e comparação",
-    "PPSSPPHeadless instrumentado compilou com exit 0"
+    "PPSSPPHeadless instrumentado compilou com exit 0",
+    "compilação e link PPSSPP com ambos os caminhos ATRAC instrumentados"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -27,9 +28,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "PPSSPPHeadless primeira instrumentação com timeout, verificar original/private/phase6-trace/ppsspp-run.log"
+    "segunda execução PPSSPPHeadless com logs e timeout; verificar original/private/phase6-trace/ppsspp-run.log"
   ],
-  "next_action": "aguardar primeira execução; relinkar PPSSPP com objeto Atrac2 e executar novamente com logs; correlacionar stream e comparar pacotes",
+  "next_action": "aguardar segunda execução; verificar capturas, resultados e identidade do stream no log, comparar os pacotes",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
