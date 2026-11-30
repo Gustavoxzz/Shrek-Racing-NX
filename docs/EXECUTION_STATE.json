@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "840395f",
+  "last_checkpoint_before_snapshot": "356b6a4",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "Start-Process shrek.exe --image build/shrek-win4/shrek_image.bin 0x08804000 0x08804678 none none --gui",
-  "last_result": "janela Windows Vulkan aberta, áudio WASAPI inicializado e roteiro inicial carregado",
+  "last_result": "ensaio Windows mostrou abertura, Vulkan e WASAPI; quit_requested encerrou antes da corrida, origem desconhecida",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -53,10 +53,8 @@
     "backend Switch e strict-AOT pendentes",
     "validação física no Switch pendente"
   ],
-  "active_processes": [
-    "janela Windows interativa: original/private/phase7-windows-interactive/stderr.log; limite 60000 vblanks e 1000 s"
-  ],
-  "next_action": "observar menu e corrida na janela; testar controles disponíveis e verificar se há resultados",
+  "active_processes": [],
+  "next_action": "continuar testes de direção e corrida em ambiente controlado; apurar saída da janela e validar áudio humano sem presumir sua origem",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",

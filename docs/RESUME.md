@@ -27,7 +27,7 @@ A base Switch isolada recebeu `patches/switch-atrac-phase7-experimental.patch`; 
 
 Ensaio `run-phase7-steer.sh` terminou com código 0 aos 50000 vblanks: 65 capturas mostram trajetória visual distinta com direção programada, mas o jogador continua na volta 1/3 próximo de obstáculos. Nenhuma corrida completa ou tela de resultados foi observada. Ver `original/private/phase7-live-steer/` e `original/private/phase6-trace/run-phase7-steer.log`; não aumentar o progresso além de 25%.
 
-Ensaio interativo Windows foi iniciado com os dois patches, janela Vulkan, áudio WASAPI e memstick/fs isolados em `original/private/phase7-windows-interactive/`. Entradas automáticas só atravessam as telas iniciais; o limite é 60000 vblanks/1000 s. Antes de repetir, verificar processo e `stderr.log`; controles humanos e corrida completa ainda não foram validados.
+O ensaio Windows com os dois patches, Vulkan, WASAPI e memstick/fs isolados terminou normalmente após `quit_requested`, com leituras até vblank 13471; a origem do pedido de saída não foi determinada. A abertura foi observada, mas não menu, corrida ou controles humanos no Windows. Ver `original/private/phase7-windows-interactive/stderr.log` e `RUNTIME_PHASE7.md`; conferir processos antes de repetir.
 
 A ferramenta PPSSPP headless usada dispõe de `--press` e `--screenshot-at`; o roteiro e capturas são privados. O ensaio sem FFmpeg foi descartado como comparação audiovisual. `tools/compare_packets.py` compara capturas locais; seus hashes e saídas devem permanecer privados.
 
