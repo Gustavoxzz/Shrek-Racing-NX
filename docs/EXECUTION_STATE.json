@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "8f3b6d7",
+  "last_checkpoint_before_snapshot": "bbe5b79",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-oracle-refill.sh <ISO local>",
-  "last_result": "PPSSPP recebeu frame contíguo e decodificou 2048 amostras; diagnóstico de A2 compilado e em execução",
+  "last_result": "PPSSPP e Nakagawa têm bytes antigos idênticos no Add; PPSSPP lê guest no decode e recebe bytes corretos; A2 não era gravável",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -25,7 +25,8 @@
     "670 frames de outro stream decodificados pelo PPSSPP instrumentado",
     "compilação e link da instrumentação isolada de threads",
     "comparação do mesmo frame no PPSSPP: candidato igual e decoder produziu 2048 amostras",
-    "compilação e link do diagnóstico A2"
+    "compilação e link do diagnóstico A2",
+    "PPSSPP e Nakagawa coincidem no buffer antigo na entrada do Add; PPSSPP decodifica frame atualizado"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -38,10 +39,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "PPSSPP com rastreio de refill: original/private/phase6-trace/ppsspp-refill/ppsspp-run.log",
-    "Nakagawa com rastreio A2: original/private/phase6-trace/run-a2.log"
+    "PPSSPP com snapshots e timeout: original/private/phase6-trace/ppsspp-beforeafter/ppsspp-run.log"
   ],
-  "next_action": "comparar ordem do refill PPSSPP e Nakagawa, avaliar A2, desenvolver teste de concorrência e wrap e então corrigir",
+  "next_action": "implementar em área isolada modelo de leitura guest no consumo com regressões de concorrência, wrap e reuso; validar execução e referência",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
