@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "ebc6eb3",
+  "last_checkpoint_before_snapshot": "6912914",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-live-long.sh <ISO local>",
-  "last_result": "menu principal offscreen respondeu a entrada programada; seleção de tipo de jogo capturada; corrida não validada",
+  "last_result": "menu offscreen navegável; teste nativo confirmou e corrigiu escrita indevida A2 em patch separado",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -30,7 +30,8 @@
     "regressão sintética de refill tardio, wrap e contextos no protótipo",
     "frame anteriormente recusado coincide com PPSSPP e decodifica 2048 amostras no protótipo",
     "hle-thread-selftest upstream isolado com patch, código 0",
-    "menu desktop offscreen e avanço por entrada programada"
+    "menu desktop offscreen e avanço por entrada programada",
+    "hle-thread-selftest com patches de refill e assinatura; sentinela A2 preservada"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -43,9 +44,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "ensaio de corrida com timeout: original/private/phase6-trace/run-live-race.log"
+    "ensaio de corrida: original/private/phase6-trace/run-live-race.log"
   ],
-  "next_action": "avaliar snapshots da seleção e corrida, continuar correções e validar áudio e controles",
+  "next_action": "avaliar seleção e corrida no smoke; validar patches juntos em execução e manter áudio/strict-AOT pendentes",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -55,6 +56,7 @@
     "/var/tmp/shrek-oracle-deps",
     "original/private/phase6-trace/run-oracle.sh",
     "patches/atrac-live-refill-experimental.patch",
-    "original/private/phase6-live-long/"
+    "original/private/phase6-live-long/",
+    "patches/atrac-add-stream-arity.patch"
   ]
 }

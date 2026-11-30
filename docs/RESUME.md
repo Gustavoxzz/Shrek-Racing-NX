@@ -12,7 +12,7 @@ Preparados localmente `original/private/phase6-trace/run-oracle.sh` e `compare-o
 
 Rastreio de preenchimento concluído: 9788 bytes entregues no offset lógico 19660 coincidem integralmente com bytes antigos do offset 456, não com o trecho contíguo esperado; o início candidato tem RIFF/WAVE e tamanho total do stream correspondente. Não há captura PPSSPP equivalente e não se sabe por que o guest manteve ou copiou esses bytes. Resultado e scripts em `original/private/phase6-trace/refill-compare.json` e `compare-refill.py`; o binário isolado capturou a memória imediatamente antes do retorno de GetStreamDataInfo e na entrada de AddStreamData: os dois trechos de 9788 bytes são idênticos. Isso prova ausência de mudança líquida, não ausência de escrita. Conferir `original/private/phase6-trace/run-snapshots.log`, `refill-before.bin`, `refill-after.bin` e investigar o controle e a origem da cópia.
 
-Inspeção de API: PPSSPP define `sceAtracAddStreamData` com dois argumentos; o runtime Nakagawa pode escrever no endereço de A2 após acrescentar os bytes. Verificar com teste sintético de registrador de sentinela e corrigir semanticamente em patch isolado; não há evidência de que essa escrita posterior explique a captura atual.
+Inspeção de API: PPSSPP define `sceAtracAddStreamData` com dois argumentos; o runtime Nakagawa pode escrever no endereço de A2 após acrescentar os bytes. A correção em patch separado e o teste nativo de sentinela foram verificados; não há evidência de que essa escrita posterior explique a captura atual.
 
 Observação adicional de quatro bytes do destino foi executada com `SR_WATCH`, timeout e saída em `original/private/phase6-trace/run-watch.log`. A ferramenta registra stores AOT/interpreter abrangidos pelos helpers; ausência de eventos não exclui escrita por HLE, DMA ou caminho não instrumentado.
 
@@ -39,6 +39,8 @@ Smoke do protótipo alcançou o frame anteriormente recusado: bytes iguais ao PP
 O smoke do protótipo encerrou no limite de 12000 vblanks, com leituras posteriores e sem a recusa anterior nesse intervalo. `hle-thread-selftest` no checkout isolado com o patch retornou 0; há testes negativos e desvios conhecidos no log privado. `run-live-long.sh` executa até 24000 vblanks com entradas programadas e snapshots privados em `original/private/phase6-live-long/`; ver `run-live-long.log` e não inferir menu pela duração.
 
 Marco 25%: menu principal reconhecível e entrada programada avançou à seleção de tipo de jogo no Linux offscreen com protótipo ATRAC; capturas privadas `phase6-live-long/frame_v17121.ppm` e `frame_v18955.ppm`. Áudio real, controles humanos e corrida ainda pendentes. Ensaio mais longo de corrida em `run-live-race.log`, com saída visual privada em `phase6-live-race/`.
+
+Correção independente da assinatura ATRAC em `patches/atrac-add-stream-arity.patch`: teste nativo com A2 apontando para sentinela falhou antes e passou com a remoção da escrita; `hle-thread-selftest` com ambos os patches retornou 0. O ensaio de menu usou somente o patch de refill. A2 não era gravável na falha específica do jogo.
 
 Objetivo: port Switch jogável e strict-AOT, sem interpretação/JIT, com áudio, saves e validação física. Não redistribuir dados originais ou código gerado. Leia AGENTS.md e PROGRESS.md primeiro.
 
