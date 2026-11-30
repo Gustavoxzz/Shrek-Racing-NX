@@ -1,5 +1,10 @@
 # Progresso — 2026-11-26
 
+## Fase 6 — menu desktop experimental
+
+- O binário Linux isolado com o protótipo ATRAC apresentou o menu principal offscreen e aceitou entrada programada, avançando à seleção do tipo de jogo. Capturas privadas `original/private/phase6-live-long/frame_v17121.ppm` e `frame_v18955.ppm`; log `original/private/phase6-trace/run-live-long.log`. A execução abriu o vídeo seguinte e terminou no limite de 24000 vblanks. Áudio real, controles humanos, fidelidade e corrida permanecem pendentes. O indicador editorial passa a 25%; o patch ainda é experimental.
+- O frame ATRAC antes recusado foi comparado com o PPSSPP e decodificado no protótipo; ver `ATRAC_PHASE5.md`. `hle-thread-selftest` com o patch no checkout isolado retornou 0, com testes negativos e desvios conhecidos documentados no log privado.
+
 ## Fase 5 — em andamento
 
 - Referências públicas fixadas e script de preparação idempotente testado; os três checkouts locais coincidem com os SHAs. Ver MIGRATION.md.

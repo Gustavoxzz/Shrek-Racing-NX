@@ -1,6 +1,8 @@
 # Próximos passos
 
-Fase 5: concluir captura local ATRAC dos dois runtimes e comparar pacote, offset, bitreader e estado após erro; não alterar retorno até evidência. Verificar resultado do ensaio offscreen com pulsos de Start, sem inferir menu a partir do tempo. Integrar apenas adaptações Switch auditadas e testes pertinentes, mantendo diagnósticos distintos de strict-AOT.
+Fase 6: acompanhar `run-live-race.log` e as capturas privadas para verificar seleção e corrida; validar controles humanos e áudio real. Ampliar regressões do protótipo ATRAC, especialmente sobrescrita e sincronização, antes de integrá-lo. Completar strict-AOT e backend Switch sem usar o NRO herdado como produto.
+
+Fase 5 (histórico): captura diferencial ATRAC concluída para o frame investigado; o protótipo decodificou o frame e alcançou o menu em ensaio offscreen. Integrar apenas adaptações Switch auditadas e testes pertinentes, mantendo diagnósticos distintos de strict-AOT.
 
 O candidato contíguo da ISO compartilha 456 bytes iniciais com a captura e decodifica em ensaio offline; a captura falha. Rastrear onde o segundo trecho do buffer guest é montado e comparar com captura real do PPSSPP antes de aplicar qualquer correção ou substituir dados.
 

@@ -38,6 +38,8 @@ Smoke do protótipo alcançou o frame anteriormente recusado: bytes iguais ao PP
 
 O smoke do protótipo encerrou no limite de 12000 vblanks, com leituras posteriores e sem a recusa anterior nesse intervalo. `hle-thread-selftest` no checkout isolado com o patch retornou 0; há testes negativos e desvios conhecidos no log privado. `run-live-long.sh` executa até 24000 vblanks com entradas programadas e snapshots privados em `original/private/phase6-live-long/`; ver `run-live-long.log` e não inferir menu pela duração.
 
+Marco 25%: menu principal reconhecível e entrada programada avançou à seleção de tipo de jogo no Linux offscreen com protótipo ATRAC; capturas privadas `phase6-live-long/frame_v17121.ppm` e `frame_v18955.ppm`. Áudio real, controles humanos e corrida ainda pendentes. Ensaio mais longo de corrida em `run-live-race.log`, com saída visual privada em `phase6-live-race/`.
+
 Objetivo: port Switch jogável e strict-AOT, sem interpretação/JIT, com áudio, saves e validação física. Não redistribuir dados originais ou código gerado. Leia AGENTS.md e PROGRESS.md primeiro.
 
 Estado: desktop Linux e Windows experimentais iniciam; primeiro framebuffer offscreen mostra logotipo; menu não validado. Link Switch experimental inclui configurações Ben10 e interpretação, não instalar. Base 0x08804000, entrada 0x08804678 e GP 0x08a6ea80 observados no PPSSPP. Nakagawa adba2471bb9963f24533b7422a5e9119bd4c7116; Ben10 a2a30be95d7cfc7cdf66e906093a24efe1f992de e base 70b1d3f83bd2ac445d1a76d6fb05b0bbbbdc5bfa. Testes nativos retornaram 0 com skips; ver RUNTIME_PHASE4.md. Não tratar teste de exemplo ou link como gameplay.

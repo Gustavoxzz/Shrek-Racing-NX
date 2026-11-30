@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "3f93176",
+  "last_checkpoint_before_snapshot": "ebc6eb3",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-live-long.sh <ISO local>",
-  "last_result": "teste nativo existente passou com protótipo; regressão separada para argumento A2 está em execução",
+  "last_result": "menu principal offscreen respondeu a entrada programada; seleção de tipo de jogo capturada; corrida não validada",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -29,7 +29,8 @@
     "PPSSPP e Nakagawa coincidem no buffer antigo na entrada do Add; PPSSPP decodifica frame atualizado",
     "regressão sintética de refill tardio, wrap e contextos no protótipo",
     "frame anteriormente recusado coincide com PPSSPP e decodifica 2048 amostras no protótipo",
-    "hle-thread-selftest upstream isolado com patch, código 0"
+    "hle-thread-selftest upstream isolado com patch, código 0",
+    "menu desktop offscreen e avanço por entrada programada"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -42,10 +43,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "smoke prolongado com capturas e entradas: original/private/phase6-trace/run-live-long.log",
-    "regressão A2 no checkout isolado: /var/tmp/shrek-atrac-a2-baseline.log"
+    "ensaio de corrida com timeout: original/private/phase6-trace/run-live-race.log"
   ],
-  "next_action": "coletar resultado do teste de A2 e capturas do smoke; corrigir interface isoladamente se a regressão confirmar",
+  "next_action": "avaliar snapshots da seleção e corrida, continuar correções e validar áudio e controles",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -54,6 +54,7 @@
     "patches/switch-shrek-diagnostic-experimental.patch",
     "/var/tmp/shrek-oracle-deps",
     "original/private/phase6-trace/run-oracle.sh",
-    "patches/atrac-live-refill-experimental.patch"
+    "patches/atrac-live-refill-experimental.patch",
+    "original/private/phase6-live-long/"
   ]
 }

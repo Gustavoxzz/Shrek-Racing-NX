@@ -26,9 +26,9 @@
 
 ## 🏁 Port Development Tracker
 
-[![Progresso estimado do desenvolvimento: 20% — primeiro frame desktop](docs/assets/port-progress.svg)](#-progresso)
+[![Progresso estimado do desenvolvimento: 25% — menu principal desktop](docs/assets/port-progress.svg)](#-progresso)
 
-**20% do desenvolvimento geral · 0% de gameplay validado no Switch físico**
+**25% do desenvolvimento geral · 0% de gameplay validado no Switch físico**
 
 </div>
 
@@ -86,11 +86,11 @@ Leia mais em [Arquitetura](docs/ARCHITECTURE.md) e [Matriz de compatibilidade](d
 | Runtime desktop Linux/WSL | 🟡 | Inicialização e execução headless experimental |
 | Runtime Windows x86-64 | 🟡 | Build ligado e smoke test com áudio/vídeo dummy |
 | Primeiro framebuffer | 🟡 | Logotipo capturado offscreen em 480×272; fidelidade pendente |
-| Reprodução das introduções | 🟡 | Sequência de arquivos de vídeo percorrida; menu não confirmado |
+| Reprodução das introduções | 🟡 | Introduções percorridas; menu alcançado offscreen |
 | ELF/NRO para Switch | 🟡 | Link experimental; não validado para instalação |
 | VFPU strict-AOT | 🟡 | Protótipo isolado para `lv.q` / `sv.q`, sem integração final |
-| Áudio ATRAC3+ | 🟠 | Lacuna no decoder em investigação |
-| Menu e primeira corrida | ⚪ | Ainda não validados |
+| Áudio ATRAC3+ | 🟡 | Refill corrigido em protótipo; áudio real ainda não validado |
+| Menu e primeira corrida | 🟡 | Menu navegável com entradas programadas; corrida pendente |
 | Switch físico, saves e desempenho | ⚪ | Testes pendentes |
 
 🟢 Evidência técnica obtida para o escopo indicado · 🟡 Parcial/experimental · 🟠 Bloqueio em investigação · ⚪ Pendente
@@ -109,13 +109,13 @@ Inspirado na [metodologia do PortWatch VI](https://portwatch-vi.xyz/#method), es
 | Ambiente, análise inicial e geração de código | 5% | ✅ Evidência obtida |
 | Executável desktop inicia e executa código do jogo | 10% | ✅ Evidência obtida |
 | Primeiro framebuffer com conteúdo reconhecível no desktop | **20%** | ✅ Evidência obtida |
-| Menu principal reconhecível no desktop | 25% | ⬜ Pendente |
+| Menu principal reconhecível no desktop | **25%** | ✅ Evidência offscreen com protótipo |
 | Primeira corrida completa e controlável no desktop | 30% | ⬜ Pendente |
 | Inicialização do jogo no Switch físico | 35% | ⬜ Pendente |
 | Menu funcional no Switch físico | 40% | ⬜ Pendente |
 | Primeira corrida completa e controlável no Switch físico, com strict-AOT auditado | 50% | ⬜ Pendente |
 
-Os marcos são cumulativos: atingir uma linha já inclui os pontos anteriores. Marcos incompletos não aumentam a pontuação. O primeiro frame atual é uma captura offscreen experimental, com fidelidade visual não validada.
+Os marcos são cumulativos: atingir uma linha já inclui os pontos anteriores. Marcos incompletos não aumentam a pontuação. O menu foi alcançado offscreen com o patch ATRAC experimental e respondeu a entradas programadas; áudio real e fidelidade visual continuam pendentes.
 
 #### Etapa 2 — Do port jogável ao port completo (50 pontos adicionais)
 
@@ -126,7 +126,7 @@ Os marcos são cumulativos: atingir uma linha já inclui os pontos anteriores. M
 | Desempenho | 10 | Meta de desempenho definida e verificada em hardware real |
 | Estabilidade e acabamento | 10 | Sessões prolongadas, controles, saves, instalação reproduzível e ausência de falhas impeditivas |
 
-As dimensões adicionais só pontuam depois do marco jogável strict-AOT (50%). Cada dimensão receberá uma pontuação proporcional baseada em critérios e testes documentados. **Pontuação atual: 20 + 0 = 20%.**
+As dimensões adicionais só pontuam depois do marco jogável strict-AOT (50%). Cada dimensão receberá uma pontuação proporcional baseada em critérios e testes documentados. **Pontuação atual: 25 + 0 = 25%.**
 
 A escala e o gráfico são atualizados manualmente quando novas evidências são registradas. Os números podem ser revistos se uma evidência for invalidada. A referência atual é [Retomada](docs/RESUME.md) e [Progresso](docs/PROGRESS.md).
 
@@ -136,7 +136,7 @@ A escala e o gráfico são atualizados manualmente quando novas evidências são
 
 - [ ] Identificar a origem da recusa ATRAC3+ e validar integridade e alinhamento dos frames.
 - [ ] Validar cores, temporização e sincronização audiovisual contra a referência.
-- [ ] Chegar ao menu e completar uma corrida no desktop.
+- [ ] Completar uma corrida no desktop e validar controles interativos.
 - [ ] Integrar e validar a tradução AOT das instruções VFPU restantes.
 - [ ] Remover caminhos, configurações e outros acoplamentos específicos do Ben 10.
 - [ ] Validar a inicialização e o gameplay no Switch físico.
