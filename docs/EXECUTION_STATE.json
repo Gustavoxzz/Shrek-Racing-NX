@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "b8b5312",
+  "last_checkpoint_before_snapshot": "7abf95f",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-oracle-target.sh <ISO local>",
-  "last_result": "stream alvo ainda não observado; binário isolado para atribuição de threads compilado e iniciado",
+  "last_result": "PPSSPP capturou o frame correspondente: candidato contíguo igual, sucesso 2048 amostras; Nakagawa difere no byte 456",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -23,7 +23,8 @@
     "watch limitado e comparação integral do destino após AddStreamData",
     "build PPSSPP com FFmpeg integrado e instrumentação dos dois caminhos ATRAC",
     "670 frames de outro stream decodificados pelo PPSSPP instrumentado",
-    "compilação e link da instrumentação isolada de threads"
+    "compilação e link da instrumentação isolada de threads",
+    "comparação do mesmo frame no PPSSPP: candidato igual e decoder produziu 2048 amostras"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -36,10 +37,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "PPSSPP captura dirigida: original/private/phase6-trace/ppsspp-target/ppsspp-run.log",
-    "watch ATRAC por thread com timeout: original/private/phase6-trace/run-threads.log"
+    "PPSSPP com entradas programadas e timeout: original/private/phase6-trace/ppsspp-input/ppsspp-run.log"
   ],
-  "next_action": "coletar UIDs e ordem dos eventos; identificar stream no PPSSPP, comparar frames e investigar sincronização",
+  "next_action": "investigar ordem entre thread 0x11a que anuncia refill e thread 0x12b que copia; propor correção com testes de wrap e estados preservados",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
