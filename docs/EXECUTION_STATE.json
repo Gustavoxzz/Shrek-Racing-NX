@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "03fb00a",
+  "last_checkpoint_before_snapshot": "ada1775",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
-  "last_relevant_command": "C_INCLUDE_PATH=/var/tmp/shrek-oracle-deps/sysroot/usr/include CPLUS_INCLUDE_PATH=/var/tmp/shrek-oracle-deps/sysroot/usr/include cmake --build /var/tmp/shrek-oracle-fresh/build-oracle --target PPSSPPHeadless -j 2",
-  "last_result": "capturas repetidas Nakagawa idênticas; build PPSSPP retomado com cabeçalho GLU extraído localmente",
+  "last_relevant_command": "cmake --build /var/tmp/shrek-oracle-fresh/build-oracle --target PPSSPPHeadless -j 2 com includes locais",
+  "last_result": "capturas repetidas Nakagawa idênticas; build PPSSPP retomado após prover GLU isolado e submódulos OpenXR e relacionados",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -25,9 +25,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "build PPSSPPHeadless isolado no WSL Ubuntu; verificar /var/tmp/shrek-oracle-build-2.log e processos"
+    "build PPSSPPHeadless isolado no WSL Ubuntu; verificar /var/tmp/shrek-oracle-build-3.log"
   ],
-  "next_action": "verificar build, executar PPSSPP instrumentado com ISO local e correlacionar frames por stream e amostra antes de comparar",
+  "next_action": "verificar build; executar original/private/phase6-trace/run-oracle.sh com ISO local; correlacionar streams e comparar pacotes",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
