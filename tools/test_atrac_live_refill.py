@@ -7,6 +7,7 @@ import tempfile
 
 P = argparse.ArgumentParser()
 P.add_argument('source', type=pathlib.Path, help='hle_audio_codec.c to exercise')
+P.add_argument('--sanitize', action='store_true', help='enable address and undefined-behavior sanitizers')
 args = P.parse_args()
 source = args.source.read_text(encoding='utf-8')
 start = source.index('void atrac_stream_window_free(Atrac *a) {')
@@ -57,6 +58,7 @@ int main(void) {
 with tempfile.TemporaryDirectory() as tmp:
     c = pathlib.Path(tmp)/'window.c'; exe = pathlib.Path(tmp)/'window'
     c.write_text(harness, encoding='utf-8')
-    subprocess.run(['cc','-std=c11','-O0','-g','-Wall','-Wextra',str(c),'-o',str(exe)],check=True)
+    flags = ['-fsanitize=address,undefined', '-fno-omit-frame-pointer'] if args.sanitize else []
+    subprocess.run(['cc','-std=c11','-O0','-g','-Wall','-Wextra',*flags,str(c),'-o',str(exe)],check=True)
     subprocess.run([str(exe)],check=True)
 print('PASS: late refill, wrap, queue capacity, reuse and independent contexts')
