@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "05d4b61",
+  "last_checkpoint_before_snapshot": "c964f47",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
-  "last_relevant_command": "original/private/phase6-trace/run-oracle-refill.sh <ISO local>",
-  "last_result": "protótipo de leitura guest no consumo passou teste sintético que falha no baseline; binário isolado ligado",
+  "last_relevant_command": "original/private/phase6-trace/run-live.sh <ISO local>",
+  "last_result": "protótipo passou regressão sintética e está em execução; snapshots PPSSPP preservados",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -40,9 +40,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "PPSSPP com snapshots e timeout: original/private/phase6-trace/ppsspp-beforeafter/ppsspp-run.log"
+    "smoke do protótipo ATRAC, timeout de 240 s: original/private/phase6-trace/run-live.log"
   ],
-  "next_action": "executar binário shrek_live, comparar frame e amostras, testar regressões de sobreposição e reuso",
+  "next_action": "comparar frame-live.bin com ppsspp-matched-frame.bin e verificar amostras e comportamento posterior",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
