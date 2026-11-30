@@ -2,6 +2,8 @@
 
 ## Fase 6 — menu desktop experimental
 
+- A execução experimental com entradas programadas carregou uma corrida: capturas privadas `original/private/phase6-live-race/frame_v30321.ppm` e `frame_v35951.ppm` mostram pista, personagem, posição e volta 1/3, com relógio avançando. A posição do jogador permanece semelhante nas capturas; movimento controlado e corrida completa não foram demonstrados. O progresso permanece em 25%.
+
 - O binário Linux isolado com o protótipo ATRAC apresentou o menu principal offscreen e aceitou entrada programada, avançando à seleção do tipo de jogo. Capturas privadas `original/private/phase6-live-long/frame_v17121.ppm` e `frame_v18955.ppm`; log `original/private/phase6-trace/run-live-long.log`. A execução abriu o vídeo seguinte e terminou no limite de 24000 vblanks. Áudio real, controles humanos, fidelidade e corrida permanecem pendentes. O indicador editorial passa a 25%; o patch ainda é experimental.
 - O frame ATRAC antes recusado foi comparado com o PPSSPP e decodificado no protótipo; ver `ATRAC_PHASE5.md`. `hle-thread-selftest` com o patch no checkout isolado retornou 0, com testes negativos e desvios conhecidos documentados no log privado.
 

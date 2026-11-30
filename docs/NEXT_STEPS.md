@@ -1,6 +1,6 @@
 # Próximos passos
 
-Fase 6: acompanhar `run-live-race.log` e as capturas privadas para verificar seleção e corrida; validar controles humanos e áudio real. Ampliar regressões do protótipo ATRAC, especialmente sobrescrita e sincronização, antes de integrá-lo. Completar strict-AOT e backend Switch sem usar o NRO herdado como produto.
+Fase 6: acompanhar `run-live-drive.log` e as capturas privadas para verificar movimento e conclusão da corrida já carregada; validar controles humanos e áudio real. Ampliar regressões do protótipo ATRAC, especialmente sobrescrita e sincronização, antes de integrá-lo. Completar strict-AOT e backend Switch sem usar o NRO herdado como produto.
 
 Fase 5 (histórico): captura diferencial ATRAC concluída para o frame investigado; o protótipo decodificou o frame e alcançou o menu em ensaio offscreen. Integrar apenas adaptações Switch auditadas e testes pertinentes, mantendo diagnósticos distintos de strict-AOT.
 
