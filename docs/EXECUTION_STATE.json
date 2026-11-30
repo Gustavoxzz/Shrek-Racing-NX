@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "d789009",
+  "last_checkpoint_before_snapshot": "ae3a6df",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
-  "last_relevant_command": "original/private/phase6-trace/run-oracle.sh <ISO local> com USE_FFMPEG=ON",
-  "last_result": "build PPSSPP com FFmpeg integrado concluiu código 0; execução instrumentada iniciada",
+  "last_relevant_command": "original/private/phase6-trace/run-oracle-long.sh <ISO local>",
+  "last_result": "PPSSPP capturou 670 frames de outro stream, todos decodificados; sem correspondência de pacote; execução prolongada em andamento",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -21,7 +21,8 @@
     "compilação e link do binário isolado de snapshots",
     "comparação binária antes/depois dos 9788 bytes",
     "watch limitado e comparação integral do destino após AddStreamData",
-    "build PPSSPP com FFmpeg integrado e instrumentação dos dois caminhos ATRAC"
+    "build PPSSPP com FFmpeg integrado e instrumentação dos dois caminhos ATRAC",
+    "670 frames de outro stream decodificados pelo PPSSPP instrumentado"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -34,9 +35,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "terceira execução PPSSPP com FFmpeg e timeout: original/private/phase6-trace/ppsspp-run.log"
+    "PPSSPP com FFmpeg e timeout interno de 700 s: original/private/phase6-trace/ppsspp-long/ppsspp-run.log"
   ],
-  "next_action": "aguardar execução e comparar capturas; correlacionar pacote por stream e amostra antes de corrigir fila",
+  "next_action": "aguardar stream de tamanho correspondente e comparar pacotes, offsets e resultados; investigar ordem do refill com evidência",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
