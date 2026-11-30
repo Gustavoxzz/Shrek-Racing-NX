@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "35adaf7",
+  "last_checkpoint_before_snapshot": "c4adb45",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-oracle.sh <ISO local>",
-  "last_result": "PPSSPPHeadless instrumentado compilado com exit 0; execução de captura em andamento",
+  "last_result": "primeira execução PPSSPP ainda ativa sem eventos; fonte Atrac2 instrumentada e objeto compilado, falta relinkar",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -27,9 +27,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "PPSSPPHeadless com timeout de 360 segundos; verificar processo e original/private/phase6-trace/ppsspp-run.log"
+    "PPSSPPHeadless primeira instrumentação com timeout, verificar original/private/phase6-trace/ppsspp-run.log"
   ],
-  "next_action": "aguardar execução limitada; verificar capturas, resultados e identidade do stream no log, comparar os pacotes",
+  "next_action": "aguardar primeira execução; relinkar PPSSPP com objeto Atrac2 e executar novamente com logs; correlacionar stream e comparar pacotes",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
