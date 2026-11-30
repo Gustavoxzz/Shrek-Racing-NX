@@ -1,0 +1,40 @@
+--- a/src/rt/hle_audio_codec.c
++++ b/src/rt/hle_audio_codec.c
+@@ -77,3 +77,7 @@
+         return 1;
+-    a->streamWindow = (uint8_t *)malloc(a->bufferMaxSize);
++    size_t source_bytes = (size_t)a->bufferMaxSize * sizeof(uint32_t);
++    if (source_bytes / sizeof(uint32_t) != a->bufferMaxSize) return 0;
++    /* Queue guest addresses, not snapshots: the guest can finish the refill
++     * after AddStreamData and before the decoder consumes the frame. */
++    a->streamWindow = (uint8_t *)malloc(source_bytes);
+     if (!a->streamWindow) return 0;
+@@ -86,4 +90,3 @@
+             (a->bufferPos + i) % a->bufferMaxSize : 0u;
+-        a->streamWindow[a->streamWindowWrite] =
+-            (uint8_t)MEM_R8(a->buf + phys);
++        ((uint32_t *)a->streamWindow)[a->streamWindowWrite] = a->buf + phys;
+         a->streamWindowWrite++;
+@@ -104,4 +107,3 @@
+             (physical + i) % a->bufferMaxSize : physical + i;
+-        a->streamWindow[a->streamWindowWrite] =
+-            (uint8_t)MEM_R8(a->buf + phys);
++        ((uint32_t *)a->streamWindow)[a->streamWindowWrite] = a->buf + phys;
+         a->streamWindowWrite++;
+@@ -121,3 +123,3 @@
+         if (p >= a->streamWindowSize) p -= a->streamWindowSize;
+-        out[i] = a->streamWindow[p];
++        out[i] = (uint8_t)MEM_R8(((const uint32_t *)a->streamWindow)[p]);
+     }
+@@ -1244,3 +1246,3 @@
+ static uint32_t h_AtracAddStreamData(CpuState *s) {
+-    /* a1=size (new bytes available), a2=*writableBytes (updated by the call). */
++    /* a0=id, a1=size (new bytes available). No third argument. */
+     Atrac *a = atrac_of(A0); if (!a) return ATRAC_ERROR_BAD_ATRACID;
+@@ -1272,6 +1274,2 @@
+                 A0, n, a->size, maxWritable, a->bufferState, a->bufferValidBytes, a->bufferPos);
+-    if (A2 && sr_guest_span_writable(A2, 4u)) {
+-        atrac_calculate_stream_info(a, NULL, &maxWritable, NULL);
+-        MEM_W32(A2, maxWritable);
+-    }
+     return 0;

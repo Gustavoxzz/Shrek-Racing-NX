@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "1eb6938",
+  "last_checkpoint_before_snapshot": "0b19549",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "original/private/phase6-trace/run-live-drive.sh <ISO local>",
-  "last_result": "dois patches ativos; Cross produziu deslocamento até parede; 33 capturas; volta 1/3; saída controlada em 50000 vblanks",
+  "last_result": "regressão ATRAC adaptada passou na base Switch e NRO transitório ligou; ensaio de direção desktop ativo",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -33,7 +33,9 @@
     "menu desktop offscreen e avanço por entrada programada",
     "hle-thread-selftest com patches de refill e assinatura; sentinela A2 preservada",
     "corrida carregada offscreen, sem validação de controle ou conclusão",
-    "dois patches em execução: frame ATRAC decodificado e deslocamento com Cross"
+    "dois patches em execução: frame ATRAC decodificado e deslocamento com Cross",
+    "regressão sintética ATRAC na base Switch adaptada",
+    "link ELF/NRO Switch experimental e inspeção estrutural"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -45,8 +47,10 @@
     "backend Switch e strict-AOT pendentes",
     "validação física no Switch pendente"
   ],
-  "active_processes": [],
-  "next_action": "executar roteiro com Cross e direção antes da parede; inspecionar trajetória e progressão de voltas",
+  "active_processes": [
+    "ensaio de aceleração e direção: original/private/phase6-trace/run-phase7-steer.log"
+  ],
+  "next_action": "analisar direção e progressão; auditar logging e dependências Switch, manter strict-AOT e hardware pendentes",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -59,6 +63,8 @@
     "original/private/phase6-live-long/",
     "patches/atrac-add-stream-arity.patch",
     "original/private/phase6-live-race/",
-    "original/private/phase6-live-drive/"
+    "original/private/phase6-live-drive/",
+    "patches/switch-atrac-phase7-experimental.patch",
+    "original/private/phase7-switch/"
   ]
 }
