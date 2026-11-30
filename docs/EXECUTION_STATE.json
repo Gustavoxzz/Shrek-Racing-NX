@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "a798ae7",
+  "last_checkpoint_before_snapshot": "4f3b65b",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
-  "last_relevant_command": "original/private/phase6-trace/run-live.sh <ISO local>",
-  "last_result": "protótipo atingiu o frame antes recusado, idêntico ao PPSSPP e com 2048 amostras; smoke continua",
+  "last_relevant_command": "original/private/phase6-trace/run-live-long.sh <ISO local>",
+  "last_result": "smoke encerrou a 12000 vblanks após decodificar frame; hle-thread-selftest com patch retornou 0",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -28,7 +28,8 @@
     "compilação e link do diagnóstico A2",
     "PPSSPP e Nakagawa coincidem no buffer antigo na entrada do Add; PPSSPP decodifica frame atualizado",
     "regressão sintética de refill tardio, wrap e contextos no protótipo",
-    "frame anteriormente recusado coincide com PPSSPP e decodifica 2048 amostras no protótipo"
+    "frame anteriormente recusado coincide com PPSSPP e decodifica 2048 amostras no protótipo",
+    "hle-thread-selftest upstream isolado com patch, código 0"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -41,9 +42,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "smoke protótipo com limite: original/private/phase6-trace/run-live.log"
+    "smoke prolongado com capturas e entradas programadas: original/private/phase6-trace/run-live-long.log"
   ],
-  "next_action": "verificar conclusão e bloqueios posteriores; ampliar testes de reuso e regressões do runtime antes de integrar",
+  "next_action": "verificar capturas e eventos, identificar bloqueios após abertura e validar menu sem inferência por duração",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
