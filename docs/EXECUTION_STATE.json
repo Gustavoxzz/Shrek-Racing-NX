@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "2d658ad",
+  "last_checkpoint_before_snapshot": "b06013c",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
-  "last_relevant_command": "Start-Process shrek.exe --image build/shrek-win4/shrek_image.bin 0x08804000 0x08804678 none none --gui",
-  "last_result": "VFPU: 12 exceções LLE e quatro acessos alinhados passaram contra referências reais; corrida ainda sem conclusão",
+  "last_relevant_command": "original/private/phase6-trace/run-phase7-live-control.sh <ISO local>",
+  "last_result": "binário diagnóstico com ambos os patches e entrada local ajustável foi ligado e iniciado; máscara inicial zero",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -55,8 +55,10 @@
     "backend Switch e strict-AOT pendentes",
     "validação física no Switch pendente"
   ],
-  "active_processes": [],
-  "next_action": "ampliar diferencial VFPU para codificações e ARM64; retomar corrida com controle e investigar saída Windows",
+  "active_processes": [
+    "ensaio offscreen de controle ajustável: original/private/phase6-trace/run-phase7-live-control.log"
+  ],
+  "next_action": "ao alcançar corrida, inspecionar capturas e ajustar live-pad.txt atomicamente; confirmar direção, voltas e resultados",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -81,6 +83,8 @@
     "original/private/phase7-windows-interactive/",
     "patches/vfpu-lle-differential-phase7.patch",
     "tools/check_vfpu_lle_fixture.py",
-    "original/private/phase7-vfpu/"
+    "original/private/phase7-vfpu/",
+    "original/private/phase6-trace/live-pad.txt",
+    "original/private/phase7-live-control/"
   ]
 }
