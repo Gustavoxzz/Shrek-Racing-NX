@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "3e9ff84",
+  "last_checkpoint_before_snapshot": "d8a95f6",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "cmake -S /var/tmp/shrek-oracle-fresh -B /var/tmp/shrek-oracle-fresh/build-oracle -DUSE_FFMPEG=ON -DUSE_SYSTEM_FFMPEG=OFF",
-  "last_result": "snapshots antes e depois do refill são idênticos para todos os 9788 bytes; causa ainda não comprovada",
+  "last_result": "stores guest após AddStreamData; destino no erro corresponde integralmente ao refill solicitado, FIFO contém bytes antigos",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -19,7 +19,8 @@
     "objeto e link do binário isolado de rastreio ATRAC",
     "comparação local do refill, cabeçalho RIFF e repetição do frame",
     "compilação e link do binário isolado de snapshots",
-    "comparação binária antes/depois dos 9788 bytes"
+    "comparação binária antes/depois dos 9788 bytes",
+    "watch limitado e comparação integral do destino após AddStreamData"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -32,10 +33,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "build PPSSPP com FFmpeg integrado: /var/tmp/shrek-oracle-ffmpeg-build.log",
-    "watch de 4 bytes do buffer com timeout: original/private/phase6-trace/run-watch.log"
+    "build PPSSPP com FFmpeg integrado: verificar /var/tmp/shrek-oracle-ffmpeg-build.log"
   ],
-  "next_action": "verificar stores detectados entre as chamadas e suas limitações; terminar build PPSSPP e comparar stream equivalente",
+  "next_action": "concluir build PPSSPP com FFmpeg, capturar o mesmo stream e investigar ordem e sincronização antes de alterar FIFO",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",

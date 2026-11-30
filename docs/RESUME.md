@@ -14,7 +14,9 @@ Rastreio de preenchimento concluído: 9788 bytes entregues no offset lógico 196
 
 Inspeção de API: PPSSPP define `sceAtracAddStreamData` com dois argumentos; o runtime Nakagawa pode escrever no endereço de A2 após acrescentar os bytes. Verificar com teste sintético de registrador de sentinela e corrigir semanticamente em patch isolado; não há evidência de que essa escrita posterior explique a captura atual.
 
-Observação adicional de quatro bytes do destino está em execução com `SR_WATCH`, timeout e saída em `original/private/phase6-trace/run-watch.log`. A ferramenta registra stores AOT/interpreter abrangidos pelos helpers; ausência de eventos não exclui escrita por HLE, DMA ou caminho não instrumentado.
+Observação adicional de quatro bytes do destino foi executada com `SR_WATCH`, timeout e saída em `original/private/phase6-trace/run-watch.log`. A ferramenta registra stores AOT/interpreter abrangidos pelos helpers; ausência de eventos não exclui escrita por HLE, DMA ou caminho não instrumentado.
+
+Avanço: watch de quatro bytes registrou stores guest após AddStreamData e antes da falha. O destino guest completo no instante do erro coincide com os 9788 bytes contíguos pedidos; a FIFO continua com os bytes anteriores. Ordem e comparação integral estão em `run-watch.log` e `guest-after-add.json` privados. Investigar sincronização e comparar PPSSPP antes de escolher correção; leitura tardia indiscriminada da memória pode introduzir outros erros de wrap ou sobrescrita.
 
 Objetivo: port Switch jogável e strict-AOT, sem interpretação/JIT, com áudio, saves e validação física. Não redistribuir dados originais ou código gerado. Leia AGENTS.md e PROGRESS.md primeiro.
 
