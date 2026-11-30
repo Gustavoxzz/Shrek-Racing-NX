@@ -25,6 +25,8 @@ A execução `run-live-race.sh` terminou normalmente aos 36000 vblanks e carrego
 
 A base Switch isolada recebeu `patches/switch-atrac-phase7-experimental.patch`; a regressão sintética passou e o ELF/NRO ARM64 foi ligado. Os artefatos privados estão em `original/private/phase7-switch/`; há interpretadores no ELF, logging sem limite comprovado e nenhuma validação física. Instruções, build e limites em `SWITCH_PHASE7.md`.
 
+Ensaio `run-phase7-steer.sh` terminou com código 0 aos 50000 vblanks: 65 capturas mostram trajetória visual distinta com direção programada, mas o jogador continua na volta 1/3 próximo de obstáculos. Nenhuma corrida completa ou tela de resultados foi observada. Ver `original/private/phase7-live-steer/` e `original/private/phase6-trace/run-phase7-steer.log`; não aumentar o progresso além de 25%.
+
 A ferramenta PPSSPP headless usada dispõe de `--press` e `--screenshot-at`; o roteiro e capturas são privados. O ensaio sem FFmpeg foi descartado como comparação audiovisual. `tools/compare_packets.py` compara capturas locais; seus hashes e saídas devem permanecer privados.
 
 `tools/check_strict_aot.py` é um bloqueio parcial para caminhos conhecidos; rejeitou o ELF Switch experimental e não prova strict-AOT. Ver `STRICT_AOT_PHASE7.md`. Continue VFPU AOT, dispatcher e compatibilidade Switch pelas evidências em `VFPU_AOT_PHASE4.md`, `SWITCH_PHASE4.md` e `COMPATIBILITY_MATRIX.md`. `tools/build-windows.ps1`, `tools/smoke-windows.ps1 -Iso <ISO>` e `tools/smoke-wsl.ps1 -Iso <ISO>` são fluxos experimentais com dependências locais. Preservar ISO, executáveis originais, assets, código gerado, NROs derivados, capturas, logs e dados pessoais fora do Git. Não apresentar compilação ou execução offscreen como validação física ou strict-AOT.

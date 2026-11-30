@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "5a52f23",
+  "last_checkpoint_before_snapshot": "bb83fec",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "original/private/phase6-trace/run-live-drive.sh <ISO local>",
-  "last_result": "auditoria conservadora rejeitou ELF Switch: 5670 linhas de fallback e cinco símbolos conhecidos; nove testes públicos passaram",
+  "last_result": "direção programada produziu trajetória distinta; corrida permaneceu na volta 1/3, sem resultados",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -40,7 +40,8 @@
     "build Windows incremental reproduzido com dois patches",
     "smoke Windows Vulkan/WASAPI exit 0 em 900 vblanks",
     "nove testes públicos incluindo verificador strict-AOT",
-    "verificador rejeitou o ELF Switch transitório como esperado"
+    "verificador rejeitou o ELF Switch transitório como esperado",
+    "roteiro desktop de direção terminou normalmente com trajetória distinta"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -52,10 +53,8 @@
     "backend Switch e strict-AOT pendentes",
     "validação física no Switch pendente"
   ],
-  "active_processes": [
-    "ensaio de direção desktop: original/private/phase6-trace/run-phase7-steer.log"
-  ],
-  "next_action": "verificar resultado da direção e corrida; eliminar fallbacks VFPU com testes diferenciais e auditar destinos em runtime",
+  "active_processes": [],
+  "next_action": "testar controles interativos Windows e completar corrida; investigar áudio audível e regressões",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -75,6 +74,7 @@
     "original/private/phase7-windows/",
     "original/private/phase7-windows-build/",
     "tools/check_strict_aot.py",
-    "original/private/phase7-switch/strict-aot-audit.txt"
+    "original/private/phase7-switch/strict-aot-audit.txt",
+    "original/private/phase7-live-steer/"
   ]
 }
