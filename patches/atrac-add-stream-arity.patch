@@ -1,30 +1,20 @@
 --- a/src/rt/hle_audio_codec.c
 +++ b/src/rt/hle_audio_codec.c
-@@ -1500,7 +1500,7 @@
-     return 0;
- }
+@@ -1502,3 +1502,3 @@
  static uint32_t atrac_add_stream_data(CpuState *s) {
 -    /* a1=size (new bytes available), a2=*writableBytes (updated by the call). */
 +    /* a0=id, a1=size (new bytes available). No third argument. */
      Atrac *a = atrac_of(A0); if (!a) return ATRAC_ERROR_BAD_ATRACID;
-     uint32_t n = A1, writeOffset = 0, maxWritable = 0, readOffset = 0;
-     atrac_calculate_stream_info(a, &writeOffset, &maxWritable, &readOffset);
-@@ -1528,10 +1528,6 @@
-     if (atrac_log_on())
-         fprintf(stderr, "ATRAC_STREAM_DATA: id=%u n=%u size=%u writable=%u state=%d avail=%u pos=%u\n",
+@@ -1530,6 +1530,2 @@
                  A0, n, a->size, maxWritable, a->bufferState, a->bufferValidBytes, a->bufferPos);
 -    if (A2 && sr_guest_span_writable(A2, 4u)) {
 -        atrac_calculate_stream_info(a, NULL, &maxWritable, NULL);
 -        MEM_W32(A2, maxWritable);
 -    }
      return 0;
- }
- static uint32_t h_AtracAddStreamData(CpuState *s) {
 --- a/tests/native/hle_thread_selftest.c
 +++ b/tests/native/hle_thread_selftest.c
-@@ -44096,9 +44096,12 @@
-            "split refill reports enough writable bytes for the next frame");
-     for (uint32_t b = 0; b < AT_ALIGN - AT_TAIL; b++)
+@@ -44098,5 +44098,8 @@
          MEM_W8(wp + b, atring_file_byte(ro + b));
 -    cpu.r[4] = id; cpu.r[5] = AT_ALIGN - AT_TAIL; cpu.r[6] = 0;
 +    MEM_W32(WP, 0x5a39c6e1u);
@@ -34,5 +24,3 @@
 +    expect(MEM_R32(WP) == 0x5a39c6e1u,
 +           "sceAtracAddStreamData ignores the unspecified third argument");
      split_refill = 1;
- 
-     cpu.r[4] = id; cpu.r[5] = AT_PCMOUT; cpu.r[6] = DEC; cpu.r[7] = FIN;
