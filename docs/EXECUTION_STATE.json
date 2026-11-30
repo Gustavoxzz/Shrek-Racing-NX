@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "7abf95f",
+  "last_checkpoint_before_snapshot": "aeac422",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
-  "last_relevant_command": "original/private/phase6-trace/run-oracle-target.sh <ISO local>",
-  "last_result": "PPSSPP capturou o frame correspondente: candidato contíguo igual, sucesso 2048 amostras; Nakagawa difere no byte 456",
+  "last_relevant_command": "original/private/phase6-trace/run-oracle-refill.sh <ISO local>",
+  "last_result": "PPSSPP confirmou candidato em dois frames; Nakagawa captura dados antigos antes de escrita por outra thread",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -37,9 +37,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "PPSSPP com entradas programadas e timeout: original/private/phase6-trace/ppsspp-input/ppsspp-run.log"
+    "PPSSPP instrumentado para ordem de refill com entradas programadas: original/private/phase6-trace/ppsspp-refill/ppsspp-run.log"
   ],
-  "next_action": "investigar ordem entre thread 0x11a que anuncia refill e thread 0x12b que copia; propor correção com testes de wrap e estados preservados",
+  "next_action": "comparar chamadas GetStreamDataInfo/AddStreamData e UIDs no mesmo stream; criar regressão de concorrência e wrap antes de corrigir",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
