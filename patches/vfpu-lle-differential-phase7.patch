@@ -1,18 +1,22 @@
 --- a/mk/selftests.mk
 +++ b/mk/selftests.mk
-@@ -923 +923,5 @@
+@@ -923,3 +923,10 @@
 -cpu-lle-selftest: $(GENERIC_TITLE_CONFIG_HEADER) $(CPU_LLE_AOT_FIXTURE_C)
+-	$(CC) $(CFLAGS) -DSR_INSTRUCTION_TRACE -I$(GENERIC_TITLE_CONFIG_DIR) $(LDFLAGS) -o $(BUILD_DIR)/cpu_lle_selftest.exe -DSR_SELFTEST_BUILD_ROOT=\"$(BUILD_ROOT)\" \
+-		tests/native/cpu_lle_selftest.c $(CPU_LLE_AOT_FIXTURE_C) src/rt/sr_coro.c src/rt/flight_recorder.c src/rt/guest_interp.c src/rt/domain_mode.c src/rt/stale_code.c src/rt/vfpu_tables.c src/rt/title_config.c src/rt/perf.c -lm
 +# Differential-only reference interpreter, renamed so the selftest's stub remains intact.
 +$(BUILD_DIR)/vfpu_interp_real.o: src/rt/vfpu_interp.c
 +	$(CC) $(CFLAGS) -Dsr_vfpu_interp=phase7_vfpu_interp_real -c $< -o $@
 +
-+cpu-lle-selftest: $(GENERIC_TITLE_CONFIG_HEADER) $(CPU_LLE_AOT_FIXTURE_C) $(BUILD_DIR)/vfpu_interp_real.o
-@@ -925 +929 @@
--		tests/native/cpu_lle_selftest.c $(CPU_LLE_AOT_FIXTURE_C) src/rt/sr_coro.c src/rt/flight_recorder.c src/rt/guest_interp.c src/rt/domain_mode.c src/rt/stale_code.c src/rt/vfpu_tables.c src/rt/title_config.c src/rt/perf.c -lm
++$(BUILD_DIR)/phase7_vfpu_matrix.inc: tools/generate_phase7_vfpu_matrix.py tools/codegen.py
++	"$(PYTHON)" tools/generate_phase7_vfpu_matrix.py $@
++
++cpu-lle-selftest: $(GENERIC_TITLE_CONFIG_HEADER) $(CPU_LLE_AOT_FIXTURE_C) $(BUILD_DIR)/vfpu_interp_real.o $(BUILD_DIR)/phase7_vfpu_matrix.inc
++	$(CC) $(CFLAGS) -DSR_INSTRUCTION_TRACE -I$(GENERIC_TITLE_CONFIG_DIR) -I$(BUILD_DIR) $(LDFLAGS) -o $(BUILD_DIR)/cpu_lle_selftest.exe -DSR_SELFTEST_BUILD_ROOT=\"$(BUILD_ROOT)\" \
 +		tests/native/cpu_lle_selftest.c $(BUILD_DIR)/vfpu_interp_real.o $(CPU_LLE_AOT_FIXTURE_C) src/rt/sr_coro.c src/rt/flight_recorder.c src/rt/guest_interp.c src/rt/domain_mode.c src/rt/stale_code.c src/rt/vfpu_tables.c src/rt/title_config.c src/rt/perf.c -lm
 --- a/tests/native/cpu_lle_selftest.c
 +++ b/tests/native/cpu_lle_selftest.c
-@@ -3333,0 +3334,66 @@
+@@ -3333,0 +3334,68 @@
 +static void phase7_load_plain(CpuState *s) {
 +    sr_begin(s, 0x08810000u, 0xd9a00000u); { uint32_t _a = (s->r[13] + 0x00000000u); if (sr_cpu_guard_access(s, _a, 16u, 0, 0x08810000u, 0u, 0u)) { sr_end(s, 0u, 0); return; } if (!sr_guest_span_readable(_a, 16u)) { s->pc=0x08810000u; sr_oor(_a, 0u, 0); fprintf(stderr, "VFPU_ACCESS_OUT_OF_RANGE: pc=0x08810000 word=0xd9a00000\n"); sr_unimplemented(0x08810000u, "VFPU load or store outside guest memory"); sr_end(s, 0u, 0); return; } if (_a & 15u) s->pc=0x08810000u; s->vi[0] = MEM_R32(_a + 0); s->vi[1] = MEM_R32(_a + 4); s->vi[2] = MEM_R32(_a + 8); s->vi[3] = MEM_R32(_a + 12); } sr_end(s, 0u, 0);
 +}
@@ -79,6 +83,60 @@
 +    sr_cpu_lle_reset_config();
 +}
 +
-@@ -3361,0 +3428,2 @@
++#include "phase7_vfpu_matrix.inc"
++
+@@ -3361,0 +3430,3 @@
 +    test_phase7_vfpu_generated_lle_parity();
 +    test_phase7_vfpu_generated_aligned_parity();
++    test_phase7_vfpu_generated_register_matrix();
+--- /dev/null
++++ b/tools/generate_phase7_vfpu_matrix.py
+@@ -0,0 +1,48 @@
++#!/usr/bin/env python3
++"""Generate synthetic quad load/store wrappers for the differential LLE test."""
++import pathlib
++import sys
++import codegen
++if len(sys.argv)!=2: raise SystemExit('usage: generate_phase7_vfpu_matrix.py OUTPUT')
++out=[]
++for store in (0,1):
++ for delay in (0,1):
++  for vt in range(64):
++   pc=0x08810004 if delay else 0x08810000
++   branch=0x08810000 if delay else None
++   word=((0x3e if store else 0x36)<<26)|(13<<21)|((vt&31)<<16)|((vt>>5)&1)
++   body=codegen.normal_line(pc,word,lle_cpu=True,delay_branch_pc=branch)
++   if 'sr_vfpu_interp' in body: raise SystemExit('Unexpected fallback')
++   out.append('static void phase7_matrix_%d_%d_%d(CpuState *s) {\n%s\n}\n' % (store,delay,vt,body))
++out.append('static void (*phase7_matrix_ops[2][2][64])(CpuState *) = {\n')
++for store in (0,1):
++ out.append('{\n')
++ for delay in (0,1):
++  out.append('{'+','.join('phase7_matrix_%d_%d_%d' % (store,delay,vt) for vt in range(64))+'},\n')
++ out.append('},\n')
++out.append('};\n')
++out.append(r"""
++static void test_phase7_vfpu_generated_register_matrix(void) {
++ const uint32_t base=0x08981c60u;
++ for (unsigned store=0;store<2;++store) for (unsigned delay=0;delay<2;++delay) for (unsigned vt=0;vt<64;++vt) {
++  CpuState generated, reference; uint32_t actual[4];
++  const uint32_t word=((store?0x3eu:0x36u)<<26)|(13u<<21)|((vt&31u)<<16)|((vt>>5)&1u);
++  fresh_state(&generated); sr_cpu_lle_set_enabled(1); sr_cpu_lle_set_vectors(TEST_VECTOR,TEST_VECTOR,TEST_VECTOR);
++  generated.pc=delay?TEST_BASE+4u:TEST_BASE; generated.cop0[SR_CP0_STATUS]=TEST_PRE_STATUS; generated.r[13]=base;
++  for (unsigned i=0;i<128;++i) generated.vi[i]=0x13570000u+i*0x101u;
++  for (unsigned i=0;i<4;++i) MEM_W32_PC(base+i*4u,0x24680000u+i,TEST_BASE);
++  reference=generated; phase7_matrix_ops[store][delay][vt](&generated);
++  for (unsigned i=0;i<4;++i) actual[i]=MEM_R32(base+i*4u);
++  for (unsigned i=0;i<4;++i) MEM_W32_PC(base+i*4u,0x24680000u+i,TEST_BASE);
++  int kind=phase7_vfpu_interp_real(&reference,word);
++  CHECK(kind!=SR_VFPU_OTHER,"phase7 matrix handled store=%u delay=%u vt=%u",store,delay,vt);
++  CHECK(generated.pc==reference.pc && generated.flow_kind==reference.flow_kind,"phase7 matrix PC/flow store=%u delay=%u vt=%u",store,delay,vt);
++  CHECK(memcmp(generated.vi,reference.vi,sizeof generated.vi)==0,"phase7 matrix register parity store=%u delay=%u vt=%u",store,delay,vt);
++  CHECK(memcmp(generated.vfpuCtrl,reference.vfpuCtrl,sizeof generated.vfpuCtrl)==0,"phase7 matrix prefix parity store=%u delay=%u vt=%u",store,delay,vt);
++  for (unsigned i=0;i<4;++i) CHECK(actual[i]==MEM_R32(base+i*4u),"phase7 matrix memory store=%u delay=%u vt=%u word=%u",store,delay,vt,i);
++ }
++ fprintf(stderr,"PHASE7_VFPU_MATRIX: 256 aligned synthetic register cases executed\n");
++ sr_cpu_lle_reset_config();
++}
++""")
++pathlib.Path(sys.argv[1]).write_text(''.join(out),encoding='utf-8')

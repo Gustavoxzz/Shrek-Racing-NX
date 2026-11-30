@@ -1,11 +1,12 @@
 {
-  "last_checkpoint_before_snapshot": "b06013c",
+  "last_checkpoint_before_snapshot": "927af02",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "original/private/phase6-trace/run-phase7-live-control.sh <ISO local>",
-  "last_result": "binário diagnóstico com ambos os patches e entrada local ajustável foi ligado e iniciado; máscara inicial zero",
+  "last_result": "matriz VFPU de 256 casos alinhados e cpu-lle-selftest aprovados; ensaio de corrida segue ativo na abertura",
   "changed_files": [
-    "docs/ATRAC_PHASE5.md",
+    "patches/vfpu-lle-differential-phase7.patch",
+    "docs/STRICT_AOT_PHASE7.md",
     "docs/RESUME.md",
     "docs/EXECUTION_STATE.json"
   ],
@@ -43,7 +44,8 @@
     "verificador rejeitou o ELF Switch transitório como esperado",
     "roteiro desktop de direção terminou normalmente com trajetória distinta",
     "cpu-lle-selftest com 12 exceções e quatro acessos alinhados VFPU diferenciais",
-    "quatro wrappers VFPU sintéticos coincidem com o gerador"
+    "quatro wrappers VFPU sintéticos coincidem com o gerador",
+    "matriz VFPU diferencial: 256 casos alinhados sintéticos x86-64"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
