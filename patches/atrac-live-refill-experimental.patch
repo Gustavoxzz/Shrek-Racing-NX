@@ -1,0 +1,44 @@
+--- a/src/rt/hle_audio_codec.c
++++ b/src/rt/hle_audio_codec.c
+@@ -76,7 +76,11 @@
+     atrac_stream_window_free(a);
+     if (!atrac_streamed_state(a) || a->bufferMaxSize == 0u)
+         return 1;
+-    a->streamWindow = (uint8_t *)malloc(a->bufferMaxSize);
++    size_t source_bytes = (size_t)a->bufferMaxSize * sizeof(uint32_t);
++    if (source_bytes / sizeof(uint32_t) != a->bufferMaxSize) return 0;
++    /* Queue guest addresses, not snapshots: the guest can finish the refill
++     * after AddStreamData and before the decoder consumes the frame. */
++    a->streamWindow = (uint8_t *)malloc(source_bytes);
+     if (!a->streamWindow) return 0;
+     a->streamWindowSize = a->bufferMaxSize;
+     a->streamWindowRead = 0;
+@@ -85,8 +89,7 @@
+     for (uint32_t i = 0; i < a->bufferValidBytes; i++) {
+         uint32_t phys = a->bufferMaxSize ?
+             (a->bufferPos + i) % a->bufferMaxSize : 0u;
+-        a->streamWindow[a->streamWindowWrite] =
+-            (uint8_t)MEM_R8(a->buf + phys);
++        ((uint32_t *)a->streamWindow)[a->streamWindowWrite] = a->buf + phys;
+         a->streamWindowWrite++;
+         if (a->streamWindowWrite == a->streamWindowSize)
+             a->streamWindowWrite = 0;
+@@ -103,8 +106,7 @@
+     for (uint32_t i = 0; i < bytes; i++) {
+         uint32_t phys = a->bufferMaxSize ?
+             (physical + i) % a->bufferMaxSize : physical + i;
+-        a->streamWindow[a->streamWindowWrite] =
+-            (uint8_t)MEM_R8(a->buf + phys);
++        ((uint32_t *)a->streamWindow)[a->streamWindowWrite] = a->buf + phys;
+         a->streamWindowWrite++;
+         if (a->streamWindowWrite == a->streamWindowSize)
+             a->streamWindowWrite = 0;
+@@ -120,7 +122,7 @@
+     for (uint32_t i = 0; i < bytes; i++) {
+         uint32_t p = a->streamWindowRead + i;
+         if (p >= a->streamWindowSize) p -= a->streamWindowSize;
+-        out[i] = a->streamWindow[p];
++        out[i] = (uint8_t)MEM_R8(((const uint32_t *)a->streamWindow)[p]);
+     }
+     return 1;
+ }

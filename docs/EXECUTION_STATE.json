@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "bbe5b79",
+  "last_checkpoint_before_snapshot": "05d4b61",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-oracle-refill.sh <ISO local>",
-  "last_result": "PPSSPP e Nakagawa têm bytes antigos idênticos no Add; PPSSPP lê guest no decode e recebe bytes corretos; A2 não era gravável",
+  "last_result": "protótipo de leitura guest no consumo passou teste sintético que falha no baseline; binário isolado ligado",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -26,7 +26,8 @@
     "compilação e link da instrumentação isolada de threads",
     "comparação do mesmo frame no PPSSPP: candidato igual e decoder produziu 2048 amostras",
     "compilação e link do diagnóstico A2",
-    "PPSSPP e Nakagawa coincidem no buffer antigo na entrada do Add; PPSSPP decodifica frame atualizado"
+    "PPSSPP e Nakagawa coincidem no buffer antigo na entrada do Add; PPSSPP decodifica frame atualizado",
+    "regressão sintética de refill tardio, wrap e contextos no protótipo"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -41,7 +42,7 @@
   "active_processes": [
     "PPSSPP com snapshots e timeout: original/private/phase6-trace/ppsspp-beforeafter/ppsspp-run.log"
   ],
-  "next_action": "implementar em área isolada modelo de leitura guest no consumo com regressões de concorrência, wrap e reuso; validar execução e referência",
+  "next_action": "executar binário shrek_live, comparar frame e amostras, testar regressões de sobreposição e reuso",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -49,6 +50,7 @@
     "/var/tmp/shrek-oracle-build.log",
     "patches/switch-shrek-diagnostic-experimental.patch",
     "/var/tmp/shrek-oracle-deps",
-    "original/private/phase6-trace/run-oracle.sh"
+    "original/private/phase6-trace/run-oracle.sh",
+    "patches/atrac-live-refill-experimental.patch"
   ]
 }
