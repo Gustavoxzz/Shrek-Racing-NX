@@ -34,6 +34,8 @@ Causa diferencial reproduzida: para o refill offset 19660/tamanho 9788, snapshot
 
 Protótipo de FIFO com endereços guest em `patches/atrac-live-refill-experimental.patch`; `python3 tools/test_atrac_live_refill.py <fonte-patcheada>` passou em memória sintética, enquanto a fonte anterior falhou na regressão de refill tardio. Binário isolado `work/phase6-atrac-live/shrek_live` foi ligado; o smoke `original/private/phase6-trace/run-live.sh` está em execução com limite de 240 s; comparar `frame-live.bin` com a captura PPSSPP e avaliar `run-live.log`. Não integrar como final antes de testar buffers reutilizados e efeitos de sobrescrita.
 
+Smoke do protótipo alcançou o frame anteriormente recusado: bytes iguais ao PPSSPP e decoder retornou 2048 amostras. A execução segue até limite de vblank; consultar `run-live.log` e `live-vs-ppsspp.json` privados, identificar bloqueios posteriores e ampliar testes antes de integrar.
+
 Objetivo: port Switch jogável e strict-AOT, sem interpretação/JIT, com áudio, saves e validação física. Não redistribuir dados originais ou código gerado. Leia AGENTS.md e PROGRESS.md primeiro.
 
 Estado: desktop Linux e Windows experimentais iniciam; primeiro framebuffer offscreen mostra logotipo; menu não validado. Link Switch experimental inclui configurações Ben10 e interpretação, não instalar. Base 0x08804000, entrada 0x08804678 e GP 0x08a6ea80 observados no PPSSPP. Nakagawa adba2471bb9963f24533b7422a5e9119bd4c7116; Ben10 a2a30be95d7cfc7cdf66e906093a24efe1f992de e base 70b1d3f83bd2ac445d1a76d6fb05b0bbbbdc5bfa. Testes nativos retornaram 0 com skips; ver RUNTIME_PHASE4.md. Não tratar teste de exemplo ou link como gameplay.

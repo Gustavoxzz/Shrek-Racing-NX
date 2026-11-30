@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "c964f47",
+  "last_checkpoint_before_snapshot": "a798ae7",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-live.sh <ISO local>",
-  "last_result": "protótipo passou regressão sintética e está em execução; snapshots PPSSPP preservados",
+  "last_result": "protótipo atingiu o frame antes recusado, idêntico ao PPSSPP e com 2048 amostras; smoke continua",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -27,7 +27,8 @@
     "comparação do mesmo frame no PPSSPP: candidato igual e decoder produziu 2048 amostras",
     "compilação e link do diagnóstico A2",
     "PPSSPP e Nakagawa coincidem no buffer antigo na entrada do Add; PPSSPP decodifica frame atualizado",
-    "regressão sintética de refill tardio, wrap e contextos no protótipo"
+    "regressão sintética de refill tardio, wrap e contextos no protótipo",
+    "frame anteriormente recusado coincide com PPSSPP e decodifica 2048 amostras no protótipo"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -40,9 +41,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "smoke do protótipo ATRAC, timeout de 240 s: original/private/phase6-trace/run-live.log"
+    "smoke protótipo com limite: original/private/phase6-trace/run-live.log"
   ],
-  "next_action": "comparar frame-live.bin com ppsspp-matched-frame.bin e verificar amostras e comportamento posterior",
+  "next_action": "verificar conclusão e bloqueios posteriores; ampliar testes de reuso e regressões do runtime antes de integrar",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
