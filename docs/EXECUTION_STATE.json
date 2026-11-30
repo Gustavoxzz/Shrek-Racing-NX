@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "ae3a6df",
+  "last_checkpoint_before_snapshot": "5ca9484",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
-  "last_relevant_command": "original/private/phase6-trace/run-oracle-long.sh <ISO local>",
-  "last_result": "PPSSPP capturou 670 frames de outro stream, todos decodificados; sem correspondência de pacote; execução prolongada em andamento",
+  "last_relevant_command": "original/private/phase6-trace/run-oracle-target.sh <ISO local>",
+  "last_result": "4096 frames adicionais de outro stream sem correspondência; nova captura dirigida iniciada",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -35,9 +35,9 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "PPSSPP com FFmpeg e timeout interno de 700 s: original/private/phase6-trace/ppsspp-long/ppsspp-run.log"
+    "PPSSPP com FFmpeg e captura dirigida por faixa de tamanho: original/private/phase6-trace/ppsspp-target/ppsspp-run.log"
   ],
-  "next_action": "aguardar stream de tamanho correspondente e comparar pacotes, offsets e resultados; investigar ordem do refill com evidência",
+  "next_action": "verificar ATRAC2_STREAM e capturas dirigidas; comparar frame do mesmo stream e retorno; investigar sincronização",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",

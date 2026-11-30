@@ -18,7 +18,9 @@ Observação adicional de quatro bytes do destino foi executada com `SR_WATCH`, 
 
 Avanço: watch de quatro bytes registrou stores guest após AddStreamData e antes da falha. O destino guest completo no instante do erro coincide com os 9788 bytes contíguos pedidos; a FIFO continua com os bytes anteriores. Ordem e comparação integral estão em `run-watch.log` e `guest-after-add.json` privados. Investigar sincronização e comparar PPSSPP antes de escolher correção; leitura tardia indiscriminada da memória pode introduzir outros erros de wrap ou sobrescrita.
 
-PPSSPP com FFmpeg abriu e encerrou as introduções e capturou 670 frames de outro stream (fim 703524), todos com sucesso; nenhum corresponde ao pacote recusado ou ao candidato. O stream investigado tem tamanho 1931044. Uma execução mais longa para alcançá-lo está em andamento via `original/private/phase6-trace/run-oracle-long.sh`, com timeout 700 s e saída privada em `ppsspp-long/`. Não tratar stream diferente como comparação conclusiva.
+PPSSPP com FFmpeg abriu e encerrou as introduções e capturou 670 frames de outro stream (fim 703524), todos com sucesso; nenhum corresponde ao pacote recusado ou ao candidato. O stream investigado tem tamanho 1931044. A execução mais longa esgotou o limite de captura nesse outro stream e foi encerrada controladamente. Não tratar stream diferente como comparação conclusiva.
+
+A execução prolongada seguinte esgotou 4096 capturas no stream de tamanho diferente sem correspondências e foi interrompida; dados em `ppsspp-long/`. Instrumentação foi refinada para capturar somente streams em faixa próxima ao tamanho procurado e registrar tamanhos distintos. O ensaio limitado está ativo via `run-oracle-target.sh` e escreve em `ppsspp-target/`; é necessário verificar se o filtro alcança o stream correto.
 
 Objetivo: port Switch jogável e strict-AOT, sem interpretação/JIT, com áudio, saves e validação física. Não redistribuir dados originais ou código gerado. Leia AGENTS.md e PROGRESS.md primeiro.
 
