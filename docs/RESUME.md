@@ -14,6 +14,8 @@ Rastreio de preenchimento concluído: 9788 bytes entregues no offset lógico 196
 
 Inspeção de API: PPSSPP define `sceAtracAddStreamData` com dois argumentos; o runtime Nakagawa pode escrever no endereço de A2 após acrescentar os bytes. Verificar com teste sintético de registrador de sentinela e corrigir semanticamente em patch isolado; não há evidência de que essa escrita posterior explique a captura atual.
 
+Observação adicional de quatro bytes do destino está em execução com `SR_WATCH`, timeout e saída em `original/private/phase6-trace/run-watch.log`. A ferramenta registra stores AOT/interpreter abrangidos pelos helpers; ausência de eventos não exclui escrita por HLE, DMA ou caminho não instrumentado.
+
 Objetivo: port Switch jogável e strict-AOT, sem interpretação/JIT, com áudio, saves e validação física. Não redistribuir dados originais ou código gerado. Leia AGENTS.md e PROGRESS.md primeiro.
 
 Estado: desktop Linux e Windows experimentais iniciam; primeiro framebuffer offscreen mostra logotipo; menu não validado. Link Switch experimental inclui configurações Ben10 e interpretação, não instalar. Base 0x08804000, entrada 0x08804678 e GP 0x08a6ea80 observados no PPSSPP. Nakagawa adba2471bb9963f24533b7422a5e9119bd4c7116; Ben10 a2a30be95d7cfc7cdf66e906093a24efe1f992de e base 70b1d3f83bd2ac445d1a76d6fb05b0bbbbdc5bfa. Testes nativos retornaram 0 com skips; ver RUNTIME_PHASE4.md. Não tratar teste de exemplo ou link como gameplay.
