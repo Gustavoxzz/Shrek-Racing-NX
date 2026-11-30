@@ -1,13 +1,12 @@
 {
-  "last_checkpoint_before_snapshot": "c77df3a",
-  "phase": "continuous-development",
-  "current_task": "instrumentar janela circular ATRAC e capturar referência PPSSPP",
-  "last_relevant_command": "inspecionar atrac3plus.c e logs/run-extended-phase4.log",
-  "last_result": "janela FIFO interna copia bytes guest; origem dos fragmentos ainda não estabelecida",
+  "last_checkpoint_before_snapshot": "febd154",
+  "phase": "phase-6",
+  "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
+  "last_relevant_command": "cmake --build /var/tmp/shrek-oracle-fresh/build-oracle --target PPSSPPHeadless -j 2",
+  "last_result": "rastreio local associa prefixo ao fim do anel e sufixo à posição 456; não confirma corrupção",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
-    "docs/NEXT_STEPS.md",
     "docs/EXECUTION_STATE.json"
   ],
   "passed_tests": [
@@ -26,13 +25,14 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "agentes investigam montagem ATRAC, oráculo PPSSPP e testes VFPU em áreas isoladas"
+    "build PPSSPPHeadless isolado no WSL Ubuntu; verificar estado e /var/tmp/shrek-oracle-build.log"
   ],
-  "next_action": "coletar eventos seletivos da janela ATRAC e comparar com captura PPSSPP antes de modificar semântica",
+  "next_action": "verificar build, executar PPSSPP instrumentado com ISO local e correlacionar frames por stream e amostra antes de comparar",
   "artifacts": [
+    "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
-    "logs/run-phase5-start.log",
-    "build/switch-phase4-experiment",
+    "/var/tmp/shrek-oracle-fresh",
+    "/var/tmp/shrek-oracle-build.log",
     "patches/switch-shrek-diagnostic-experimental.patch"
   ]
 }
