@@ -35,11 +35,19 @@ int main(void) {
  assert(atrac_stream_window_append(&a,0,8));
  assert(atrac_stream_window_append(&b,0,4));
  /* A producer completes the refill after it has been announced. */
- for(int i=0;i<8;i++) mem[100+i]=(uint8_t)(40+i);
+ for(int i=0;i<4;i++) mem[100+i]=(uint8_t)(40+i);
+ /* Simulate an interleaved partial producer write before the second half. */
  assert(atrac_stream_window_peek(&a,out,12));
  for(int i=0;i<4;i++) assert(out[i]==(uint8_t)(13+i));
+ for(int i=0;i<4;i++) assert(out[i+4]==(uint8_t)(40+i));
+ for(int i=4;i<8;i++) assert(out[i+4]==(uint8_t)(i+1));
+ for(int i=4;i<8;i++) mem[100+i]=(uint8_t)(40+i);
+ assert(atrac_stream_window_peek(&a,out,12));
  for(int i=0;i<8;i++) assert(out[i+4]==(uint8_t)(40+i));
- assert(atrac_stream_window_peek(&b,out,4)); for(int i=0;i<4;i++) assert(out[i]==(uint8_t)(80+i));
+ /* A separate queued context observes a later overwrite without affecting a. */
+ mem[200]=99;
+ assert(atrac_stream_window_peek(&b,out,4)); assert(out[0]==99);
+ for(int i=1;i<4;i++) assert(out[i]==(uint8_t)(80+i));
  atrac_stream_window_consume(&a,6); assert(a.streamWindowQueued==6);
  assert(atrac_stream_window_append(&a,8,6));
  assert(atrac_stream_window_peek(&a,out,12));
@@ -51,6 +59,11 @@ int main(void) {
  assert(atrac_stream_window_append(&a,14,4));
  mem[114]=91;mem[115]=92;mem[100]=93;mem[101]=94;
  assert(atrac_stream_window_peek(&a,out,4)); assert(out[0]==91 && out[1]==92 && out[2]==93 && out[3]==94);
+ /* Reconfiguring a context discards old queued entries and retains b. */
+ a.bufferPos=4; a.bufferValidBytes=3; assert(atrac_stream_window_init(&a));
+ assert(a.streamWindowQueued==3 && atrac_stream_window_peek(&a,out,3));
+ assert(out[0]==44 && out[1]==45 && out[2]==46);
+ assert(atrac_stream_window_peek(&b,out,4) && out[0]==99);
  atrac_stream_window_free(&a); atrac_stream_window_free(&b);
  assert(!a.streamWindow && !b.streamWindow); return 0;
 }
@@ -61,4 +74,4 @@ with tempfile.TemporaryDirectory() as tmp:
     flags = ['-fsanitize=address,undefined', '-fno-omit-frame-pointer'] if args.sanitize else []
     subprocess.run(['cc','-std=c11','-O0','-g','-Wall','-Wextra',*flags,str(c),'-o',str(exe)],check=True)
     subprocess.run([str(exe)],check=True)
-print('PASS: late refill, wrap, queue capacity, reuse and independent contexts')
+print('PASS: late and partial refill, overwrite, wrap, capacity, reconfiguration and independent contexts')

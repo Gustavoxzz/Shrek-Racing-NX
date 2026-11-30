@@ -1,6 +1,6 @@
 # Switch — fase 7: diagnóstico ATRAC experimental
 
-Em cópia isolada da base Switch da fase 5, `patches/switch-atrac-phase7-experimental.patch` adapta a fila ATRAC para ler a memória guest no consumo e remove a escrita no terceiro argumento de `sceAtracAddStreamData`. A regressão sintética `tools/test_atrac_live_refill.py` falhou com a fonte anterior e passou com a fonte adaptada. A revisão Switch difere da desktop; o patch da assinatura desktop, que inclui testes ausentes na cópia Switch, não se aplica diretamente. O teste sintético não comprova execução no console nem cobre todos os ciclos de reuso.
+Em cópia isolada da base Switch da fase 5, `patches/switch-atrac-phase7-experimental.patch` adapta a fila ATRAC para ler a memória guest no consumo e remove a escrita no terceiro argumento de `sceAtracAddStreamData`. A regressão sintética `tools/test_atrac_live_refill.py` falhou com a fonte anterior e passou com a fonte adaptada, inclusive com ASan/UBSan e casos adicionais de escrita parcial, sobrescrita e reconfiguração. A revisão Switch difere da desktop; o patch da assinatura desktop, que inclui testes ausentes na cópia Switch, não se aplica diretamente. O teste sintético não comprova execução no console nem cobre todos os ciclos de reuso.
 
 Build incremental no Ubuntu WSL, com toolchain já existente, em cópia separada da fase 5:
 

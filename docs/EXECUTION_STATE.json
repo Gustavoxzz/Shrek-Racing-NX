@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "0b19549",
+  "last_checkpoint_before_snapshot": "6d9f5c8",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "original/private/phase6-trace/run-live-drive.sh <ISO local>",
-  "last_result": "regressão ATRAC adaptada passou na base Switch e NRO transitório ligou; ensaio de direção desktop ativo",
+  "last_result": "regressões ampliadas de refill e sobrescrita passaram com ASan/UBSan em desktop e Switch; intercalamento é simulado",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -35,7 +35,8 @@
     "corrida carregada offscreen, sem validação de controle ou conclusão",
     "dois patches em execução: frame ATRAC decodificado e deslocamento com Cross",
     "regressão sintética ATRAC na base Switch adaptada",
-    "link ELF/NRO Switch experimental e inspeção estrutural"
+    "link ELF/NRO Switch experimental e inspeção estrutural",
+    "refill parcial, sobrescrita e reconfiguração com ASan/UBSan nas duas bases"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -50,7 +51,7 @@
   "active_processes": [
     "ensaio de aceleração e direção: original/private/phase6-trace/run-phase7-steer.log"
   ],
-  "next_action": "analisar direção e progressão; auditar logging e dependências Switch, manter strict-AOT e hardware pendentes",
+  "next_action": "inspecionar capturas de direção após vblank 30000; testar corrida e validar sincronização real",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
