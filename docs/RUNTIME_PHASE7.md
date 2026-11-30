@@ -1,0 +1,15 @@
+# Runtime desktop — fase 7
+
+O executável Windows experimental foi ligado a partir dos objetos existentes do build oficial `build/shrek-win4`, substituindo apenas a unidade ATRAC por uma cópia compilada com os patches de refill e assinatura. A revisão Nakagawa e o header compartilhado coincidem com a base validada. É uma linkagem incremental diagnóstica: não é uma reconstrução integral nem prova que todos os objetos existentes estejam atualizados.
+
+`tools/build-windows-phase7.ps1` reproduz essa linkagem: exige a revisão fixada, o build oficial e sua lista `link-objects.rsp`, MSYS2 UCRT64 e dependências já preparados. Cria uma cópia isolada dos arquivos alterados, verifica e aplica os dois patches, compila a unidade e gera executável e mapa em diretório novo dentro de `original/private/`. Não sobrescreve uma saída existente. Exemplo:
+
+```powershell
+pwsh -NoProfile -File tools/build-windows-phase7.ps1 -OutputDirectory "CAMINHO_LOCAL_NOVO"
+```
+
+O script foi executado com êxito usando sua saída privada padrão. Outra linkagem equivalente produziu `original/private/phase7-windows/shrek.exe` e `shrek.map`; a fonte diagnóstica com instrumentação é privada.
+
+Um smoke Windows com essa segunda linkagem, ISO local, `--gui`, limite controlado de 900 vblanks e **sem** forçar drivers SDL dummy abriu a janela com presenter Vulkan, inicializou áudio SDL3 pelo dispositivo padrão WASAPI em 44100 Hz estéreo/16 bits, registrou `display_flip` e terminou com código 0. O log relatou underruns no mixer. Isso confirma inicialização do dispositivo, não que música e efeitos tenham sido ouvidos corretamente, nem menu, corrida, controles humanos ou fidelidade audiovisual no Windows. Logs privados em `original/private/phase7-windows/`.
+
+A execução Linux offscreen com os dois patches carregou uma corrida e mostrou deslocamento com Cross mantido, parando perto de uma parede; não concluiu a primeira volta. Um segundo roteiro acrescentou direção e está em análise. Telas privadas e logs estão listados em `PROGRESS.md` e `RESUME.md`. O progresso editorial permanece 25% até uma corrida completa e controlável no desktop.

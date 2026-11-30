@@ -2,6 +2,8 @@
 
 ## Fase 7 — ensaio de aceleração recuperado
 
+- Windows: linkagem incremental separada com os dois patches e script reproduzível; smoke com janela Vulkan e áudio padrão WASAPI terminou código 0 aos 900 vblanks. Houve underruns; áudio audível, corrida e controles humanos não foram validados. Ver `RUNTIME_PHASE7.md`.
+
 - As correções ATRAC foram adaptadas à base Switch isolada; regressão sintética passou e o ELF/NRO diagnóstico ligou. O ELF contém interpretadores e não foi testado em hardware; ver `SWITCH_PHASE7.md`.
 
 - O ensaio privado `run-live-drive.log` usou os dois patches ATRAC, encerrou normalmente aos 50000 vblanks e registrou 2048 amostras no frame antes recusado. Com Cross mantido, 33 capturas mostram deslocamento da posição inicial até próximo de uma parede; o relógio avançou e o indicador permaneceu na volta 1/3. Há alterações no placar e um efeito visual sobre o personagem, mas não se validaram adversários, física, colisão, direção, corrida completa ou tela de resultados. Imagens e roteiro estão em `original/private/phase6-live-drive/` e `original/private/phase6-trace/`. O progresso continua 25%.

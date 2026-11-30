@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "6d9f5c8",
+  "last_checkpoint_before_snapshot": "dd26321",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "original/private/phase6-trace/run-live-drive.sh <ISO local>",
-  "last_result": "regressões ampliadas de refill e sobrescrita passaram com ASan/UBSan em desktop e Switch; intercalamento é simulado",
+  "last_result": "Windows com dois patches: janela Vulkan e WASAPI inicializados, exit 0 em 900 vblanks; underruns; direção desktop em análise",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -36,7 +36,9 @@
     "dois patches em execução: frame ATRAC decodificado e deslocamento com Cross",
     "regressão sintética ATRAC na base Switch adaptada",
     "link ELF/NRO Switch experimental e inspeção estrutural",
-    "refill parcial, sobrescrita e reconfiguração com ASan/UBSan nas duas bases"
+    "refill parcial, sobrescrita e reconfiguração com ASan/UBSan nas duas bases",
+    "build Windows incremental reproduzido com dois patches",
+    "smoke Windows Vulkan/WASAPI exit 0 em 900 vblanks"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -51,7 +53,7 @@
   "active_processes": [
     "ensaio de aceleração e direção: original/private/phase6-trace/run-phase7-steer.log"
   ],
-  "next_action": "inspecionar capturas de direção após vblank 30000; testar corrida e validar sincronização real",
+  "next_action": "comparar trajetórias e progressão na corrida; verificar áudio audível, controles humanos e estabilidade",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -66,6 +68,9 @@
     "original/private/phase6-live-race/",
     "original/private/phase6-live-drive/",
     "patches/switch-atrac-phase7-experimental.patch",
-    "original/private/phase7-switch/"
+    "original/private/phase7-switch/",
+    "tools/build-windows-phase7.ps1",
+    "original/private/phase7-windows/",
+    "original/private/phase7-windows-build/"
   ]
 }
