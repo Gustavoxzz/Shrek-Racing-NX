@@ -21,3 +21,5 @@ A revisão do PPSSPP também possui a implementação `Atrac2`, selecionada quan
 O utilitário `tools/compare_packets.py <captura-a> <captura-b> --offset-a <n> --offset-b <n>` compara arquivos locais limitados a 1 MiB e relata tamanhos, hashes, alinhamento e primeira diferença sem imprimir bytes. Resultados e capturas são privados e não devem ser versionados. Testes sintéticos em `tests/test_compare_packets.py` cobrem igualdade, diferenças, tamanho e limites.
 
 Os dois ensaios locais de captura foram comparados com `tools/compare_packets.py`: ambos tinham 1120 bytes e eram idênticos. O resultado completo com hashes permanece privado. Essa repetição não equivale à comparação com PPSSPP.
+
+A primeira execução PPSSPP instrumentou somente `Atrac` e encerrou por timeout interno de 340 s sem capturas. A segunda instrumentou ambos os caminhos e abriu PACKFILE e activisn.pmf, mas não chegou a `sceAtracDecodeData`. Foi interrompida ao identificar `USE_FFMPEG=OFF`: esse build não é referência audiovisual comparável. Isso é uma limitação do ensaio; não demonstra a causa do comportamento do jogo original. Logs privados preservados e build com FFmpeg integrado iniciado.
