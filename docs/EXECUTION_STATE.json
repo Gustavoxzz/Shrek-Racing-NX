@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "ee0df25",
+  "last_checkpoint_before_snapshot": "20d1b69",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "cmake -S /var/tmp/shrek-oracle-fresh -B /var/tmp/shrek-oracle-fresh/build-oracle -DUSE_FFMPEG=ON -DUSE_SYSTEM_FFMPEG=OFF",
-  "last_result": "refill igual aos dados anteriores; binário de comparação antes/depois compilado e em execução",
+  "last_result": "snapshots antes e depois do refill são idênticos para todos os 9788 bytes; causa ainda não comprovada",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -18,7 +18,8 @@
     "compilação e link PPSSPP com ambos os caminhos ATRAC instrumentados",
     "objeto e link do binário isolado de rastreio ATRAC",
     "comparação local do refill, cabeçalho RIFF e repetição do frame",
-    "compilação e link do binário isolado de snapshots"
+    "compilação e link do binário isolado de snapshots",
+    "comparação binária antes/depois dos 9788 bytes"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -32,9 +33,9 @@
   ],
   "active_processes": [
     "build PPSSPP com FFmpeg integrado: /var/tmp/shrek-oracle-ffmpeg-build.log",
-    "ensaio Nakagawa antes/depois com timeout: original/private/phase6-trace/run-snapshots.log"
+    "ensaio Nakagawa pode estar terminando: verificar original/private/phase6-trace/run-snapshots.log"
   ],
-  "next_action": "comparar refill-before.bin com refill-after.bin e dados esperados; verificar build PPSSPP e capturar referência",
+  "next_action": "rastrear controle e escritas entre GetStreamDataInfo e AddStreamData; verificar build PPSSPP com FFmpeg e comparar stream equivalente",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
