@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "4f3b65b",
+  "last_checkpoint_before_snapshot": "3f93176",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-live-long.sh <ISO local>",
-  "last_result": "smoke encerrou a 12000 vblanks após decodificar frame; hle-thread-selftest com patch retornou 0",
+  "last_result": "teste nativo existente passou com protótipo; regressão separada para argumento A2 está em execução",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -42,9 +42,10 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "smoke prolongado com capturas e entradas programadas: original/private/phase6-trace/run-live-long.log"
+    "smoke prolongado com capturas e entradas: original/private/phase6-trace/run-live-long.log",
+    "regressão A2 no checkout isolado: /var/tmp/shrek-atrac-a2-baseline.log"
   ],
-  "next_action": "verificar capturas e eventos, identificar bloqueios após abertura e validar menu sem inferência por duração",
+  "next_action": "coletar resultado do teste de A2 e capturas do smoke; corrigir interface isoladamente se a regressão confirmar",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
