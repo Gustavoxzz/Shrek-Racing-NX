@@ -22,6 +22,8 @@ PPSSPP com FFmpeg abriu e encerrou as introduções e capturou 670 frames de out
 
 A execução prolongada seguinte esgotou 4096 capturas no stream de tamanho diferente sem correspondências e foi interrompida; dados em `ppsspp-long/`. Instrumentação foi refinada para capturar somente streams em faixa próxima ao tamanho procurado e registrar tamanhos distintos. O ensaio limitado está ativo via `run-oracle-target.sh` e escreve em `ppsspp-target/`; é necessário verificar se o filtro alcança o stream correto.
 
+Para distinguir as threads, foram compiladas cópias isoladas da instrumentação ATRAC e do flight recorder que registram UID nas chamadas e nos stores observados; `original/private/phase6-trace/run-threads.sh` está em execução com timeout, log em `run-threads.log`. Não altera o runtime principal.
+
 Objetivo: port Switch jogável e strict-AOT, sem interpretação/JIT, com áudio, saves e validação física. Não redistribuir dados originais ou código gerado. Leia AGENTS.md e PROGRESS.md primeiro.
 
 Estado: desktop Linux e Windows experimentais iniciam; primeiro framebuffer offscreen mostra logotipo; menu não validado. Link Switch experimental inclui configurações Ben10 e interpretação, não instalar. Base 0x08804000, entrada 0x08804678 e GP 0x08a6ea80 observados no PPSSPP. Nakagawa adba2471bb9963f24533b7422a5e9119bd4c7116; Ben10 a2a30be95d7cfc7cdf66e906093a24efe1f992de e base 70b1d3f83bd2ac445d1a76d6fb05b0bbbbdc5bfa. Testes nativos retornaram 0 com skips; ver RUNTIME_PHASE4.md. Não tratar teste de exemplo ou link como gameplay.

@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "5ca9484",
+  "last_checkpoint_before_snapshot": "b8b5312",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-oracle-target.sh <ISO local>",
-  "last_result": "4096 frames adicionais de outro stream sem correspondência; nova captura dirigida iniciada",
+  "last_result": "stream alvo ainda não observado; binário isolado para atribuição de threads compilado e iniciado",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -22,7 +22,8 @@
     "comparação binária antes/depois dos 9788 bytes",
     "watch limitado e comparação integral do destino após AddStreamData",
     "build PPSSPP com FFmpeg integrado e instrumentação dos dois caminhos ATRAC",
-    "670 frames de outro stream decodificados pelo PPSSPP instrumentado"
+    "670 frames de outro stream decodificados pelo PPSSPP instrumentado",
+    "compilação e link da instrumentação isolada de threads"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -35,9 +36,10 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "PPSSPP com FFmpeg e captura dirigida por faixa de tamanho: original/private/phase6-trace/ppsspp-target/ppsspp-run.log"
+    "PPSSPP captura dirigida: original/private/phase6-trace/ppsspp-target/ppsspp-run.log",
+    "watch ATRAC por thread com timeout: original/private/phase6-trace/run-threads.log"
   ],
-  "next_action": "verificar ATRAC2_STREAM e capturas dirigidas; comparar frame do mesmo stream e retorno; investigar sincronização",
+  "next_action": "coletar UIDs e ordem dos eventos; identificar stream no PPSSPP, comparar frames e investigar sincronização",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
