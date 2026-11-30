@@ -2,6 +2,8 @@
 
 ## Fase 7 — ensaio de aceleração recuperado
 
+- VFPU: teste diferencial isolado passou em 12 casos de exceção LLE e quatro acessos alinhados de `lv.q`/`sv.q`, com código emitido conferido contra o gerador e referência real. Cobertura de ISA, ARM64 e strict-AOT continuam pendentes; ver `STRICT_AOT_PHASE7.md`.
+
 - Segundo ensaio com Cross e direção programados terminou em 50000 vblanks; 65 capturas mostram trajetória visual diferente, mas o jogador permaneceu na volta 1/3 perto de obstáculos. Nenhuma tela de resultados foi observada. Capturas e log privados em `original/private/phase7-live-steer/` e `original/private/phase6-trace/run-phase7-steer.log`.
 
 - Verificação conservadora de strict-AOT rejeitou corretamente o ELF Switch experimental: cinco símbolos conhecidos de interpretação e 5670 linhas de fallback no código gerado. Nove testes públicos passaram; a ferramenta não prova cobertura dinâmica nem ausência de caminhos desconhecidos. Ver `STRICT_AOT_PHASE7.md`.

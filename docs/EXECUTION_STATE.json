@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "356b6a4",
+  "last_checkpoint_before_snapshot": "2d658ad",
   "phase": "phase-7",
   "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "Start-Process shrek.exe --image build/shrek-win4/shrek_image.bin 0x08804000 0x08804678 none none --gui",
-  "last_result": "ensaio Windows mostrou abertura, Vulkan e WASAPI; quit_requested encerrou antes da corrida, origem desconhecida",
+  "last_result": "VFPU: 12 exceções LLE e quatro acessos alinhados passaram contra referências reais; corrida ainda sem conclusão",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -41,7 +41,9 @@
     "smoke Windows Vulkan/WASAPI exit 0 em 900 vblanks",
     "nove testes públicos incluindo verificador strict-AOT",
     "verificador rejeitou o ELF Switch transitório como esperado",
-    "roteiro desktop de direção terminou normalmente com trajetória distinta"
+    "roteiro desktop de direção terminou normalmente com trajetória distinta",
+    "cpu-lle-selftest com 12 exceções e quatro acessos alinhados VFPU diferenciais",
+    "quatro wrappers VFPU sintéticos coincidem com o gerador"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -54,7 +56,7 @@
     "validação física no Switch pendente"
   ],
   "active_processes": [],
-  "next_action": "continuar testes de direção e corrida em ambiente controlado; apurar saída da janela e validar áudio humano sem presumir sua origem",
+  "next_action": "ampliar diferencial VFPU para codificações e ARM64; retomar corrida com controle e investigar saída Windows",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -76,6 +78,9 @@
     "tools/check_strict_aot.py",
     "original/private/phase7-switch/strict-aot-audit.txt",
     "original/private/phase7-live-steer/",
-    "original/private/phase7-windows-interactive/"
+    "original/private/phase7-windows-interactive/",
+    "patches/vfpu-lle-differential-phase7.patch",
+    "tools/check_vfpu_lle_fixture.py",
+    "original/private/phase7-vfpu/"
   ]
 }

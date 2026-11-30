@@ -1,0 +1,84 @@
+--- a/mk/selftests.mk
++++ b/mk/selftests.mk
+@@ -923 +923,5 @@
+-cpu-lle-selftest: $(GENERIC_TITLE_CONFIG_HEADER) $(CPU_LLE_AOT_FIXTURE_C)
++# Differential-only reference interpreter, renamed so the selftest's stub remains intact.
++$(BUILD_DIR)/vfpu_interp_real.o: src/rt/vfpu_interp.c
++	$(CC) $(CFLAGS) -Dsr_vfpu_interp=phase7_vfpu_interp_real -c $< -o $@
++
++cpu-lle-selftest: $(GENERIC_TITLE_CONFIG_HEADER) $(CPU_LLE_AOT_FIXTURE_C) $(BUILD_DIR)/vfpu_interp_real.o
+@@ -925 +929 @@
+-		tests/native/cpu_lle_selftest.c $(CPU_LLE_AOT_FIXTURE_C) src/rt/sr_coro.c src/rt/flight_recorder.c src/rt/guest_interp.c src/rt/domain_mode.c src/rt/stale_code.c src/rt/vfpu_tables.c src/rt/title_config.c src/rt/perf.c -lm
++		tests/native/cpu_lle_selftest.c $(BUILD_DIR)/vfpu_interp_real.o $(CPU_LLE_AOT_FIXTURE_C) src/rt/sr_coro.c src/rt/flight_recorder.c src/rt/guest_interp.c src/rt/domain_mode.c src/rt/stale_code.c src/rt/vfpu_tables.c src/rt/title_config.c src/rt/perf.c -lm
+--- a/tests/native/cpu_lle_selftest.c
++++ b/tests/native/cpu_lle_selftest.c
+@@ -3333,0 +3334,66 @@
++static void phase7_load_plain(CpuState *s) {
++    sr_begin(s, 0x08810000u, 0xd9a00000u); { uint32_t _a = (s->r[13] + 0x00000000u); if (sr_cpu_guard_access(s, _a, 16u, 0, 0x08810000u, 0u, 0u)) { sr_end(s, 0u, 0); return; } if (!sr_guest_span_readable(_a, 16u)) { s->pc=0x08810000u; sr_oor(_a, 0u, 0); fprintf(stderr, "VFPU_ACCESS_OUT_OF_RANGE: pc=0x08810000 word=0xd9a00000\n"); sr_unimplemented(0x08810000u, "VFPU load or store outside guest memory"); sr_end(s, 0u, 0); return; } if (_a & 15u) s->pc=0x08810000u; s->vi[0] = MEM_R32(_a + 0); s->vi[1] = MEM_R32(_a + 4); s->vi[2] = MEM_R32(_a + 8); s->vi[3] = MEM_R32(_a + 12); } sr_end(s, 0u, 0);
++}
++
++static void phase7_load_delay(CpuState *s) {
++    sr_begin(s, 0x08810004u, 0xd9a00000u); { uint32_t _a = (s->r[13] + 0x00000000u); if (sr_cpu_guard_access(s, _a, 16u, 0, 0x08810004u, 0x08810000u, 1u)) { sr_end(s, 0u, 0); return; } if (!sr_guest_span_readable(_a, 16u)) { s->pc=0x08810004u; sr_oor(_a, 0u, 0); fprintf(stderr, "VFPU_ACCESS_OUT_OF_RANGE: pc=0x08810004 word=0xd9a00000\n"); sr_unimplemented(0x08810004u, "VFPU load or store outside guest memory"); sr_end(s, 0u, 0); return; } if (_a & 15u) s->pc=0x08810004u; s->vi[0] = MEM_R32(_a + 0); s->vi[1] = MEM_R32(_a + 4); s->vi[2] = MEM_R32(_a + 8); s->vi[3] = MEM_R32(_a + 12); } sr_end(s, 0u, 0);
++}
++
++static void phase7_store_plain(CpuState *s) {
++    sr_begin(s, 0x08810000u, 0xf9a00000u); { uint32_t _a = (s->r[13] + 0x00000000u); if (sr_cpu_guard_access(s, _a, 16u, 1, 0x08810000u, 0u, 0u)) { sr_end(s, 0u, 0); return; } if (!sr_guest_span_writable(_a, 16u)) { s->pc=0x08810000u; sr_oor(_a, 0u, 1); fprintf(stderr, "VFPU_ACCESS_OUT_OF_RANGE: pc=0x08810000 word=0xf9a00000\n"); sr_unimplemented(0x08810000u, "VFPU load or store outside guest memory"); sr_end(s, 0u, 0); return; } if (_a & 15u) s->pc=0x08810000u; MEM_W32_PC(_a + 0, s->vi[0], 0x08810000u); MEM_W32_PC(_a + 4, s->vi[1], 0x08810000u); MEM_W32_PC(_a + 8, s->vi[2], 0x08810000u); MEM_W32_PC(_a + 12, s->vi[3], 0x08810000u); } sr_end(s, (s->r[13] + 0x00000000u), 16);
++}
++
++static void phase7_store_delay(CpuState *s) {
++    sr_begin(s, 0x08810004u, 0xf9a00000u); { uint32_t _a = (s->r[13] + 0x00000000u); if (sr_cpu_guard_access(s, _a, 16u, 1, 0x08810004u, 0x08810000u, 1u)) { sr_end(s, 0u, 0); return; } if (!sr_guest_span_writable(_a, 16u)) { s->pc=0x08810004u; sr_oor(_a, 0u, 1); fprintf(stderr, "VFPU_ACCESS_OUT_OF_RANGE: pc=0x08810004 word=0xf9a00000\n"); sr_unimplemented(0x08810004u, "VFPU load or store outside guest memory"); sr_end(s, 0u, 0); return; } if (_a & 15u) s->pc=0x08810004u; MEM_W32_PC(_a + 0, s->vi[0], 0x08810004u); MEM_W32_PC(_a + 4, s->vi[1], 0x08810004u); MEM_W32_PC(_a + 8, s->vi[2], 0x08810004u); MEM_W32_PC(_a + 12, s->vi[3], 0x08810004u); } sr_end(s, (s->r[13] + 0x00000000u), 16);
++}
++
++
++static void test_phase7_vfpu_generated_lle_parity(void) {
++    void (*ops[2][2])(CpuState *)={{phase7_load_plain,phase7_load_delay},{phase7_store_plain,phase7_store_delay}};
++    const uint32_t base=0x08981c60u;
++    for (unsigned store=0; store<2; ++store) for (unsigned delay=0; delay<2; ++delay) for (unsigned off=4; off<=12; off+=4) {
++        CpuState generated, interpreted; SrGuestInterpFault fault={0};
++        const uint32_t word=((store ? 0x3eu : 0x36u)<<26)|(13u<<21);
++        fresh_state(&generated); sr_cpu_lle_set_enabled(1); sr_cpu_lle_set_vectors(TEST_VECTOR,TEST_VECTOR,TEST_VECTOR);
++        generated.pc=delay ? TEST_BASE+4u : TEST_BASE; generated.cop0[SR_CP0_STATUS]=TEST_PRE_STATUS; generated.r[13]=base+off;
++        for (unsigned i=0;i<4;++i) { generated.vi[i]=0x13570000u+i; MEM_W32_PC(base+i*4u,0x24680000u+i,TEST_BASE); }
++        interpreted=generated; interpreted.pc=TEST_BASE;
++        MEM_W32_PC(TEST_BASE,delay ? 0x10000001u : word,TEST_BASE);
++        if (delay) MEM_W32_PC(TEST_BASE+4u,word,TEST_BASE+4u);
++        ops[store][delay](&generated);
++        SrGuestInterpResult r=sr_guest_interp_run(&interpreted,TEST_BASE,&fault);
++        CHECK(r==SR_GUEST_INTERP_EXCEPTION,"phase7 interpreter raised store=%u delay=%u offset=%u",store,delay,off);
++        CHECK(generated.pc==interpreted.pc && generated.flow_kind==interpreted.flow_kind,"phase7 PC/flow parity store=%u delay=%u offset=%u",store,delay,off);
++        CHECK(generated.cop0[SR_CP0_STATUS]==interpreted.cop0[SR_CP0_STATUS] && generated.cop0[SR_CP0_CAUSE]==interpreted.cop0[SR_CP0_CAUSE] && generated.cop0[SR_CP0_EPC]==interpreted.cop0[SR_CP0_EPC] && generated.cop0[SR_CP0_BADVADDR]==interpreted.cop0[SR_CP0_BADVADDR],"phase7 COP0 parity store=%u delay=%u offset=%u",store,delay,off);
++        for (unsigned i=0;i<4;++i) {
++            CHECK(generated.vi[i]==interpreted.vi[i] && generated.vi[i]==0x13570000u+i,"phase7 lane unchanged store=%u delay=%u offset=%u lane=%u",store,delay,off,i);
++            CHECK(MEM_R32(base+i*4u)==0x24680000u+i,"phase7 memory unchanged store=%u delay=%u offset=%u lane=%u",store,delay,off,i);
++        }
++    }
++    sr_cpu_lle_reset_config();
++}
++
++
++int phase7_vfpu_interp_real(CpuState *s, uint32_t word);
++static void test_phase7_vfpu_generated_aligned_parity(void) {
++    void (*ops[2][2])(CpuState *)={{phase7_load_plain,phase7_load_delay},{phase7_store_plain,phase7_store_delay}};
++    const uint32_t base=0x08981c60u;
++    for (unsigned store=0;store<2;++store) for (unsigned delay=0;delay<2;++delay) {
++        CpuState generated, reference; uint32_t actual[4];
++        const uint32_t word=((store ? 0x3eu : 0x36u)<<26)|(13u<<21);
++        fresh_state(&generated); sr_cpu_lle_set_enabled(1); sr_cpu_lle_set_vectors(TEST_VECTOR,TEST_VECTOR,TEST_VECTOR);
++        generated.pc=delay ? TEST_BASE+4u : TEST_BASE; generated.cop0[SR_CP0_STATUS]=TEST_PRE_STATUS; generated.r[13]=base;
++        for (unsigned i=0;i<4;++i) { generated.vi[i]=0x13570000u+i; MEM_W32_PC(base+i*4u,0x24680000u+i,TEST_BASE); }
++        reference=generated; ops[store][delay](&generated);
++        for (unsigned i=0;i<4;++i) actual[i]=MEM_R32(base+i*4u);
++        for (unsigned i=0;i<4;++i) MEM_W32_PC(base+i*4u,0x24680000u+i,TEST_BASE);
++        int kind=phase7_vfpu_interp_real(&reference,word);
++        CHECK(kind!=SR_VFPU_OTHER,"phase7 real VFPU handles aligned store=%u delay=%u",store,delay);
++        CHECK(generated.pc==reference.pc && generated.flow_kind==reference.flow_kind,"phase7 aligned PC/flow parity store=%u delay=%u",store,delay);
++        for (unsigned i=0;i<128;++i) CHECK(generated.vi[i]==reference.vi[i],"phase7 aligned lane parity store=%u delay=%u lane=%u",store,delay,i);
++        for (unsigned i=0;i<4;++i) CHECK(actual[i]==MEM_R32(base+i*4u),"phase7 aligned memory parity store=%u delay=%u word=%u",store,delay,i);
++    }
++    fprintf(stderr,"PHASE7_VFPU_DIFFERENTIAL: 12 exception and 4 aligned cases executed\n");
++    sr_cpu_lle_reset_config();
++}
++
+@@ -3361,0 +3428,2 @@
++    test_phase7_vfpu_generated_lle_parity();
++    test_phase7_vfpu_generated_aligned_parity();
