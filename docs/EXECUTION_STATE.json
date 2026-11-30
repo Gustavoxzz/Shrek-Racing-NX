@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "aeac422",
+  "last_checkpoint_before_snapshot": "8f3b6d7",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "original/private/phase6-trace/run-oracle-refill.sh <ISO local>",
-  "last_result": "PPSSPP confirmou candidato em dois frames; Nakagawa captura dados antigos antes de escrita por outra thread",
+  "last_result": "PPSSPP recebeu frame contíguo e decodificou 2048 amostras; diagnóstico de A2 compilado e em execução",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -24,7 +24,8 @@
     "build PPSSPP com FFmpeg integrado e instrumentação dos dois caminhos ATRAC",
     "670 frames de outro stream decodificados pelo PPSSPP instrumentado",
     "compilação e link da instrumentação isolada de threads",
-    "comparação do mesmo frame no PPSSPP: candidato igual e decoder produziu 2048 amostras"
+    "comparação do mesmo frame no PPSSPP: candidato igual e decoder produziu 2048 amostras",
+    "compilação e link do diagnóstico A2"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -37,9 +38,10 @@
     "hardware não validado"
   ],
   "active_processes": [
-    "PPSSPP instrumentado para ordem de refill com entradas programadas: original/private/phase6-trace/ppsspp-refill/ppsspp-run.log"
+    "PPSSPP com rastreio de refill: original/private/phase6-trace/ppsspp-refill/ppsspp-run.log",
+    "Nakagawa com rastreio A2: original/private/phase6-trace/run-a2.log"
   ],
-  "next_action": "comparar chamadas GetStreamDataInfo/AddStreamData e UIDs no mesmo stream; criar regressão de concorrência e wrap antes de corrigir",
+  "next_action": "comparar ordem do refill PPSSPP e Nakagawa, avaliar A2, desenvolver teste de concorrência e wrap e então corrigir",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",

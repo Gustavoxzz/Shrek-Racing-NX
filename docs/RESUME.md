@@ -28,6 +28,8 @@ Diferencial obtido: PPSSPP `Atrac2`, com FFmpeg e entradas programadas, recebeu 
 
 O ensaio PPSSPP com entradas programadas foi encerrado controladamente depois de capturar 2177 frames na faixa alvo: dois coincidem com o candidato e nenhum com o pacote rejeitado. Capturas de tela privadas mostram vídeo, não validam menu. Um segundo build instrumenta GetStreamDataInfo e AddStreamData no PPSSPP com UID e offsets; `run-oracle-refill.sh` está em execução para comparar a ordem de sincronização, com log em `ppsspp-refill/`.
 
+Diagnóstico adicional isolado registra A2, validade do endereço e thread na chamada de refill do jogo, para verificar se a escrita indevida potencial tem efeito concreto. `original/private/phase6-trace/run-a2.sh` está em execução com timeout; log em `run-a2.log`.
+
 Objetivo: port Switch jogável e strict-AOT, sem interpretação/JIT, com áudio, saves e validação física. Não redistribuir dados originais ou código gerado. Leia AGENTS.md e PROGRESS.md primeiro.
 
 Estado: desktop Linux e Windows experimentais iniciam; primeiro framebuffer offscreen mostra logotipo; menu não validado. Link Switch experimental inclui configurações Ben10 e interpretação, não instalar. Base 0x08804000, entrada 0x08804678 e GP 0x08a6ea80 observados no PPSSPP. Nakagawa adba2471bb9963f24533b7422a5e9119bd4c7116; Ben10 a2a30be95d7cfc7cdf66e906093a24efe1f992de e base 70b1d3f83bd2ac445d1a76d6fb05b0bbbbdc5bfa. Testes nativos retornaram 0 com skips; ver RUNTIME_PHASE4.md. Não tratar teste de exemplo ou link como gameplay.
