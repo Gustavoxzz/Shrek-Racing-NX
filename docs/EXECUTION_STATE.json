@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "c994425",
-  "phase": "phase-6",
-  "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
+  "last_checkpoint_before_snapshot": "1eb6938",
+  "phase": "phase-7",
+  "current_task": "verificar direção e completar corrida desktop",
   "last_relevant_command": "original/private/phase6-trace/run-live-drive.sh <ISO local>",
-  "last_result": "corrida carregada offscreen, volta 1/3 e relógio avançando; movimento e conclusão não comprovados",
+  "last_result": "dois patches ativos; Cross produziu deslocamento até parede; 33 capturas; volta 1/3; saída controlada em 50000 vblanks",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -32,22 +32,21 @@
     "hle-thread-selftest upstream isolado com patch, código 0",
     "menu desktop offscreen e avanço por entrada programada",
     "hle-thread-selftest com patches de refill e assinatura; sentinela A2 preservada",
-    "corrida carregada offscreen, sem validação de controle ou conclusão"
+    "corrida carregada offscreen, sem validação de controle ou conclusão",
+    "dois patches em execução: frame ATRAC decodificado e deslocamento com Cross"
   ],
   "failed_tests": [
-    "stream ATRAC3+ recusado no ensaio do jogo"
+    "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
   ],
   "blockers": [
-    "decoder GHA 0",
-    "sem menu validado",
-    "fallback VFPU",
-    "runtime Switch ainda contém Ben10 e interpretadores",
-    "hardware não validado"
+    "direção e corrida completa não validadas",
+    "áudio real e controles humanos não validados",
+    "patch de refill experimental requer regressões de sobrescrita e sincronização",
+    "backend Switch e strict-AOT pendentes",
+    "validação física no Switch pendente"
   ],
-  "active_processes": [
-    "ensaio com Cross mantido, dois patches e timeout: original/private/phase6-trace/run-live-drive.log"
-  ],
-  "next_action": "verificar frame no início e depois da entrada mantida, posição, voltas e resultado da corrida",
+  "active_processes": [],
+  "next_action": "executar roteiro com Cross e direção antes da parede; inspecionar trajetória e progressão de voltas",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -59,6 +58,7 @@
     "patches/atrac-live-refill-experimental.patch",
     "original/private/phase6-live-long/",
     "patches/atrac-add-stream-arity.patch",
-    "original/private/phase6-live-race/"
+    "original/private/phase6-live-race/",
+    "original/private/phase6-live-drive/"
   ]
 }

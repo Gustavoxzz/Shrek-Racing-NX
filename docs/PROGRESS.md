@@ -1,5 +1,9 @@
 # Progresso — 2026-11-26
 
+## Fase 7 — ensaio de aceleração recuperado
+
+- O ensaio privado `run-live-drive.log` usou os dois patches ATRAC, encerrou normalmente aos 50000 vblanks e registrou 2048 amostras no frame antes recusado. Com Cross mantido, 33 capturas mostram deslocamento da posição inicial até próximo de uma parede; o relógio avançou e o indicador permaneceu na volta 1/3. Há alterações no placar e um efeito visual sobre o personagem, mas não se validaram adversários, física, colisão, direção, corrida completa ou tela de resultados. Imagens e roteiro estão em `original/private/phase6-live-drive/` e `original/private/phase6-trace/`. O progresso continua 25%.
+
 ## Fase 6 — menu desktop experimental
 
 - A execução experimental com entradas programadas carregou uma corrida: capturas privadas `original/private/phase6-live-race/frame_v30321.ppm` e `frame_v35951.ppm` mostram pista, personagem, posição e volta 1/3, com relógio avançando. A posição do jogador permanece semelhante nas capturas; movimento controlado e corrida completa não foram demonstrados. O progresso permanece em 25%.
