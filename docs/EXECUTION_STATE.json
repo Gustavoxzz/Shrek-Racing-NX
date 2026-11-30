@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "ada1775",
+  "last_checkpoint_before_snapshot": "411c735",
   "phase": "phase-6",
   "current_task": "capturar entrada equivalente do PPSSPP e comparar stream ATRAC",
   "last_relevant_command": "cmake --build /var/tmp/shrek-oracle-fresh/build-oracle --target PPSSPPHeadless -j 2 com includes locais",
-  "last_result": "capturas repetidas Nakagawa idênticas; build PPSSPP retomado após prover GLU isolado e submódulos OpenXR e relacionados",
+  "last_result": "dois pacotes Nakagawa iguais; instrumentação e scripts PPSSPP preparados, compilação ainda em andamento",
   "changed_files": [
     "docs/ATRAC_PHASE5.md",
     "docs/RESUME.md",
@@ -12,7 +12,8 @@
   "passed_tests": [
     "native-core-tests exit 0 com skips",
     "smokes Windows e WSL controlados",
-    "teste isolado videorec"
+    "teste isolado videorec",
+    "sintaxe dos scripts privados de captura e comparação"
   ],
   "failed_tests": [
     "stream ATRAC3+ recusado no ensaio do jogo"
@@ -34,6 +35,7 @@
     "/var/tmp/shrek-oracle-fresh",
     "/var/tmp/shrek-oracle-build.log",
     "patches/switch-shrek-diagnostic-experimental.patch",
-    "/var/tmp/shrek-oracle-deps"
+    "/var/tmp/shrek-oracle-deps",
+    "original/private/phase6-trace/run-oracle.sh"
   ]
 }
