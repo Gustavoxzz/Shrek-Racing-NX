@@ -1,0 +1,94 @@
+--- a/src/rt/switch/switch_main.c
++++ b/src/rt/switch/switch_main.c
+@@ -31,0 +32,38 @@
++/* Separate FILE streams feed one capped sink. Flush every write so early crashes
++ * retain evidence. Writes after the cap are discarded, not sent to the SD. */
++#define DIAG_LOG_LIMIT (2u * 1024u * 1024u)
++static FILE *diag_sink;
++static size_t diag_bytes;
++static Mutex diag_mutex;
++static int diag_write(void *cookie, const char *buffer, size_t size) {
++    (void)cookie;
++    if (size == 0) return 0;
++    mutexLock(&diag_mutex);
++    size_t avail = DIAG_LOG_LIMIT - diag_bytes;
++    size_t count = (size_t)size < avail ? (size_t)size : avail;
++    if (count) {
++        static const char marker[] = "\nSHREK_NX_DIAGNOSTIC: log cap reached; further output discarded\n";
++        if ((size_t)size > avail && avail >= sizeof(marker) - 1) {
++            count = avail - (sizeof(marker) - 1);
++            diag_bytes += fwrite(buffer, 1, count, diag_sink);
++            diag_bytes += fwrite(marker, 1, sizeof(marker) - 1, diag_sink);
++        } else {
++            diag_bytes += fwrite(buffer, 1, count, diag_sink);
++        }
++        fflush(diag_sink);
++    }
++    mutexUnlock(&diag_mutex);
++    return (int)size;
++}
++static int diag_open(void) {
++    diag_sink = fopen("log.txt", "w");
++    if (!diag_sink) return 0;
++    FILE *err = funopen(NULL, NULL, diag_write, NULL, NULL);
++    FILE *out = funopen(NULL, NULL, diag_write, NULL, NULL);
++    if (!err || !out) return 0;
++    stderr = err; stdout = out;
++    setvbuf(stderr, NULL, _IONBF, 0);
++    setvbuf(stdout, NULL, _IONBF, 0);
++    return 1;
++}
++
+@@ -42,4 +80,2 @@
+-    freopen("log.txt", "w", stderr);
+-    freopen("log.txt", "a", stdout);
+-    setvbuf(stderr, NULL, _IOLBF, 0);
+-    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: initializing; title=%s base=%s entry=%s\n", NK_SWITCH_TITLE, NK_SWITCH_BASE, NK_SWITCH_ENTRY);
++    if (!diag_open()) return 1;
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: hardware-preview-1; stock clocks; log cap 2 MiB; title=%s base=%s entry=%s\n", NK_SWITCH_TITLE, NK_SWITCH_BASE, NK_SWITCH_ENTRY);
+--- a/src/rt/switch/gui_switch.c
++++ b/src/rt/switch/gui_switch.c
+@@ -45 +44,0 @@
+-static int s_boost;
+@@ -47 +45,0 @@
+-static AppletHookCookie s_applet_hook;
+@@ -61,16 +58,0 @@
+-
+-/* The console's own performance mode: the CPU at 1785 MHz and the GPU at its minimum. Asked for
+- * again after the system's menus and docking, which can change the clocks. */
+-static void boost_request(void) {
+-    const Result rc = appletSetCpuBoostMode(ApmCpuBoostMode_FastLoad);
+-    if (R_SUCCEEDED(rc)) s_boost = 1;
+-    else fprintf(stderr, "gui_switch: CPU boost unavailable (0x%x)\n", (unsigned)rc);
+-}
+-
+-static void on_applet_event(AppletHookType hook, void *param) {
+-    (void)param;
+-    if (!s_boost) return;
+-    if (hook == AppletHookType_OnFocusState || hook == AppletHookType_OnOperationMode ||
+-        hook == AppletHookType_OnPerformanceMode)
+-        boost_request();
+-}
+@@ -93,5 +74,0 @@
+-            /* An empty boost.txt beside the game requests the official boost. */
+-            if (access("boost.txt", F_OK) == 0) {
+-                boost_request();
+-                if (s_boost) appletHook(&s_applet_hook, on_applet_event, NULL);
+-            }
+@@ -119,4 +95,0 @@
+-    if (s_boost) {
+-        appletUnhook(&s_applet_hook);
+-        appletSetCpuBoostMode(ApmCpuBoostMode_Normal);
+-    }
+@@ -192 +165 @@
+-    if (!appletMainLoop()) s_quit = 1;
++    if (!appletMainLoop() && !s_quit) { fprintf(stderr, "SHREK_NX_DIAGNOSTIC: system exit requested\n"); s_quit = 1; }
+@@ -214 +187 @@
+-    if ((held & HidNpadButton_Plus) && (held & HidNpadButton_Minus)) s_quit = 1;
++    if ((held & HidNpadButton_Plus) && (held & HidNpadButton_Minus) && !s_quit) { fprintf(stderr, "SHREK_NX_DIAGNOSTIC: plus/minus exit requested\n"); s_quit = 1; }
+--- a/src/rt/driver.c
++++ b/src/rt/driver.c
+@@ -626,0 +627,3 @@
++#ifdef __SWITCH__
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: initial registers pc=%08x gp=%08x sp=%08x ra=%08x\n", s.pc, s.r[28], s.r[29], s.r[31]);
++#endif

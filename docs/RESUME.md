@@ -38,3 +38,5 @@ A ferramenta PPSSPP headless usada dispõe de `--press` e `--screenshot-at`; o r
 A matriz VFPU sintética ampliada passou em 256 combinações alinhadas no x86-64; veja `STRICT_AOT_PHASE7.md`. A corrida com controle ajustável continuava executando na abertura na última verificação; confirmar processo e último vblank antes de atuar.
 
 Ensaio offscreen ajustável: corrida e resposta visual a aceleração e direção sintética observadas, com obstáculos e volta 1/3; máscara restaurada a zero no vblank 38745. O processo continuava ativo ao registrar; verificar seu estado antes de continuar. Não há corrida concluída. Ver `RUNTIME_PHASE7.md`.
+
+Pacote de primeiro teste físico preparado em `dist/Shrek-Racing-NX-Hardware-Preview/`; veja `SWITCH_HARDWARE_PREVIEW.md` e o LEIA-ME local. Build transitório com interpretação; GP CPU inicial zero registrado para investigação, sem validação física. Não publicar o pacote.

@@ -1,11 +1,13 @@
 {
-  "last_checkpoint_before_snapshot": "7f688f6",
-  "phase": "phase-7",
-  "current_task": "verificar direção e completar corrida desktop",
-  "last_relevant_command": "original/private/phase6-trace/run-phase7-live-control.sh <ISO local>",
-  "last_result": "corrida offscreen respondeu a aceleração e direção sintéticas; obstáculos e volta 1/3; máscara zerada",
+  "last_checkpoint_before_snapshot": "10ad2b3",
+  "phase": "phase-7-hardware-preview",
+  "current_task": "primeiro teste físico depende de execução no console",
+  "last_relevant_command": "make -C /tmp/shrek-phase7-switch/ben10 -f Makefile.switch -j2 PACKAGE_DIR=/tmp/shrek-phase7-switch/generated OPT_RT=-O0 OPT_GEN=-O0",
+  "last_result": "NRO diagnóstico ligado e pacote local preparado; integridade validada no host; teste físico pendente",
   "changed_files": [
-    "docs/RUNTIME_PHASE7.md",
+    "patches/switch-hardware-preview-phase7.patch",
+    "tools/test_switch_preview_log.py",
+    "docs/SWITCH_HARDWARE_PREVIEW.md",
     "docs/RESUME.md",
     "docs/EXECUTION_STATE.json"
   ],
@@ -44,22 +46,24 @@
     "roteiro desktop de direção terminou normalmente com trajetória distinta",
     "cpu-lle-selftest com 12 exceções e quatro acessos alinhados VFPU diferenciais",
     "quatro wrappers VFPU sintéticos coincidem com o gerador",
-    "matriz VFPU diferencial: 256 casos alinhados sintéticos x86-64"
+    "matriz VFPU diferencial: 256 casos alinhados sintéticos x86-64",
+    "NRO NRO0/ASET/NACP e ELF AArch64 inspecionados",
+    "cópias ISO/imagem/NRO e 16 arquivos VFPU coincidem por SHA-256",
+    "callback de log testado em host: limite 2 MiB, marcador e flush",
+    "patches ATRAC e hardware verificaram aplicação reversa",
+    "refill ATRAC sintético passou com sanitizers na base Switch"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
   ],
   "blockers": [
-    "corrida completa e tela de resultados não validadas",
-    "áudio real ouvido e controles humanos não validados",
-    "refill ATRAC experimental ainda requer validação integral de concorrência e reuso",
-    "backend Switch e strict-AOT pendentes",
-    "validação física no Switch pendente"
+    "teste físico do NRO, persistência do log e saída segura pendentes",
+    "GP CPU inicial zero difere do valor GP do módulo observado; equivalência do bootstrap não confirmada",
+    "build diagnóstico contém interpretação e não é strict-AOT",
+    "áudio e controles no console não validados"
   ],
-  "active_processes": [
-    "ensaio offscreen de controle ajustável: original/private/phase6-trace/run-phase7-live-control.log"
-  ],
-  "next_action": "verificar processo e imagens atuais; continuar controle e tentar concluir corrida sem supor fidelidade física",
+  "active_processes": [],
+  "next_action": "executar o pacote no Switch em ambiente homebrew já configurado, coletar log antes de executar novamente e analisar resultado",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -86,6 +90,9 @@
     "tools/check_vfpu_lle_fixture.py",
     "original/private/phase7-vfpu/",
     "original/private/phase6-trace/live-pad.txt",
-    "original/private/phase7-live-control/"
+    "original/private/phase7-live-control/",
+    "dist/Shrek-Racing-NX-Hardware-Preview/",
+    "original/private/phase7-hardware-preview/",
+    "patches/switch-hardware-preview-phase7.patch"
   ]
 }
