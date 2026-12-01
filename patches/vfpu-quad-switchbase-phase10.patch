@@ -1,0 +1,35 @@
+--- a/tools/codegen.py
++++ b/tools/codegen.py
+@@ -72,0 +73,2 @@
++    # Experimental direct lv.q/sv.q lowering for the C backend.
++    aot_vfpu_quad: bool = False
+@@ -2279,0 +2282,18 @@
++        if OPTIONS.aot_vfpu_quad:
++            store = op == 0x3e
++            guard = ""
++            if lle_cpu:
++                in_delay = 1 if delay_branch_pc is not None else 0
++                branch = G(delay_branch_pc) if delay_branch_pc is not None else "0u"
++                guard = (f"if (sr_cpu_guard_access(s, _a, 16u, {int(store)}, "
++                         f"{G(addr)}, {branch}, {in_delay}u)) {{ sr_end(s, 0u, 0); return; }} ")
++            span = "sr_guest_span_writable" if store else "sr_guest_span_readable"
++            parts = (" ".join(f"MEM_W32_PC(_a + {i*4}, s->vi[{idx[i]}], {G(addr)});" for i in range(4))
++                     if store else " ".join(f"s->vi[{idx[i]}] = MEM_R32(_a + {i*4});" for i in range(4)))
++            # Match this revision's invalid-span interpreter and generated caller.
++            fail = (f"s->pc={G(addr)}; sr_oor(_a, 0u, {int(store)}); "
++                    f"fprintf(stderr, \"VFPU_UNSUPPORTED: pc=0x{addr:08x} word=0x{w:08x} issue=326\\n\"); "
++                    f"sr_unimplemented({G(addr)}, \"VFPU unsupported encoding; issue #326\"); "
++                    "sr_end(s, 0u, 0); return;")
++            return (f"{{ uint32_t _a = {base}; {guard}if (!{span}(_a, 16u)) {{ {fail} }} "
++                    f"if (_a & 15u) s->pc={G(addr)}; {parts} }}"), (base if store else None), (16 if store else 0)
+@@ -4997 +5017 @@
+-    "[--miss-seeds=FILE] [--code-capture=PATH]...\n"
++    "[--miss-seeds=FILE] [--code-capture=PATH]... [--aot-vfpu-quad]\n"
+@@ -5047,0 +5068 @@
++    flag("--aot-vfpu-quad", "experimental static lv.q/sv.q; other fallbacks remain")
+@@ -5096,0 +5118,2 @@
++    if cli.aot_vfpu_quad and backend != "c":
++        raise _Refusal(2, "--aot-vfpu-quad currently supports only the C backend\n")
+@@ -5280,0 +5304,2 @@
++    if cli.aot_vfpu_quad:
++        OPTIONS.aot_vfpu_quad = True
