@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);p.add_argument('--sanitize',action='store_true');a=p.parse_args()
 sys.path.insert(0,str(a.checkout.resolve()/'tools'))
 import codegen
 cli=codegen._command_line_parser().parse_args(["--aot-vfpu-quad"])
@@ -56,7 +56,8 @@ int main(void){
     with tempfile.TemporaryDirectory(prefix='shrek-vfpu-refusal-') as d:
         c=Path(d)/'fixture.c'; exe=Path(d)/'fixture';c.write_text(source)
         for opt in ('-O0','-O2'):
-            subprocess.run(['cc','-std=c11',opt,str(c),'-o',str(exe)],check=True)
+            flags=['-fsanitize=address,undefined','-fno-omit-frame-pointer'] if a.sanitize else []
+            subprocess.run(['cc','-std=c11',opt,*flags,str(c),'-o',str(exe)],check=True)
             result=subprocess.run([str(exe)],capture_output=True,text=True)
             if result.returncode: raise SystemExit(('sv.q' if store else 'lv.q')+' '+opt+' failed exit '+str(result.returncode))
 print('PASS: emitted HLE quad memory bounds, refusal and state at O0 and O2')
