@@ -31,3 +31,12 @@ O build ARM64 quad AOT foi concluído com código 0 em 172,84 s, com 23 unidades
 `tools/test_vfpu_quad_arm64_execute.py` compilou e executou em user-mode ARM64 via QEMU (ambiente Linux isolado, não PSP nem Switch) 128 funções sintéticas da revisão Switch-base em 12 endereços a -O0 e -O2, comparando emissão padrão e quad AOT com oráculo sintético; passou. O teste não comprova semântica do runtime real ou desempenho físico. `tools/test_vfpu_quad_switchbase.py --sanitize` também passou com ASan/UBSan x86-64. O pacote `qemu-user` foi baixado e extraído sem instalação no sistema em `/var/tmp/shrek-phase10-qemu`; é usado apenas como ambiente de teste.
 
 Um build desktop separado da revisão Nakagawa fixada, com ambos patches ATRAC e `--aot-vfpu-quad`, está em andamento para testar o código gerado em execução. Log privado `original/private/phase10/desktop-aot-build.log`; confirmar o resultado antes de usar o executável.
+
+Com a revisão Switch-base `70b1d3f83bd2ac445d1a76d6fb05b0bbbbdc5bfa` exportada em diretório novo, aplique somente `vfpu-quad-switchbase-phase10.patch` usando `git apply --unidiff-zero --check` e depois `git apply --unidiff-zero`. Para conferir o oráculo sintético: `python3 tools/test_vfpu_quad_switchbase.py <checkout> --sanitize`. A geração privada efetiva usou:
+
+```sh
+python3 <checkout-70b1>/tools/codegen.py <BOOT.BIN-local> <diretorio-privado-novo>/shrek_recomp.c \
+  --base=0x08804000 --funcs-per-chunk=2000 --target-chunk-bytes=4000000 --aot-vfpu-quad
+```
+
+A pasta de geração foi provida com `sr_title_config.h` genérico idêntico ao usado pelo Preview 2. O Makefile Switch foi executado em cópia isolada da árvore fase 9 com `PACKAGE_DIR=/tmp/shrek-phase10-generated-aot OPT_RT=-O2 OPT_GEN=-O0 -j1`. A geração e a compilação não modificam o Preview 2; não adicionar código gerado ao Git. Logs e comparação normalizada ficam em `original/private/phase10/`.
