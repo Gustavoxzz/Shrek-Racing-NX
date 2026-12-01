@@ -5,7 +5,9 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);p.add_argument('rootfs',type=Path);p.add_argument('qemu',type=Path);a=p.parse_args()
+import time
+p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);p.add_argument('rootfs',type=Path);p.add_argument('qemu',type=Path);p.add_argument('--repeat',type=int,default=1);a=p.parse_args()
+if not 1 <= a.repeat <= 10000: p.error('--repeat must be in 1..10000')
 sys.path.insert(0,str(a.checkout.resolve()/'tools'));import codegen
 root=a.rootfs.resolve();rows=[codegen.vreg_indices(i,4) for i in range(64)]
 pre=r'''
@@ -45,7 +47,7 @@ for mode in (0,1):
 for mode in (0,1):lines.append('static void (*ops%d[128])(CpuState*)={%s};\n'%(mode,','.join(names[mode])))
 lines.append(r'''
 static int test(void){const uint32_t addr[]={0,1,4,15,16,47,48,49,64,65,0xfffffffcu,0xffffffffu};
- for(unsigned f=0;f<128;f++)for(unsigned k=0;k<12;k++){
+ for(unsigned rep=0;rep<REPEAT;rep++)for(unsigned f=0;f<128;f++)for(unsigned k=0;k<12;k++){
   CpuState a={0},b={0};a.pc=b.pc=0x9999;a.r[4]=b.r[4]=addr[k];for(unsigned i=0;i<128;i++)a.vi[i]=b.vi[i]=0x12345678u+i;
   for(unsigned i=0;i<64;i++)mem[i]=(unsigned char)(i+1);oor=unimpl=0;ops0[f](&a);unsigned ao=oor,au=unimpl;unsigned char saved[64];for(unsigned i=0;i<64;i++)saved[i]=mem[i];
   for(unsigned i=0;i<64;i++)mem[i]=(unsigned char)(i+1);oor=unimpl=0;ops1[f](&b);
@@ -55,11 +57,13 @@ static int test(void){const uint32_t addr[]={0,1,4,15,16,47,48,49,64,65,0xffffff
   for(unsigned i=0;i<64;i++)if(saved[i]!=mem[i])return 4;
  }return 0;}
 void _start(void){register long x0 __asm__("x0")=test();register long x8 __asm__("x8")=93;__asm__ volatile("svc 0" : : "r"(x0),"r"(x8) : "memory");__builtin_unreachable();}
-''')
+'''.replace('REPEAT',str(a.repeat)))
 with tempfile.TemporaryDirectory(prefix='shrek-arm64-exec-',dir=root/'tmp') as tmp:
  d=Path(tmp);(d/'quad.c').write_text(''.join(lines),encoding='utf-8')
  source='/'+str((d/'quad.c').relative_to(root));out='/'+str((d/'quad').relative_to(root))
  for opt in ('-O0','-O2'):
   subprocess.run(['chroot',str(root),'/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc','-march=armv8-a','-ffreestanding','-fno-builtin','-nostdlib','-static','-Wl,-e,_start','-fno-strict-aliasing','-ffp-contract=off',opt,source,'-o',out],check=True,timeout=120)
-  subprocess.run([str(a.qemu.resolve()),str(d/'quad')],check=True,timeout=60)
+  start=time.monotonic()
+  subprocess.run([str(a.qemu.resolve()),str(d/'quad')],check=True,timeout=120)
+  print(opt,'qemu_host_seconds=%.4f'%(time.monotonic()-start),flush=True)
 print('PASS: ARM64 Linux user-mode via QEMU; 128 synthetic operations x 12 addresses, O0/O2; not Switch hardware')

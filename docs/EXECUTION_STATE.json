@@ -1,16 +1,14 @@
 {
-  "last_checkpoint_before_snapshot": "cd2bf7a",
+  "last_checkpoint_before_snapshot": "9a83ceb",
   "phase": "phase-10",
-  "current_task": "validar build desktop com gerador VFPU quad AOT e patches ATRAC",
-  "last_relevant_command": "make -j1 CC=gcc PYTHON=python3 GAME_NAME=shrek GAME_ELF=<BOOT privado> GAME_BASE=0x08804000 GAME_ENTRY=0x08804678 BUILD_DIR=build/shrek-aot RECOMP_OPT=-O0 RUNTIME_OPT=-O0 CODEGEN_USER_ARGS=--aot-vfpu-quad all",
-  "last_result": "build quad Switch ligado; fontes sem chamadas VFPU, ELF ainda contém cinco símbolos de interpretação; teste ARM64 sintético via QEMU passou",
+  "current_task": "finalizar baseline desktop pareado e comparar smoke",
+  "last_relevant_command": "make -j1 em /var/tmp/shrek-phase10-desktop-baseline com CODEGEN_USER_ARGS vazio e ambos patches ATRAC",
+  "last_result": "desktop quad AOT ligou e passou smoke até abertura de vídeo e 1800 vblanks; referência anterior atingiu os mesmos marcos",
   "changed_files": [
+    "tools/test_vfpu_quad_arm64_execute.py",
     "docs/PHASE10.md",
     "docs/RESUME.md",
-    "docs/EXECUTION_STATE.json",
-    "patches/vfpu-quad-switchbase-phase10.patch",
-    "tools/test_vfpu_quad_switchbase.py",
-    "tools/test_vfpu_quad_arm64_execute.py"
+    "docs/EXECUTION_STATE.json"
   ],
   "passed_tests": [
     "native-core-tests exit 0 com skips",
@@ -67,7 +65,9 @@
     "fontes quad AOT da base Switch mantêm 13209 funções sem outras diferenças após normalizar 5670 linhas",
     "23 unidades quad AOT Switch compilaram e ligaram; fontes com zero chamadas VFPU, ELF com cinco símbolos proibidos",
     "teste sintético ARM64 via QEMU passou em O0/O2 com 128 funções e 12 endereços",
-    "teste sintético Switch-base passou com ASan/UBSan x86-64"
+    "teste sintético Switch-base passou com ASan/UBSan x86-64",
+    "smoke desktop quad AOT offscreen até 1800 vblanks com leitura de packfile e vídeo; saída 0",
+    "comparação ARM64 sintética via QEMU repetida três vezes em O0/O2"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -79,9 +79,9 @@
     "corrida e gameplay no Switch não validados"
   ],
   "active_processes": [
-    "build desktop quad AOT com timeout de 1800s; log original/private/phase10/desktop-aot-build.log"
+    "build desktop baseline pareado com timeout de 1800s; original/private/phase10/desktop-baseline-paired-build.log"
   ],
-  "next_action": "verificar build desktop e executar smoke controlado com AOT; comparar resultados sem declarar strict-AOT",
+  "next_action": "conferir build baseline pareado e executar comparação controlada com quad AOT; manter Preview 2 inalterado",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -124,6 +124,10 @@
     "/var/tmp/shrek-nx-toolchain/bundle/rootfs/tmp/shrek-phase10-generated-aot",
     "original/private/phase10/shrek-racing-nx-quad-aot.nro",
     "/var/tmp/shrek-phase10-qemu/root/usr/bin/qemu-aarch64",
-    "/var/tmp/shrek-phase10-desktop-aot"
+    "/var/tmp/shrek-phase10-desktop-aot",
+    "/var/tmp/shrek-phase10-desktop-baseline",
+    "original/private/phase10/desktop-smoke-baseline/",
+    "original/private/phase10/desktop-smoke-quad-aot/",
+    "original/private/phase10/qemu-synthetic-timings.json"
   ]
 }

@@ -1,3 +1,7 @@
+# Phase 10 — smoke desktop quad AOT
+
+O build desktop Nakagawa quad AOT ligou e alcançou vídeo inicial offscreen com áudio dummy, encerrando controladamente em 1800 vblanks. Uma referência anterior alcançou os mesmos marcos; as capturas não são equivalentes pixel a pixel e sua instrumentação difere. Um segundo baseline pareado está sendo compilado em cópia isolada; verificar processo e log antes de repetir. Ver `PHASE10.md`. Nenhuma prova de gameplay ou strict-AOT.
+
 # Phase 10 — execução sintética ARM64
 
 O NRO experimental quad AOT ligado está em `original/private/phase10/`; o ELF ainda contém cinco símbolos proibidos e não é strict-AOT. Em Linux/QEMU ARM64, comparação sintética da emissão padrão e quad passou em -O0/-O2; não equivale ao Switch. O build desktop quad com dois patches ATRAC está em andamento, log `original/private/phase10/desktop-aot-build.log`; verificar processo antes de repetir. Ver `PHASE10.md`.

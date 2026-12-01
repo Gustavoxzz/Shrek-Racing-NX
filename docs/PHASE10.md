@@ -40,3 +40,11 @@ python3 <checkout-70b1>/tools/codegen.py <BOOT.BIN-local> <diretorio-privado-nov
 ```
 
 A pasta de geração foi provida com `sr_title_config.h` genérico idêntico ao usado pelo Preview 2. O Makefile Switch foi executado em cópia isolada da árvore fase 9 com `PACKAGE_DIR=/tmp/shrek-phase10-generated-aot OPT_RT=-O2 OPT_GEN=-O0 -j1`. A geração e a compilação não modificam o Preview 2; não adicionar código gerado ao Git. Logs e comparação normalizada ficam em `original/private/phase10/`.
+
+## Execução desktop exploratória e medidas sintéticas
+
+O build desktop Nakagawa isolado com `--aot-vfpu-quad` e as duas correções ATRAC terminou com código 0. A auditoria das oito fontes geradas encontrou zero chamadas conhecidas, mas o ELF ainda contém seis símbolos de interpretação e falha no gate strict-AOT. Em ensaios offscreen separados com saída controlada aos 1800 vblanks e áudio dummy, tanto esse executável quanto uma referência anterior leram `PACKFILE.DAT` e `activisn.pmf`, apresentaram conteúdo e terminaram com código 0; não houve diagnóstico de acesso VFPU recusado ou alvo ausente no trecho. As capturas mostram a mesma sequência inicial, com diferenças temporais e de pixels; os dois executáveis não são builds pareados idênticos, e a referência tem instrumentação adicional. Isso não comprova equivalência de gameplay nem que uma quad AOT tenha sido efetivamente executada. Logs, imagens e comparação ficam em `original/private/phase10/desktop-smoke-*`; não publicar.
+
+Três medições do teste sintético ARM64 sob QEMU user-mode, repetindo 100 vezes os 128 x 12 casos que comparam caminhos padrão e AOT, produziram medianas de 2,6231 s para C -O0 e 0,9674 s para C -O2. Elas incluem tradução QEMU, ambos os caminhos e concorrência com a compilação desktop; não são tempos do jogo nem previsão de desempenho no Switch. Dados brutos em `original/private/phase10/qemu-synthetic-timings.json`.
+
+Uma segunda referência desktop está sendo construída em cópia isolada do mesmo runtime, com geração padrão e os mesmos patches ATRAC, para comparar a mudança AOT sem a instrumentação adicional da referência anterior. Consultar `original/private/phase10/desktop-baseline-paired-build.log` e o processo antes de repetir.
