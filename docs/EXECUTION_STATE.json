@@ -1,16 +1,19 @@
 {
-  "last_checkpoint_before_snapshot": "5b4599c",
+  "last_checkpoint_before_snapshot": "d90562d",
   "phase": "phase-10",
-  "current_task": "compilar perfil ARM64 O2 isolado e validar fallbacks VFPU",
+  "current_task": "terminar compilação ARM64 O2 isolada e validar perfil",
   "last_relevant_command": "make -C /tmp/shrek-phase10-o2/ben10 -f Makefile.switch -j1 PACKAGE_DIR=/tmp/shrek-phase7-switch/generated OPT_RT=-O2 OPT_GEN=-O2 com -W para cada unidade gerada",
-  "last_result": "integridade dos pacotes Preview 2 verificada; auditoria encontrou 5670 chamadas VFPU em 23 fontes e 5 símbolos; compilação O2 iniciada",
+  "last_result": "gerador VFPU opt-in e diferenciais O0/O2 passaram; 128 funções sintéticas ARM64 compilaram; build real O2 continua",
   "changed_files": [
-    "patches/switch-hardware-preview2.patch",
-    "tools/test_switch_ge_lifecycle.py",
-    "tools/test_switch_audio_lifecycle.py",
-    "docs/HARDWARE_PHASE9.md",
+    "patches/vfpu-quad-optin-phase10.patch",
+    "patches/vfpu-quad-differential-phase10.patch",
+    "tools/test_vfpu_quad_refusal.py",
+    "tools/test_vfpu_quad_arm64.py",
+    "tools/inventory_vfpu_fallbacks.py",
+    "tools/check_vfpu_lle_fixture.py",
+    "tests/test_inventory_vfpu_fallbacks.py",
+    "docs/PHASE10.md",
     "docs/RESUME.md",
-    "docs/PROGRESS.md",
     "docs/EXECUTION_STATE.json"
   ],
   "passed_tests": [
@@ -58,7 +61,12 @@
     "nove testes públicos e hle-thread-selftest passaram na fase 9",
     "teste GE com dez ciclos start/drain/stop e teste de áudio com dois ciclos passaram em mocks host",
     "regressão sintética ATRAC ASan/UBSan e teste de log passaram na fase 9",
-    "Preview 2 NRO/NACP e cópias privadas verificados"
+    "Preview 2 NRO/NACP e cópias privadas verificados",
+    "geração padrão igual em 366 encodings VFPU ao gerador fixado",
+    "opção quad AOT sem fallback nos 366 encodings estáticos em HLE e LLE",
+    "selftest VFPU com referência real a O0 e O2; 256 casos alinhados e oito HLE adicionais",
+    "128 funções sintéticas quad cross-compiladas ARM64 O2 sem símbolo VFPU interpretado",
+    "11 testes públicos WSL e 33 testes do gerador"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -72,7 +80,7 @@
   "active_processes": [
     "compilação ARM64 O2 com timeout de 3600s; log original/private/phase10/arm64-o2-build.log"
   ],
-  "next_action": "verificar compilação O2; classificar e testar substituição dos fallbacks VFPU sem alterar Preview 2",
+  "next_action": "aguardar build O2 e conferir log, ELF/NRO, flags, tamanhos, símbolos e integridade Preview 2",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",

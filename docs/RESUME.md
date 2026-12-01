@@ -1,3 +1,7 @@
+# Phase 10 — atualização VFPU
+
+O gerador Nakagawa isolado tem opção experimental `--aot-vfpu-quad`, default preservado e restrita ao backend C. Testes diferenciais e patches reproduzíveis estão em `PHASE10.md`; não integrar ao runtime Switch sem validar as diferenças de ABI/semântica, e não considerar strict-AOT final. A compilação ARM64 O2 separada ainda deve ser verificada no log/processo antes de retomada.
+
 # Atualização Phase 10
 
 Preview 2 foi preservado e verificado; hashes privados em `original/private/phase10/preview2-integrity.json`. A compilação ARM64 `OPT_RT=-O2 OPT_GEN=-O2` foi iniciada em árvore isolada; verificar processo e log antes de repetir. A auditoria atual encontrou 5670 fallbacks VFPU em 23 fontes; detalhes em `PHASE10.md`. O teste físico permanece previsto para 17h30 de Brasília e não foi executado para Preview 2.
