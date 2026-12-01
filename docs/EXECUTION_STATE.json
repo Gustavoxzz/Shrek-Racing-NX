@@ -1,14 +1,14 @@
 {
-  "last_checkpoint_before_snapshot": "9a83ceb",
+  "last_checkpoint_before_snapshot": "05135f3",
   "phase": "phase-10",
-  "current_task": "finalizar baseline desktop pareado e comparar smoke",
-  "last_relevant_command": "make -j1 em /var/tmp/shrek-phase10-desktop-baseline com CODEGEN_USER_ARGS vazio e ambos patches ATRAC",
-  "last_result": "desktop quad AOT ligou e passou smoke até abertura de vídeo e 1800 vblanks; referência anterior atingiu os mesmos marcos",
+  "current_task": "identificar execução dinâmica de operações VFPU AOT e continuar auditoria",
+  "last_relevant_command": "smokes privados em original/private/phase10/desktop-paired-* com SR_DETERMINISTIC_CLOCK=1 e SR_EXIT_AT_VBLANK=1800",
+  "last_result": "smoke desktop pareado determinístico passou: 210 objetos runtime idênticos, dois frames idênticos, saída 0; execução de quad ainda não medida",
   "changed_files": [
-    "tools/test_vfpu_quad_arm64_execute.py",
     "docs/PHASE10.md",
     "docs/RESUME.md",
-    "docs/EXECUTION_STATE.json"
+    "docs/EXECUTION_STATE.json",
+    "tools/test_generated_quad_arm64.py"
   ],
   "passed_tests": [
     "native-core-tests exit 0 com skips",
@@ -67,7 +67,10 @@
     "teste sintético ARM64 via QEMU passou em O0/O2 com 128 funções e 12 endereços",
     "teste sintético Switch-base passou com ASan/UBSan x86-64",
     "smoke desktop quad AOT offscreen até 1800 vblanks com leitura de packfile e vídeo; saída 0",
-    "comparação ARM64 sintética via QEMU repetida três vezes em O0/O2"
+    "comparação ARM64 sintética via QEMU repetida três vezes em O0/O2",
+    "baseline e quad AOT desktop compartilham 210 objetos runtime idênticos; 13209 funções iguais após normalização",
+    "smoke desktop pareado: dois frames idênticos, abertura de packfile/vídeo e saída 0 a 1800 vblanks",
+    "uma função gerada testada no ARM64 QEMU com 100 pares de endereços e memória/interpretação simuladas"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -78,10 +81,8 @@
     "build contém interpretação e não é strict-AOT",
     "corrida e gameplay no Switch não validados"
   ],
-  "active_processes": [
-    "build desktop baseline pareado com timeout de 1800s; original/private/phase10/desktop-baseline-paired-build.log"
-  ],
-  "next_action": "conferir build baseline pareado e executar comparação controlada com quad AOT; manter Preview 2 inalterado",
+  "active_processes": [],
+  "next_action": "instrumentar contador diagnóstico de lv.q/sv.q AOT para verificar execução no smoke sem modificar Preview 2",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -128,6 +129,9 @@
     "/var/tmp/shrek-phase10-desktop-baseline",
     "original/private/phase10/desktop-smoke-baseline/",
     "original/private/phase10/desktop-smoke-quad-aot/",
-    "original/private/phase10/qemu-synthetic-timings.json"
+    "original/private/phase10/qemu-synthetic-timings.json",
+    "original/private/phase10/desktop-paired-baseline/",
+    "original/private/phase10/desktop-paired-quad-aot/",
+    "original/private/phase10/desktop-paired-frames.json"
   ]
 }

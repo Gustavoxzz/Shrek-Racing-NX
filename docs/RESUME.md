@@ -1,3 +1,7 @@
+# Phase 10 — comparação pareada
+
+Baseline desktop e quad AOT usam 210 objetos de runtime idênticos; os 13209 corpos gerados diferem somente nas 5670 linhas quad normalizadas. Smoke determinístico offscreen: packfile e vídeo abertos, saída 0 em 1800 vblanks e dois frames iguais nos mesmos pontos. Isso não prova execução de uma quad nem gameplay; ver `PHASE10.md`. O teste físico #002 segue usando Preview 2.
+
 # Phase 10 — smoke desktop quad AOT
 
 O build desktop Nakagawa quad AOT ligou e alcançou vídeo inicial offscreen com áudio dummy, encerrando controladamente em 1800 vblanks. Uma referência anterior alcançou os mesmos marcos; as capturas não são equivalentes pixel a pixel e sua instrumentação difere. Um segundo baseline pareado está sendo compilado em cópia isolada; verificar processo e log antes de repetir. Ver `PHASE10.md`. Nenhuma prova de gameplay ou strict-AOT.
