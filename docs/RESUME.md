@@ -1,3 +1,11 @@
+# Phase 10 — execução sintética ARM64
+
+O NRO experimental quad AOT ligado está em `original/private/phase10/`; o ELF ainda contém cinco símbolos proibidos e não é strict-AOT. Em Linux/QEMU ARM64, comparação sintética da emissão padrão e quad passou em -O0/-O2; não equivale ao Switch. O build desktop quad com dois patches ATRAC está em andamento, log `original/private/phase10/desktop-aot-build.log`; verificar processo antes de repetir. Ver `PHASE10.md`.
+
+# Phase 10 — builds ARM64 isolados
+
+O perfil runtime/código gerado -O2 ligou um NRO separado em `dist/Shrek-Racing-NX-ARM64-O2-Experimental/`; o Preview 2 continua reservado ao teste #002. O gerador da base Switch foi adaptado opcionalmente para quad VFPU e regenerou as fontes privadas; build ARM64 quad está em andamento. Verificar o processo e `original/private/phase10/arm64-quad-aot-build.log` antes de repetir. Nenhum novo build foi executado no Switch; strict-AOT não está comprovado. Detalhes em `PHASE10.md`.
+
 # Phase 10 — atualização VFPU
 
 O gerador Nakagawa isolado tem opção experimental `--aot-vfpu-quad`, default preservado e restrita ao backend C. Testes diferenciais e patches reproduzíveis estão em `PHASE10.md`; não integrar ao runtime Switch sem validar as diferenças de ABI/semântica, e não considerar strict-AOT final. A compilação ARM64 O2 separada ainda deve ser verificada no log/processo antes de retomada.

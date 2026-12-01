@@ -1,20 +1,16 @@
 {
-  "last_checkpoint_before_snapshot": "d90562d",
+  "last_checkpoint_before_snapshot": "cd2bf7a",
   "phase": "phase-10",
-  "current_task": "terminar compilação ARM64 O2 isolada e validar perfil",
-  "last_relevant_command": "make -C /tmp/shrek-phase10-o2/ben10 -f Makefile.switch -j1 PACKAGE_DIR=/tmp/shrek-phase7-switch/generated OPT_RT=-O2 OPT_GEN=-O2 com -W para cada unidade gerada",
-  "last_result": "gerador VFPU opt-in e diferenciais O0/O2 passaram; 128 funções sintéticas ARM64 compilaram; build real O2 continua",
+  "current_task": "validar build desktop com gerador VFPU quad AOT e patches ATRAC",
+  "last_relevant_command": "make -j1 CC=gcc PYTHON=python3 GAME_NAME=shrek GAME_ELF=<BOOT privado> GAME_BASE=0x08804000 GAME_ENTRY=0x08804678 BUILD_DIR=build/shrek-aot RECOMP_OPT=-O0 RUNTIME_OPT=-O0 CODEGEN_USER_ARGS=--aot-vfpu-quad all",
+  "last_result": "build quad Switch ligado; fontes sem chamadas VFPU, ELF ainda contém cinco símbolos de interpretação; teste ARM64 sintético via QEMU passou",
   "changed_files": [
-    "patches/vfpu-quad-optin-phase10.patch",
-    "patches/vfpu-quad-differential-phase10.patch",
-    "tools/test_vfpu_quad_refusal.py",
-    "tools/test_vfpu_quad_arm64.py",
-    "tools/inventory_vfpu_fallbacks.py",
-    "tools/check_vfpu_lle_fixture.py",
-    "tests/test_inventory_vfpu_fallbacks.py",
     "docs/PHASE10.md",
     "docs/RESUME.md",
-    "docs/EXECUTION_STATE.json"
+    "docs/EXECUTION_STATE.json",
+    "patches/vfpu-quad-switchbase-phase10.patch",
+    "tools/test_vfpu_quad_switchbase.py",
+    "tools/test_vfpu_quad_arm64_execute.py"
   ],
   "passed_tests": [
     "native-core-tests exit 0 com skips",
@@ -66,7 +62,12 @@
     "opção quad AOT sem fallback nos 366 encodings estáticos em HLE e LLE",
     "selftest VFPU com referência real a O0 e O2; 256 casos alinhados e oito HLE adicionais",
     "128 funções sintéticas quad cross-compiladas ARM64 O2 sem símbolo VFPU interpretado",
-    "11 testes públicos WSL e 33 testes do gerador"
+    "11 testes públicos WSL e 33 testes do gerador",
+    "perfil ARM64 O2 compilou e ligou 23 unidades; NRO e NACP inspecionados",
+    "fontes quad AOT da base Switch mantêm 13209 funções sem outras diferenças após normalizar 5670 linhas",
+    "23 unidades quad AOT Switch compilaram e ligaram; fontes com zero chamadas VFPU, ELF com cinco símbolos proibidos",
+    "teste sintético ARM64 via QEMU passou em O0/O2 com 128 funções e 12 endereços",
+    "teste sintético Switch-base passou com ASan/UBSan x86-64"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -78,9 +79,9 @@
     "corrida e gameplay no Switch não validados"
   ],
   "active_processes": [
-    "compilação ARM64 O2 com timeout de 3600s; log original/private/phase10/arm64-o2-build.log"
+    "build desktop quad AOT com timeout de 1800s; log original/private/phase10/desktop-aot-build.log"
   ],
-  "next_action": "aguardar build O2 e conferir log, ELF/NRO, flags, tamanhos, símbolos e integridade Preview 2",
+  "next_action": "verificar build desktop e executar smoke controlado com AOT; comparar resultados sem declarar strict-AOT",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -117,6 +118,12 @@
     "dist/Shrek-Racing-NX-Hardware-Preview-2-Atualizacao/",
     "patches/switch-hardware-preview2.patch",
     "original/private/phase10/",
-    "patches/switch-hardware-preview2.patch"
+    "patches/switch-hardware-preview2.patch",
+    "dist/Shrek-Racing-NX-ARM64-O2-Experimental/",
+    "patches/vfpu-quad-switchbase-phase10.patch",
+    "/var/tmp/shrek-nx-toolchain/bundle/rootfs/tmp/shrek-phase10-generated-aot",
+    "original/private/phase10/shrek-racing-nx-quad-aot.nro",
+    "/var/tmp/shrek-phase10-qemu/root/usr/bin/qemu-aarch64",
+    "/var/tmp/shrek-phase10-desktop-aot"
   ]
 }
