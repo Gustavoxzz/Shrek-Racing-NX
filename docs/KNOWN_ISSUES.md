@@ -9,3 +9,7 @@
 - Um frame ATRAC3+ foi recusado após cópia prematura do buffer; o protótipo lê o conteúdo atualizado e decodificou o frame equivalente ao PPSSPP. O patch e o áudio completo ainda exigem validação.
 - Inspeção local em `work/phase2-ppsspp/ext/at3_standalone/atrac3plus.cpp` mostra a mesma recusa explícita para GHA amplitude mode 0 na implementação de referência copiada. Isso não prova que o PSP ou toda configuração do PPSSPP rejeite o stream; testar se o frame de entrada está íntegro e alinhado antes de concluir que falta apenas implementar esse modo.
 - Testes no hardware Switch, renderização, áudio, persistência e desempenho ainda não foram realizados.
+
+## Preview 2 — pendências físicas
+
+A causa das piscadas, dos controles não entregues e da mensagem do sistema ao sair ainda não foi demonstrada. O encerramento das threads foi corrigido e testado com mocks; requer confirmação em hardware. Vídeo, desempenho, saves, estabilidade e strict-AOT seguem sem validação. Ver `HARDWARE_PHASE9.md`.

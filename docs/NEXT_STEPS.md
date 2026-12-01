@@ -17,3 +17,7 @@ Fase 2: concluir a suíte nativa no filesystem Linux e registrar status real; va
 3. Preparar manifesto compatível com a revisão escolhida sem adivinhar valores, validar esquema e plano.
 4. Executar codegen apenas quando os pré-requisitos e testes sintéticos estiverem validados; registrar cobertura e falhas.
 5. Adaptar e testar runtime e backend em etapas, preservando licenças e proibindo interpretação no produto final.
+
+## Fase 9 — próximo teste
+
+Executar o Hardware Test #002 com o Preview 2 em GE síncrono e assíncrono, salvar o log de cada modo antes de reiniciar e verificar entrada, esperas e encerramento. Instruções e limitações em `HARDWARE_PHASE9.md` e no LEIA-ME privado.

@@ -1,0 +1,23 @@
+# Hardware Test #001 e Preview 2 — fase 9
+
+No Hardware Test #001, o responsável relatou em Switch físico inicialização do NRO, logotipos, vídeos, música e tela inicial. Não conseguiu navegar; piscadas, tela preta com áudio e engasgos foram observados. + e - solicitaram saída; houve mensagem de erro do sistema após o retorno. Esse relato é evidência de inicialização física, não de menu funcional ou gameplay. O log original foi copiado para `original/private/hardware-test-001/log.txt` e verificado contra a origem; o vídeo não estava disponível. Nenhum log, vídeo, ISO ou NRO é público. A pontuação continua 25%, pois a regra de 30% exige corrida desktop concluída; marco físico é separado.
+
+O log confirma deko3d, worker GE, audout estéreo 48 kHz, primeiro display flip e espera em sceGeListSync; também há atividade posterior e eventos MPEG durante intervalos sem flip. Isso não prova deadlock permanente. A chamada imediata `sceDisplaySetFrameBuf` com erro 0x80000107 é rejeitada pelo runtime quando formato/stride divergem do framebuffer latched; a implementação PPSSPP local da revisão identificada aplica a mesma regra. O log, por si só, não prova a causa de cada piscada. GP inicial zero evoluiu para 0x08a6ea80 em threads observadas; nenhuma alteração foi feita no GP. As chamadas importadas no título incluem sceCtrlSetSamplingMode e sceCtrlPeekBufferPositive; o primeiro log não instrumentava todas as entradas, portanto não comprova a causa da falha de controle.
+
+Correções e diagnóstico no patch `patches/switch-hardware-preview2.patch`, aplicado sobre a árvore Preview 1 com `git apply --unidiff-zero --check` e `git apply --unidiff-zero` (somente na base fixada, pois o patch tem contexto zero): GE síncrono padrão, assíncrono selecionado por `asyncge.txt` (e `nogethread.txt` prevalece); registro limitado de estados HID e amostras sceCtrl e de esperas GE; contador separado de chamadas ao interpretador VFPU; marcadores de shutdown. O antigo worker GE era infinito e `ge_async_stop` não o encerrava; agora drena, envia comando de parada, aguarda e fecha a thread antes de destruir o renderer. O mixer de áudio também não tinha rotina de parada; agora recebe sinal atômico, é aguardado, e audout e buffers são finalizados após o join. A relação dessas falhas concretas com a mensagem de erro físico ainda é hipótese. Os contadores de áudio distinguem drenagem parcial e quadros descartados; drenagem parcial não prova underrun audível. O logger permanece com limite de 2 MiB e flush do sink, mas os streams são line-buffered. O log ainda é substituído por nova execução; fazer backup antes.
+
+O runtime e ATRAC foram recompilados em -O2 (94 linhas de compilação verificadas); os objetos gerados do jogo foram reutilizados em -O0. O Makefile herdado aplica -O3 especificamente a ge.c e -O2 ao H.264, como no build anterior; não foi adicionado fast-math nem alteração de clock. Não foi realizado perfil C ou comparação de desempenho no Switch. A contagem VFPU é emitida durante saída normal, mede chamadas ao helper e pode ser omitida se o log atingir o limite ou houver falha; contadores MIPS zerados não provam strict-AOT.
+
+Testes: nove testes públicos; teste do callback de log; dez ciclos start/drain/stop do worker GE com mocks pthread; dois ciclos de inicialização/fila/saída de áudio com mocks; regressão sintética ATRAC com ASan/UBSan; `hle-thread-selftest` na base Nakagawa isolada (código 0, com desvios conhecidos em seu log). Os mocks não são prova de comportamento libnx, GPU, audio ou memória ARM64 no console. O patch e as correções ATRAC foram verificados por aplicação reversa; ELF AArch64 e NRO/NACP foram inspecionados. Ambas as cópias do novo NRO coincidem por SHA-256. O pacote completo utiliza cópias idênticas dos dados do Preview 1; o incremental contém apenas o NRO e instruções.
+
+Build no WSL, com árvore isolada e toolchain existentes:
+
+```sh
+chroot /var/tmp/shrek-nx-toolchain/bundle/rootfs /usr/bin/env \
+ DEVKITPRO=/opt/devkitpro DEVKITA64=/opt/devkitpro/devkitA64 \
+ PATH=/opt/devkitpro/tools/bin:/usr/bin:/bin \
+ make -C /tmp/shrek-phase9-switch/ben10 -f Makefile.switch -j2 \
+ PACKAGE_DIR=/tmp/shrek-phase7-switch/generated OPT_RT=-O2 OPT_GEN=-O0
+```
+
+Artefatos privados: `dist/Shrek-Racing-NX-Hardware-Preview-2/`, `dist/Shrek-Racing-NX-Hardware-Preview-2-Atualizacao/`, `original/private/phase9-hardware-preview2/`. O teste #002 deve comparar síncrono e assíncrono, entradas e encerramento, salvando um log separado para cada execução. Fontes flash0 ausentes, desempenho, flicker, sincronização GE, duração das esperas, controle real, GPU, PCM, shutdown libnx e gameplay continuam sem diagnóstico conclusivo ou validação física do Preview 2.

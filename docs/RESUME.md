@@ -1,3 +1,7 @@
+# Atualização prioritária — Hardware Test #001 / Preview 2
+
+O responsável confirmou execução física até a tela inicial, vídeos e áudio no Preview 1, sem controle funcional e com erro ao sair. O log original está privado em `original/private/hardware-test-001/log.txt`; o vídeo não está disponível. Preview 2 e instruções completas/incrementais estão prontos em `dist/`; GE síncrono é padrão e `asyncge.txt` seleciona o assíncrono. Veja `HARDWARE_PHASE9.md` para alterações, testes, GP, perfil -O2/-O0 e limitações. O Preview 2 ainda não foi testado fisicamente. O progresso segue 25%. Os históricos abaixo preservam o estado anterior ao teste físico e devem ser lidos como históricos.
+
 # Retomada
 
 Leia `AGENTS.md`, `PROGRESS.md` e `EXECUTION_STATE.json`. Reconcilie o snapshot com `git status`, o log Git, processos e logs antes de agir. Preserve modificações locais existentes, inclusive diferenças de fim de linha; não execute operações destrutivas no Git. Histórico e evidências detalhadas estão em `ATRAC_PHASE5.md` e nos relatórios anteriores.

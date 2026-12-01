@@ -1,14 +1,16 @@
 {
-  "last_checkpoint_before_snapshot": "10ad2b3",
-  "phase": "phase-7-hardware-preview",
-  "current_task": "primeiro teste físico depende de execução no console",
-  "last_relevant_command": "make -C /tmp/shrek-phase7-switch/ben10 -f Makefile.switch -j2 PACKAGE_DIR=/tmp/shrek-phase7-switch/generated OPT_RT=-O0 OPT_GEN=-O0",
-  "last_result": "NRO diagnóstico ligado e pacote local preparado; integridade validada no host; teste físico pendente",
+  "last_checkpoint_before_snapshot": "39489fe",
+  "phase": "phase-9-hardware-preview-2",
+  "current_task": "Hardware Test #002: comparar modos GE, controles e encerramento",
+  "last_relevant_command": "make -C /tmp/shrek-phase9-switch/ben10 -f Makefile.switch -j2 PACKAGE_DIR=/tmp/shrek-phase7-switch/generated OPT_RT=-O2 OPT_GEN=-O0",
+  "last_result": "Preview 2 ligado e pacotes locais preparados; teste físico #001 confirmado pelo responsável e log privado; Preview 2 não testado no console",
   "changed_files": [
-    "patches/switch-hardware-preview-phase7.patch",
-    "tools/test_switch_preview_log.py",
-    "docs/SWITCH_HARDWARE_PREVIEW.md",
+    "patches/switch-hardware-preview2.patch",
+    "tools/test_switch_ge_lifecycle.py",
+    "tools/test_switch_audio_lifecycle.py",
+    "docs/HARDWARE_PHASE9.md",
     "docs/RESUME.md",
+    "docs/PROGRESS.md",
     "docs/EXECUTION_STATE.json"
   ],
   "passed_tests": [
@@ -51,19 +53,24 @@
     "cópias ISO/imagem/NRO e 16 arquivos VFPU coincidem por SHA-256",
     "callback de log testado em host: limite 2 MiB, marcador e flush",
     "patches ATRAC e hardware verificaram aplicação reversa",
-    "refill ATRAC sintético passou com sanitizers na base Switch"
+    "refill ATRAC sintético passou com sanitizers na base Switch",
+    "Preview 1 executou fisicamente até tela inicial segundo relato e log",
+    "nove testes públicos e hle-thread-selftest passaram na fase 9",
+    "teste GE com dez ciclos start/drain/stop e teste de áudio com dois ciclos passaram em mocks host",
+    "regressão sintética ATRAC ASan/UBSan e teste de log passaram na fase 9",
+    "Preview 2 NRO/NACP e cópias privadas verificados"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
   ],
   "blockers": [
-    "teste físico do NRO, persistência do log e saída segura pendentes",
-    "GP CPU inicial zero difere do valor GP do módulo observado; equivalência do bootstrap não confirmada",
-    "build diagnóstico contém interpretação e não é strict-AOT",
-    "áudio e controles no console não validados"
+    "Preview 2 ainda não testado fisicamente; controles, sincronização GE, áudio e encerramento em libnx pendentes",
+    "motivos das piscadas, lentidão e mensagem de erro físico ainda não comprovados",
+    "build contém interpretação e não é strict-AOT",
+    "corrida e gameplay no Switch não validados"
   ],
   "active_processes": [],
-  "next_action": "executar o pacote no Switch em ambiente homebrew já configurado, coletar log antes de executar novamente e analisar resultado",
+  "next_action": "executar Hardware Test #002 em modo GE síncrono e assíncrono, salvar cada log antes de reiniciar e analisar HID/sceCtrl e shutdown",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -93,6 +100,11 @@
     "original/private/phase7-live-control/",
     "dist/Shrek-Racing-NX-Hardware-Preview/",
     "original/private/phase7-hardware-preview/",
-    "patches/switch-hardware-preview-phase7.patch"
+    "patches/switch-hardware-preview-phase7.patch",
+    "original/private/hardware-test-001/log.txt",
+    "original/private/phase9-hardware-preview2/",
+    "dist/Shrek-Racing-NX-Hardware-Preview-2/",
+    "dist/Shrek-Racing-NX-Hardware-Preview-2-Atualizacao/",
+    "patches/switch-hardware-preview2.patch"
   ]
 }

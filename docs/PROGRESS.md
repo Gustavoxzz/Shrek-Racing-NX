@@ -64,3 +64,7 @@ O projeto está em pesquisa inicial. Não existe port jogável, NRO ou teste em 
 - `native-core-tests`: tentativa falhou na ligação por ausência de SDL3 e Vulkan; NKSTATE passou 1.212 verificações antes da falha. A suíte completa não está validada.
 
 Referências e ambientes locais são ignorados pelo Git; ver REFERENCES.md e BUILD.md para reconstrução. Não versionar saídas derivadas do jogo.
+
+## Hardware Test #001 — marco separado
+
+Segundo relato do responsável e log local, o Preview 1 inicializou em Switch físico, reproduziu vídeos e áudio e apresentou a tela inicial. Navegação, corrida e saída sem erro não foram confirmadas. Preview 2 preparado para teste; ver `HARDWARE_PHASE9.md`. O progresso permanece 25% conforme a regra anterior de corrida desktop.
