@@ -1,0 +1,179 @@
+--- a/Makefile.switch
++++ b/Makefile.switch
+@@ -16 +16 @@
+-APP_NAME    ?= Shrek Racing NX (diagnostic)
++APP_NAME    ?= Shrek Racing NX - Hardware Preview 2
+@@ -18 +18 @@
+-APP_VERSION ?= 1.0.0
++APP_VERSION ?= 2.0.0
+--- a/src/rt/switch/ge_async.c
++++ b/src/rt/switch/ge_async.c
+@@ -28 +28 @@
+-typedef enum { JOB_LIST_BEGIN, JOB_RUN, JOB_DIRTY, JOB_PRESENT } JobType;
++typedef enum { JOB_LIST_BEGIN, JOB_RUN, JOB_DIRTY, JOB_PRESENT, JOB_STOP } JobType;
+@@ -129,2 +129,2 @@
+-        worker_do(&job);
+-        /* Only now: a join must not return while the job is still running. */
++        if (job.type != JOB_STOP) worker_do(&job);
++        /* Publish completion before terminating, then allow threadWaitForExit. */
+@@ -131,0 +132 @@
++        if (job.type == JOB_STOP) return;
+@@ -178,0 +180 @@
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: GE worker draining\n");
+@@ -179,0 +182,8 @@
++    const Job stop = {JOB_STOP, 0, 0, 0};
++    job_push_raw(&stop);
++    Result rc = threadWaitForExit(&s_worker);
++    if (R_FAILED(rc)) {
++        fprintf(stderr, "SHREK_NX_DIAGNOSTIC: GE worker join failed 0x%x\n", (unsigned)rc);
++        return;
++    }
++    threadClose(&s_worker);
+@@ -180,0 +191,2 @@
++    s_worker_handle = 0;
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: GE worker stopped\n");
+--- a/src/rt/switch/gui_switch.c
++++ b/src/rt/switch/gui_switch.c
+@@ -10,0 +11 @@
++#include <stdlib.h>
+@@ -74 +75,4 @@
+-            if (access("nogethread.txt", F_OK) != 0) ge_async_start();
++            if (access("asyncge.txt", F_OK) == 0 && access("nogethread.txt", F_OK) != 0) {
++                if (!ge_async_start()) fprintf(stderr, "SHREK_NX_DIAGNOSTIC: GE worker start failed; synchronous fallback\n");
++            }
++            fprintf(stderr, "SHREK_NX_DIAGNOSTIC: GE mode=%s\n", ge_async_active() ? "async" : "sync");
+@@ -93,0 +98 @@
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: GUI shutdown begin\n");
+@@ -95,0 +101,2 @@
++    if (ge_async_active()) { fprintf(stderr, "SHREK_NX_DIAGNOSTIC: GUI cleanup deferred: GE worker still active\n"); return; }
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: renderer shutdown begin\n");
+@@ -97,0 +105 @@
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: GUI shutdown complete\n");
+@@ -186,0 +195,6 @@
++    static uint64_t last_held = UINT64_MAX;
++    static uint8_t last_lx = 128, last_ly = 128;
++    if (held != last_held || abs((int)s_lx - (int)last_lx) >= 24 || abs((int)s_ly - (int)last_ly) >= 24) {
++        fprintf(stderr, "SHREK_NX_INPUT: hid=%016llx psp=%08x lx=%u ly=%u\n", (unsigned long long)held, buttons, s_lx, s_ly);
++        last_held = held; last_lx = s_lx; last_ly = s_ly;
++    }
+--- a/src/rt/switch/switch_main.c
++++ b/src/rt/switch/switch_main.c
+@@ -65,2 +65,2 @@
+-    setvbuf(stderr, NULL, _IONBF, 0);
+-    setvbuf(stdout, NULL, _IONBF, 0);
++    setvbuf(stderr, NULL, _IOLBF, 0);
++    setvbuf(stdout, NULL, _IOLBF, 0);
+@@ -81 +81 @@
+-    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: hardware-preview-1; stock clocks; log cap 2 MiB; title=%s base=%s entry=%s\n", NK_SWITCH_TITLE, NK_SWITCH_BASE, NK_SWITCH_ENTRY);
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: hardware-preview-2; base=39489fe; rt=O2 guest=O0; stock clocks; log cap 2 MiB; title=%s base=%s entry=%s\n", NK_SWITCH_TITLE, NK_SWITCH_BASE, NK_SWITCH_ENTRY);
+--- a/src/rt/switch/audio_switch.c
++++ b/src/rt/switch/audio_switch.c
+@@ -9,0 +10 @@
++#include <stdatomic.h>
+@@ -44,2 +45,3 @@
+-static int s_paused;
+-static volatile int s_stop;
++static _Atomic int s_paused;
++static _Atomic int s_stop;
++static uint64_t s_partial_drains, s_dropped_frames;
+@@ -60,0 +63,3 @@
++        /* Empty channels are normal; a partially drained active queue is only a
++         * starvation indicator, not proof of an audible hardware underrun. */
++        if (q->count && q->count < frames) s_partial_drains++;
+@@ -122,0 +128,2 @@
++    atomic_store_explicit(&s_stop, 0, memory_order_relaxed);
++    atomic_store_explicit(&s_paused, 0, memory_order_relaxed);
+@@ -160,0 +168,2 @@
++    if ((uint32_t)nframes > QUEUE_FRAMES - q->count)
++        s_dropped_frames += (uint32_t)nframes - (QUEUE_FRAMES - q->count);
+@@ -183 +192,8 @@
+-void sr_audio_dump_stats(void) {}
++void sr_audio_dump_stats(void) {
++    if (!s_active) return;
++    mutexLock(&s_lock);
++    uint32_t queued = 0;
++    for (int i = 0; i < AUDIO_CHANNELS; i++) queued += s_queues[i].count;
++    fprintf(stderr, "SHREK_NX_AUDIO: queued_frames=%u partial_drains=%llu dropped_frames=%llu\n", queued, (unsigned long long)s_partial_drains, (unsigned long long)s_dropped_frames);
++    mutexUnlock(&s_lock);
++}
+@@ -184,0 +201,21 @@
++
++/* Stop producers before calling this: the mixer owns audout buffers until it joins. */
++void sr_audio_shutdown_switch(void) {
++    if (!s_active) return;
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: audio shutdown begin\n");
++    sr_audio_dump_stats();
++    atomic_store_explicit(&s_stop, 1, memory_order_release);
++    Result rc = threadWaitForExit(&s_thread);
++    if (R_FAILED(rc)) {
++        fprintf(stderr, "SHREK_NX_DIAGNOSTIC: audio thread join failed 0x%x\n", (unsigned)rc);
++        return;
++    }
++    threadClose(&s_thread);
++    rc = audoutStopAudioOut();
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: audout stop result=0x%x\n", (unsigned)rc);
++    audoutExit();
++    for (int i = 0; i < BLOCK_COUNT; i++) { free(s_block_memory[i]); s_block_memory[i] = NULL; }
++    for (int i = 0; i < AUDIO_CHANNELS; i++) { free(s_queues[i].frames); s_queues[i].frames = NULL; s_queues[i].count = s_queues[i].read = 0; }
++    s_active = 0;
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: audio shutdown complete\n");
++}
+--- a/src/rt/hle_input.c
++++ b/src/rt/hle_input.c
+@@ -318,0 +319,10 @@
++#ifdef __SWITCH__
++    {
++        static uint32_t last_btn = UINT32_MAX;
++        CtrlSample latest = s_ctrl_ring[(s_ctrl_w - 1 + CTRL_RING) % CTRL_RING];
++        if (latest.btn != last_btn) {
++            fprintf(stderr, "SHREK_NX_CTRL: kind=%s%s samples=%d psp=%08x lx=%u ly=%u\n", peek ? "peek" : "read", negate ? "-negative" : "-positive", avail, latest.btn, latest.lx, latest.ly);
++            last_btn = latest.btn;
++        }
++    }
++#endif
+--- a/src/rt/hle_ge.c
++++ b/src/rt/hle_ge.c
+@@ -15,0 +16 @@
++#include <SDL3/nk_switch_sdl.h>
+@@ -666 +667,12 @@
+-            if (!ge_sync_block("sceGeListSync", &result)) return result;
++#ifdef __SWITCH__
++            static unsigned phase9_waits;
++            unsigned wait_index = ++phase9_waits;
++            uint64_t wait_start = SDL_GetTicksNS();
++            if (wait_index <= 32u) fprintf(stderr, "SHREK_NX_GE_WAIT: begin qid=%08x uid=%08x status=%d pc=%08x stall=%08x async=%d\n", qid, sched_current_uid(), l->status, l->current_pc, l->stall_addr, ge_async_active());
++#endif
++            int wait_ok = ge_sync_block("sceGeListSync", &result);
++#ifdef __SWITCH__
++            uint64_t elapsed_ms = (SDL_GetTicksNS() - wait_start) / 1000000u;
++            if (wait_index <= 32u || elapsed_ms >= 2000u) fprintf(stderr, "SHREK_NX_GE_WAIT: end qid=%08x uid=%08x status=%d elapsed_ms=%llu ok=%d\n", qid, sched_current_uid(), l->status, (unsigned long long)elapsed_ms, wait_ok);
++#endif
++            if (!wait_ok) return result;
+--- a/src/rt/vfpu_interp.c
++++ b/src/rt/vfpu_interp.c
+@@ -250,0 +251,3 @@
++#ifdef __SWITCH__
++uint64_t sr_switch_vfpu_interp_calls;
++#endif
+@@ -251,0 +255,3 @@
++#ifdef __SWITCH__
++    __atomic_fetch_add(&sr_switch_vfpu_interp_calls, 1u, __ATOMIC_RELAXED);
++#endif
+--- a/src/rt/driver.c
++++ b/src/rt/driver.c
+@@ -775,0 +776,4 @@
++#ifdef __SWITCH__
++    extern uint64_t sr_switch_vfpu_interp_calls;
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: shutdown perf begin; vfpu_interp_calls=%llu\n", (unsigned long long)__atomic_load_n(&sr_switch_vfpu_interp_calls, __ATOMIC_RELAXED));
++#endif
+@@ -776,0 +781,3 @@
++#ifdef __SWITCH__
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: shutdown perf complete; GUI begin\n");
++#endif
+@@ -777,0 +785,6 @@
++#ifdef __SWITCH__
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: shutdown GUI returned; audio begin\n");
++    extern void sr_audio_shutdown_switch(void);
++    sr_audio_shutdown_switch();
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: shutdown audio returned; trace close begin\n");
++#endif
