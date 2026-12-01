@@ -1,9 +1,9 @@
 {
-  "last_checkpoint_before_snapshot": "39489fe",
-  "phase": "phase-9-hardware-preview-2",
-  "current_task": "Hardware Test #002: comparar modos GE, controles e encerramento",
-  "last_relevant_command": "make -C /tmp/shrek-phase9-switch/ben10 -f Makefile.switch -j2 PACKAGE_DIR=/tmp/shrek-phase7-switch/generated OPT_RT=-O2 OPT_GEN=-O0",
-  "last_result": "Preview 2 ligado e pacotes locais preparados; teste físico #001 confirmado pelo responsável e log privado; Preview 2 não testado no console",
+  "last_checkpoint_before_snapshot": "5b4599c",
+  "phase": "phase-10",
+  "current_task": "compilar perfil ARM64 O2 isolado e validar fallbacks VFPU",
+  "last_relevant_command": "make -C /tmp/shrek-phase10-o2/ben10 -f Makefile.switch -j1 PACKAGE_DIR=/tmp/shrek-phase7-switch/generated OPT_RT=-O2 OPT_GEN=-O2 com -W para cada unidade gerada",
+  "last_result": "integridade dos pacotes Preview 2 verificada; auditoria encontrou 5670 chamadas VFPU em 23 fontes e 5 símbolos; compilação O2 iniciada",
   "changed_files": [
     "patches/switch-hardware-preview2.patch",
     "tools/test_switch_ge_lifecycle.py",
@@ -69,8 +69,10 @@
     "build contém interpretação e não é strict-AOT",
     "corrida e gameplay no Switch não validados"
   ],
-  "active_processes": [],
-  "next_action": "executar Hardware Test #002 em modo GE síncrono e assíncrono, salvar cada log antes de reiniciar e analisar HID/sceCtrl e shutdown",
+  "active_processes": [
+    "compilação ARM64 O2 com timeout de 3600s; log original/private/phase10/arm64-o2-build.log"
+  ],
+  "next_action": "verificar compilação O2; classificar e testar substituição dos fallbacks VFPU sem alterar Preview 2",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -105,6 +107,8 @@
     "original/private/phase9-hardware-preview2/",
     "dist/Shrek-Racing-NX-Hardware-Preview-2/",
     "dist/Shrek-Racing-NX-Hardware-Preview-2-Atualizacao/",
+    "patches/switch-hardware-preview2.patch",
+    "original/private/phase10/",
     "patches/switch-hardware-preview2.patch"
   ]
 }

@@ -1,0 +1,5 @@
+# Phase 10 — ARM64 e strict-AOT
+
+Os pacotes completo e incremental do Preview 2 foram verificados e comparados; seus hashes individuais estão em `original/private/phase10/preview2-integrity.json`. Não foram alterados. A compilação experimental ocorre em cópia separada, com um job e timeout, preservando objetos e artefatos anteriores. Log privado: `original/private/phase10/arm64-o2-build.log`.
+
+A auditoria conservadora sobre a geração Switch atual e o ELF Preview 2 encontrou 23 fontes, 5670 chamadas conhecidas e cinco símbolos proibidos. A classificação estática das chamadas: 2845 `lv.q` (opcode primário 0x36) e 2825 `sv.q` (0x3e), em 4988 PCs distintos e 762 funções. São caminhos condicionais de fallback, não frequência de execução; Preview 1 não tinha contador VFPU e Preview 2 ainda não foi testado fisicamente. Contadores MIPS e VFPU são independentes no Preview 2; o resultado do contador VFPU depende do próximo teste. A lista por função e PCs permanece privada. A ferramenta é parcial e não comprova cobertura AOT ou ausência de outros caminhos.
