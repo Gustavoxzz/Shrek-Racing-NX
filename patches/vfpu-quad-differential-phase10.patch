@@ -1,0 +1,49 @@
+--- a/tests/native/cpu_lle_selftest.c
++++ b/tests/native/cpu_lle_selftest.c
+@@ -3399,0 +3400,37 @@
++static void phase10_load(CpuState *s) {
++    sr_begin(s, 0x08810000u, 0xd9a00000u); { uint32_t _a = (s->r[13] + 0x00000000u); if (!sr_guest_span_readable(_a, 16u)) { s->pc=0x08810000u; sr_oor(_a, 0u, 0); fprintf(stderr, "VFPU_ACCESS_OUT_OF_RANGE: pc=0x08810000 word=0xd9a00000\n"); sr_unimplemented(0x08810000u, "VFPU load or store outside guest memory"); sr_end(s, 0u, 0); return; } if (_a & 15u) s->pc=0x08810000u; s->vi[0] = MEM_R32(_a + 0); s->vi[1] = MEM_R32(_a + 4); s->vi[2] = MEM_R32(_a + 8); s->vi[3] = MEM_R32(_a + 12); } sr_end(s, 0u, 0);
++s->r[1]=0xabcdef01u;
++}
++
++static void phase10_store(CpuState *s) {
++    sr_begin(s, 0x08810000u, 0xf9a00000u); { uint32_t _a = (s->r[13] + 0x00000000u); if (!sr_guest_span_writable(_a, 16u)) { s->pc=0x08810000u; sr_oor(_a, 0u, 1); fprintf(stderr, "VFPU_ACCESS_OUT_OF_RANGE: pc=0x08810000 word=0xf9a00000\n"); sr_unimplemented(0x08810000u, "VFPU load or store outside guest memory"); sr_end(s, 0u, 0); return; } if (_a & 15u) s->pc=0x08810000u; MEM_W32_PC(_a + 0, s->vi[0], 0x08810000u); MEM_W32_PC(_a + 4, s->vi[1], 0x08810000u); MEM_W32_PC(_a + 8, s->vi[2], 0x08810000u); MEM_W32_PC(_a + 12, s->vi[3], 0x08810000u); } sr_end(s, (s->r[13] + 0x00000000u), 16);
++s->r[1]=0xabcdef01u;
++}
++
++static void test_phase10_hle_quad_parity(void) {
++    void (*ops[2])(CpuState *)={phase10_load,phase10_store};
++    const uint32_t base=0x08981c60u;
++    const uint32_t addr[]={base,base+1u,base+4u,base+15u,0x32200000u,0xfffffffcu};
++    for (unsigned store=0;store<2;store++) for (unsigned k=0;k<4;k++) {
++        CpuState a,ref;uint32_t mem[8]; unsigned long actual_oor;
++        const uint32_t w=((store?0x3eu:0x36u)<<26)|(13u<<21);
++        fresh_state(&a); sr_cpu_lle_set_enabled(0); a.pc=0x08810080u;a.r[13]=addr[k];
++        for (unsigned i=0;i<128;i++) a.vi[i]=0x12340000u+i*17u;
++        for (unsigned i=0;i<sizeof(a.vfpuCtrl)/sizeof(a.vfpuCtrl[0]);i++) a.vfpuCtrl[i]=0x12340000u+i;
++        for (unsigned i=0;i<8;i++) MEM_W32_PC(base+i*4u,0x45670000u+i,TEST_BASE);
++        ref=a; g_oor_reads=g_oor_writes=0; ops[store](&a); actual_oor=store?g_oor_writes:g_oor_reads;
++        for (unsigned i=0;i<8;i++) mem[i]=MEM_R32(base+i*4u);
++        for (unsigned i=0;i<8;i++) MEM_W32_PC(base+i*4u,0x45670000u+i,TEST_BASE);
++        g_oor_reads=g_oor_writes=0;
++        if ((addr[k]&15u) || !(store?sr_guest_span_writable(addr[k],16u):sr_guest_span_readable(addr[k],16u))) ref.pc=TEST_BASE;
++        int kind=phase7_vfpu_interp_real(&ref,w); ref.r[1]=0xabcdef01u;
++        CHECK(kind!=SR_VFPU_OTHER,"phase10 oracle handles store=%u case=%u",store,k);
++        CHECK(a.pc==ref.pc && a.r[1]==ref.r[1] && a.flow_kind==ref.flow_kind,"phase10 pc/continuation store=%u case=%u",store,k);
++        CHECK(memcmp(a.vi,ref.vi,sizeof a.vi)==0 && memcmp(a.vfpuCtrl,ref.vfpuCtrl,sizeof a.vfpuCtrl)==0,"phase10 registers/prefix store=%u case=%u",store,k);
++        CHECK(actual_oor==(store?g_oor_writes:g_oor_reads),"phase10 out-of-range counter store=%u case=%u",store,k);
++        for(unsigned i=0;i<8;i++) CHECK(mem[i]==MEM_R32(base+i*4u),"phase10 memory store=%u case=%u word=%u",store,k,i);
++    }
++    fprintf(stderr,"PHASE10_HLE_REAL_VFPU: 8 valid quad cases, including misaligned spans\n");
++    sr_cpu_lle_reset_config();
++}
++
+@@ -3431,0 +3469 @@
++    test_phase10_hle_quad_parity();
+--- a/tools/generate_phase7_vfpu_matrix.py
++++ b/tools/generate_phase7_vfpu_matrix.py
+@@ -14 +14 @@
+-   body=codegen.normal_line(pc,word,lle_cpu=True,delay_branch_pc=branch)
++   body=codegen.normal_line(pc,word,lle_cpu=True,delay_branch_pc=branch,options=codegen.CodegenOptions(aot_vfpu_quad=True))
+@@ -32,0 +33 @@
++  for (unsigned i=0;i<sizeof(generated.vfpuCtrl)/sizeof(generated.vfpuCtrl[0]);++i) generated.vfpuCtrl[i]=0x01020304u+i;

@@ -1,0 +1,45 @@
+--- a/tools/codegen.py
++++ b/tools/codegen.py
+@@ -74,0 +75,3 @@
++
++    # Experimental static lv.q/sv.q lowering; other fallbacks remain.
++    aot_vfpu_quad: bool = False
+@@ -3164,0 +3168,2 @@
++    if options.aot_vfpu_quad:
++        return _vfpu_quad_aot(addr, w, options, delay_branch_pc, op == 0x3e)
+@@ -3165,0 +3171,24 @@
++
++
++def _vfpu_quad_aot(addr, w, options, delay_branch_pc, store):
++    vt = ((w >> 16) & 0x1F) | ((w & 1) << 5)
++    idx = vreg_indices(vt, 4)
++    base = f"({R(rs(w))} + {simm(w & 0xFFFFFFFC)})"
++    guard = ""
++    if options.lle_cpu:
++        in_delay = 1 if delay_branch_pc is not None else 0
++        branch = G(delay_branch_pc) if delay_branch_pc is not None else "0u"
++        guard = (f"if (sr_cpu_guard_access(s, _a, 16u, {int(store)}, "
++                 f"{G(addr)}, {branch}, {in_delay}u)) {{ sr_end(s, 0u, 0); return; }} ")
++    span = "sr_guest_span_writable" if store else "sr_guest_span_readable"
++    parts = (" ".join(f"MEM_W32_PC(_a + {i*4}, s->vi[{idx[i]}], {G(addr)});" for i in range(4))
++             if store else " ".join(f"s->vi[{idx[i]}] = MEM_R32(_a + {i*4});" for i in range(4)))
++    # Match the old interpreter floor for non-LLE misalignment: it sets pc before
++    # doing otherwise ordinary accesses. Invalid spans refuse before any lane.
++    fail = (f"s->pc={G(addr)}; sr_oor(_a, 0u, {int(store)}); "
++            f"fprintf(stderr, \"VFPU_ACCESS_OUT_OF_RANGE: pc=0x{addr:08x} word=0x{w:08x}\\n\"); "
++            f"sr_unimplemented({G(addr)}, \"VFPU load or store outside guest memory\"); "
++            "sr_end(s, 0u, 0); return;")
++    body = (f"{{ uint32_t _a = {base}; {guard}if (!{span}(_a, 16u)) {{ {fail} }} "
++            f"if (_a & 15u) s->pc={G(addr)}; {parts} }}")
++    return body, (base if store else None), (16 if store else 0)
+@@ -6483 +6512 @@
+-    "[--miss-seeds=FILE] [--code-capture=PATH]...\n"
++    "[--miss-seeds=FILE] [--code-capture=PATH]... [--aot-vfpu-quad]\n"
+@@ -6534,0 +6564 @@
++    flag("--aot-vfpu-quad", "experimental direct lv.q/sv.q lowering; other fallbacks remain")
+@@ -6588,0 +6619,2 @@
++    if cli.aot_vfpu_quad and backend != "c":
++        raise _Refusal(2, "--aot-vfpu-quad currently supports only the C backend\n")
+@@ -6785,0 +6818,2 @@
++    if cli.aot_vfpu_quad:
++        options.aot_vfpu_quad = True
