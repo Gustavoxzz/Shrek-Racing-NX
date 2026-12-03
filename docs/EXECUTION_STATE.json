@@ -1,14 +1,13 @@
 {
-  "last_checkpoint_before_snapshot": "05135f3",
-  "phase": "phase-10",
-  "current_task": "identificar execução dinâmica de operações VFPU AOT e continuar auditoria",
-  "last_relevant_command": "smokes privados em original/private/phase10/desktop-paired-* com SR_DETERMINISTIC_CLOCK=1 e SR_EXIT_AT_VBLANK=1800",
-  "last_result": "smoke desktop pareado determinístico passou: 210 objetos runtime idênticos, dois frames idênticos, saída 0; execução de quad ainda não medida",
+  "last_checkpoint_before_snapshot": "bfa140a",
+  "phase": "phase-10-hardware-test",
+  "current_task": "teste físico comparativo Preview 2 e quad AOT experimental",
+  "last_relevant_command": "make -C /tmp/shrek-hardware-quad-rebuild-20261203/ben10 -f Makefile.switch -j1 PACKAGE_DIR=/tmp/shrek-phase10-generated-aot OPT_RT=-O2 OPT_GEN=-O0",
+  "last_result": "build incremental exit 0; pacote completo verificado; não executado no console",
   "changed_files": [
-    "docs/PHASE10.md",
     "docs/RESUME.md",
-    "docs/EXECUTION_STATE.json",
-    "tools/test_generated_quad_arm64.py"
+    "docs/PHASE10.md",
+    "docs/EXECUTION_STATE.json"
   ],
   "passed_tests": [
     "native-core-tests exit 0 com skips",
@@ -70,7 +69,8 @@
     "comparação ARM64 sintética via QEMU repetida três vezes em O0/O2",
     "baseline e quad AOT desktop compartilham 210 objetos runtime idênticos; 13209 funções iguais após normalização",
     "smoke desktop pareado: dois frames idênticos, abertura de packfile/vídeo e saída 0 a 1800 vblanks",
-    "uma função gerada testada no ARM64 QEMU com 100 pares de endereços e memória/interpretação simuladas"
+    "uma função gerada testada no ARM64 QEMU com 100 pares de endereços e memória/interpretação simuladas",
+    "build incremental ARM64 quad AOT, ELF AArch64, NRO0/ASET/NACP, dados do pacote e integridade de 22 arquivos do Preview 2"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
@@ -82,7 +82,7 @@
     "corrida e gameplay no Switch não validados"
   ],
   "active_processes": [],
-  "next_action": "instrumentar contador diagnóstico de lv.q/sv.q AOT para verificar execução no smoke sem modificar Preview 2",
+  "next_action": "executar Preview 2 e quad AOT no Switch com as mesmas configurações; salvar log distinto após cada execução",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -132,6 +132,7 @@
     "original/private/phase10/qemu-synthetic-timings.json",
     "original/private/phase10/desktop-paired-baseline/",
     "original/private/phase10/desktop-paired-quad-aot/",
-    "original/private/phase10/desktop-paired-frames.json"
+    "original/private/phase10/desktop-paired-frames.json",
+    "dist/Shrek-Racing-NX-Hardware-Quad-AOT-20261203/"
   ]
 }

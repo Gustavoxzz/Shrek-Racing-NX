@@ -1,3 +1,7 @@
+# Build para teste físico — 03/12/2026
+
+Pacote completo privado `dist/Shrek-Racing-NX-Hardware-Quad-AOT-20261203/` preparado; leia seu LEIA-ME. É experimental, inclui VFPU quad AOT, ainda contém interpretadores e não foi testado no console. Faça primeiro o teste comparativo do Preview 2 e salve os logs de cada execução. O Preview 2 e seus 22 arquivos verificados continuam íntegros. Ver `PHASE10.md` para o build e limitações.
+
 # Phase 10 — comparação pareada
 
 Baseline desktop e quad AOT usam 210 objetos de runtime idênticos; os 13209 corpos gerados diferem somente nas 5670 linhas quad normalizadas. Smoke determinístico offscreen: packfile e vídeo abertos, saída 0 em 1800 vblanks e dois frames iguais nos mesmos pontos. Isso não prova execução de uma quad nem gameplay; ver `PHASE10.md`. O teste físico #002 segue usando Preview 2.
