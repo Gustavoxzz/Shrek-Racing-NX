@@ -1,14 +1,18 @@
 # Progresso — atualizado em 2026-12-04
 
+## Phase 11 — Hardware Preview 3
+
+O Module ID do relatório de crash corresponde à variante Quad AOT experimental de 03/12/2026, apesar do cabeçalho herdado identificar Preview 2. A simbolização pelo ELF correspondente localizou a interrupção em `Queue::flush` (deko3d), com `DkResult_Fail`; a condição inicial da falha ainda não foi determinada. O Preview 3 foi preparado localmente com três variantes diagnósticas, callback gráfico (`deko-error.txt`) e registro de mudanças analógicas independente dos botões. Onze testes públicos e regressões locais passaram, segundo o relatório de desenvolvimento; nenhum dos novos NROs foi validado fisicamente. Próximo passo: Hardware Test #003, preservando logs e relatório de crash.
+
 ## Hardware Test #002 — 04/12/2026
 
-O Hardware Preview 2 (runtime -O2, guest -O0, GE síncrono, clocks originais) foi executado em Nintendo Switch físico. Segundo relato do responsável, log e captura privados, o menu respondeu aos comandos digitais, a seleção e o carregamento da pista funcionaram e a corrida chegou à volta 1/3 com cronômetro em 00:06.13. A captura demonstra renderização do cenário 3D, personagens, adversários e HUD; não demonstra fidelidade integral nem FPS.
+A variante Quad AOT experimental de 03/12/2026, inicialmente identificada incorretamente como Preview 2 pelo cabeçalho herdado do log, foi executada em Nintendo Switch físico. Segundo relato do responsável, log e captura privados, o menu respondeu aos comandos digitais, a seleção e o carregamento da pista funcionaram e a corrida chegou à volta 1/3 com cronômetro em 00:06.13. A captura demonstra renderização do cenário 3D, personagens, adversários e HUD; não demonstra fidelidade integral nem FPS.
 
 - Controles digitais funcionais; o analógico esquerdo é detectado pelo HID, mas não respondeu perceptivelmente no jogo. O logger sceCtrl atual só emite registros quando a máscara digital muda, portanto não permite estimar a frequência de entrega de eixos.
 - Piscadas e desempenho muito baixo durante a corrida, sem medição de FPS real.
-- O jogo sofreu interrupção durante o gameplay. O relatório do Atmosphère identifica o módulo do port, erro 2359-0001 e User Break. A causa ainda não foi simbolizada; investigar backend gráfico e pilha de chamadas usando o ELF exato do Preview 2.
-- Os experimentos Phase 10 de guest -O2 e VFPU quad AOT são separados e não foram testados neste ensaio. A variante quad elimina 5670 ocorrências estáticas de fallback identificadas nas fontes, mas conserva cinco símbolos de interpretação no ELF. Ver [Phase 10](PHASE10.md).
-- Próximas prioridades: simbolizar o crash, corrigir os defeitos comprovados, validar o caminho analógico, medir gargalos reais, investigar piscadas e testar os perfis otimizados isoladamente. Preservar os Previews 1 e 2 e os dados privados; não distribuir NROs derivados nem capturas.
+- O jogo sofreu interrupção durante o gameplay. O relatório do Atmosphère identifica o módulo do port, erro 2359-0001 e User Break. A simbolização com o ELF correspondente localizou a interrupção em `Queue::flush` (deko3d), com `DkResult_Fail`; a condição inicial ainda não foi determinada.
+- A variante Quad AOT foi utilizada neste ensaio; o perfil guest -O2 separado permanece sem validação física. A variante quad elimina 5670 ocorrências estáticas de fallback identificadas nas fontes, mas conserva cinco símbolos de interpretação no ELF. Ver [Phase 10](PHASE10.md).
+- Próximas prioridades: coletar o erro gráfico detalhado no Preview 3, corrigir os defeitos comprovados, validar o caminho analógico, medir gargalos reais, investigar piscadas e testar os perfis otimizados isoladamente. Preservar os Previews 1 e 2 e os dados privados; não distribuir NROs derivados nem capturas.
 
 **Marcos físicos 35% (inicialização) e 40% (menu funcional) alcançados individualmente.** Primeira corrida completa desktop (30%) e corrida completa Switch com strict-AOT (50%) continuam pendentes. A pontuação editorial acumulativa permanece 25%. Não há release jogável ou strict-AOT.
 
