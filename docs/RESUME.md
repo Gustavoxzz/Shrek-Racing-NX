@@ -1,3 +1,9 @@
+# Atualização prioritária — Preview 3 / Hardware Test #003
+
+O Module ID do relatório de crash corresponde à variante Quad AOT experimental de 03/12/2026, apesar do cabeçalho herdado identificar Preview 2. A simbolização pelo ELF correspondente localizou a interrupção em `Queue::flush` (deko3d), com `DkResult_Fail`; a condição inicial da falha ainda não foi determinada. O Preview 3 foi preparado localmente com três variantes diagnósticas, callback gráfico (`deko-error.txt`) e registro de mudanças analógicas independente dos botões. Onze testes públicos e regressões locais passaram, segundo o relatório de desenvolvimento; nenhum dos novos NROs foi validado fisicamente. Próximo passo: Hardware Test #003, preservando logs e relatório de crash.
+
+Esta identificação corrige as referências históricas ao Preview 2 como build do teste #002. O checkpoint local relatado é `e233ab3`; sua sincronização remota deve ser verificada sem operações destrutivas. Os registros abaixo são históricos.
+
 # Atualização prioritária — Hardware Test #002 (04/12/2026)
 
 ## Hardware Test #002 — 04/12/2026
