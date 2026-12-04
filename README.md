@@ -20,7 +20,7 @@
 ---
 
 > [!WARNING]
-> **Projeto experimental em desenvolvimento.** O Hardware Preview 2 iniciou em um Nintendo Switch físico, permitiu navegar pelo menu e carregar uma corrida. O desempenho ainda é insuficiente, há falhas gráficas e um crash durante a corrida. O build contém interpretação temporária e não é strict-AOT. Não existe release jogável para distribuição.
+> **Projeto experimental em desenvolvimento.** A variante experimental Quad AOT iniciou em um Nintendo Switch físico, permitiu navegar pelo menu e carregar uma corrida. O desempenho ainda é insuficiente, há falhas gráficas e um crash durante a corrida. O build contém interpretação temporária e não é strict-AOT. Não existe release jogável para distribuição.
 
 <div align="center">
 
@@ -78,7 +78,7 @@ Leia mais em [Arquitetura](docs/ARCHITECTURE.md) e [Matriz de compatibilidade](d
 
 ## 🚧 Progresso
 
-**Fase atual:** Hardware Test #002 concluído parcialmente; investigação do crash durante a primeira corrida, desempenho, controles analógicos e integração dos experimentos AOT.
+**Fase atual:** Hardware Preview 3 diagnóstico preparado; teste físico #003 pendente. Crash de apresentação gráfica durante a primeira corrida localizado, causa inicial ainda aberta.
 
 | Marco | Estado | Evidência |
 | :--- | :---: | :--- |
@@ -89,7 +89,7 @@ Leia mais em [Arquitetura](docs/ARCHITECTURE.md) e [Matriz de compatibilidade](d
 | Runtime Windows x86-64 | 🟡 | Build ligado e smoke test com áudio/vídeo dummy |
 | Primeiro framebuffer | 🟡 | Logotipo capturado offscreen em 480×272; fidelidade pendente |
 | Reprodução das introduções | 🟡 | Introduções percorridas; menu alcançado offscreen |
-| ELF/NRO para Switch | 🟢 | Preview 2 executado em hardware físico; não é release funcional |
+| ELF/NRO para Switch | 🟢 | Quad AOT experimental executado em hardware físico; não é release funcional |
 | VFPU strict-AOT | 🟡 | Variante experimental elimina 5.670 ocorrências estáticas quad; cinco símbolos de interpretação permanecem no ELF |
 | Áudio ATRAC3+ | 🟡 | Correções experimentais; áudio ouvido no Switch, fidelidade e estabilidade pendentes |
 | Menu e primeira corrida | 🟡 | Menu interativo e corrida iniciada em Switch físico; volta 1/3, sem conclusão |
@@ -148,7 +148,7 @@ A escala e o gráfico são atualizados manualmente quando novas evidências são
 
 ### 🏎️ Hardware Test #002 — 04/12/2026
 
-O Preview 2 (`-O2` runtime / `-O0` guest, GE síncrono) apresentou menu funcional, controles digitais e cenário 3D em corrida. A captura privada mostra volta 1/3 e cronômetro em 00:06.13. Persistem FPS muito baixo, piscadas, ausência de resposta analógica perceptível e crash. O relatório do Atmosphère registra `User Break`, erro `2359-0001`; a causa exata ainda não foi identificada. Os experimentos Phase 10 não foram utilizados neste teste. Veja [Progresso](docs/PROGRESS.md) e [Phase 10](docs/PHASE10.md).
+A variante Quad AOT experimental de 03/12/2026, identificada pelo Module ID do crash apesar do cabeçalho herdado Preview 2, apresentou menu funcional, controles digitais e cenário 3D em corrida. A captura privada mostra volta 1/3 e cronômetro em 00:06.13. Persistem FPS muito baixo, piscadas, ausência de resposta analógica perceptível e crash. O relatório do Atmosphère registra `User Break`, erro `2359-0001`; a simbolização localizou a falha em `Queue::flush` (deko3d, `DkResult_Fail`), sem identificar ainda a condição inicial. A variante Quad AOT alcançou a corrida em hardware, mas continua não strict-AOT. O Preview 3 diagnóstico está preparado localmente e aguarda teste físico. Veja [Progresso](docs/PROGRESS.md) e [Phase 10](docs/PHASE10.md).
 
 📋 [Relatório de progresso](docs/PROGRESS.md) · [Próximos passos](docs/NEXT_STEPS.md) · [Problemas conhecidos](docs/KNOWN_ISSUES.md)
 
