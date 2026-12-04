@@ -1,3 +1,19 @@
+# Atualização prioritária — Hardware Test #002 (04/12/2026)
+
+## Hardware Test #002 — 04/12/2026
+
+O Hardware Preview 2 (runtime -O2, guest -O0, GE síncrono, clocks originais) foi executado em Nintendo Switch físico. Segundo relato do responsável, log e captura privados, o menu respondeu aos comandos digitais, a seleção e o carregamento da pista funcionaram e a corrida chegou à volta 1/3 com cronômetro em 00:06.13. A captura demonstra renderização do cenário 3D, personagens, adversários e HUD; não demonstra fidelidade integral nem FPS.
+
+- Controles digitais funcionais; o analógico esquerdo é detectado pelo HID, mas não respondeu perceptivelmente no jogo. O logger sceCtrl atual só emite registros quando a máscara digital muda, portanto não permite estimar a frequência de entrega de eixos.
+- Piscadas e desempenho muito baixo durante a corrida, sem medição de FPS real.
+- O jogo sofreu interrupção durante o gameplay. O relatório do Atmosphère identifica o módulo do port, erro 2359-0001 e User Break. A causa ainda não foi simbolizada; investigar backend gráfico e pilha de chamadas usando o ELF exato do Preview 2.
+- Os experimentos Phase 10 de guest -O2 e VFPU quad AOT são separados e não foram testados neste ensaio. A variante quad elimina 5670 ocorrências estáticas de fallback identificadas nas fontes, mas conserva cinco símbolos de interpretação no ELF. Ver [Phase 10](PHASE10.md).
+- Próximas prioridades: simbolizar o crash, corrigir os defeitos comprovados, validar o caminho analógico, medir gargalos reais, investigar piscadas e testar os perfis otimizados isoladamente. Preservar os Previews 1 e 2 e os dados privados; não distribuir NROs derivados nem capturas.
+
+**Marcos físicos 35% (inicialização) e 40% (menu funcional) alcançados individualmente.** Primeira corrida completa desktop (30%) e corrida completa Switch com strict-AOT (50%) continuam pendentes. A pontuação editorial acumulativa permanece 25%. Não há release jogável ou strict-AOT.
+
+O snapshot e os registros históricos abaixo descrevem sessões anteriores. Reconcilie processos e artefatos locais antes de repetir builds; a última comparação desktop pareada foi relatada como concluída com dois frames idênticos, mas confirme os logs privados. A próxima investigação deve começar com o ELF correspondente ao Preview 2, nunca com um ELF experimental diferente. Não há confirmação de cópia local dos novos relatórios neste ambiente.
+
 # Phase 10 — execução sintética ARM64
 
 O NRO experimental quad AOT ligado está em `original/private/phase10/`; o ELF ainda contém cinco símbolos proibidos e não é strict-AOT. Em Linux/QEMU ARM64, comparação sintética da emissão padrão e quad passou em -O0/-O2; não equivale ao Switch. O build desktop quad com dois patches ATRAC está em andamento, log `original/private/phase10/desktop-aot-build.log`; verificar processo antes de repetir. Ver `PHASE10.md`.
