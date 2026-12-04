@@ -1,0 +1,130 @@
+--- a/Makefile.switch
++++ b/Makefile.switch
+@@ -13,7 +13,7 @@
+ PACKAGE_DIR ?= $(error PACKAGE_DIR is required)
+ TITLE       ?= shrek
+ ENTRY       ?= 0x08804678
+-APP_NAME    ?= Shrek Racing NX - Quad AOT Experiment
++APP_NAME    ?= Shrek Racing NX - Preview 3 Debug
+ APP_AUTHOR  ?= Shrek Racing NX contributors
+ APP_VERSION ?= 10.1.0
+ BUILD       := build_switch
+@@ -58,7 +58,7 @@
+ 
+ LDFLAGS := $(ARCH) -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--wrap=open,--wrap=close,--wrap=dup,--wrap=fstat,--wrap=fsync,--wrap=closedir,--wrap=statvfs \
+            -Wl,-Map,$(BUILD)/$(TARGET).map -L$(DEVKITPRO)/libnx/lib
+-LIBS    := -ldeko3d -lnx -lm
++LIBS    := -ldeko3dd -lnx -lm
+ 
+ # A function order from the profiler is optional, and stays in the build folder because it comes
+ # from a run of your game. An icon.jpg there replaces the one in the repository.
+--- a/src/rt/switch/ge_dk.c
++++ b/src/rt/switch/ge_dk.c
+@@ -12,6 +12,8 @@
+  * draw goes to the log.
+  */
+ #include <malloc.h>
++#include <fcntl.h>
++#include <stdatomic.h>
+ #include <math.h>
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -252,6 +254,33 @@
+ static uint32_t s_state_serial;
+ 
+ static DkGeStats s_stats;
++/* This emergency path does not use the normal logger mutex or query deko3d. */
++static int s_deko_error_fd = -1;
++static _Atomic unsigned s_diag_submit, s_diag_frame, s_diag_slot, s_diag_image;
++static _Atomic uintptr_t s_diag_list;
++static _Atomic unsigned s_diag_reported;
++static void phase11_deko_error(void *user, const char *context, DkResult result, const char *message) {
++    (void)user;
++    if (result == DkResult_Success || atomic_exchange(&s_diag_reported, 1)) return;
++    char buf[768];
++    int n = snprintf(buf, sizeof(buf), "DEKO_FATAL context=%.120s result=%u message=%.300s frames=%u submit=%u slot=%u image=%u list=0x%llx\n",
++        context ? context : "?", (unsigned)result, message ? message : "?",
++        atomic_load(&s_diag_frame), atomic_load(&s_diag_submit), atomic_load(&s_diag_slot),
++        atomic_load(&s_diag_image), (unsigned long long)atomic_load(&s_diag_list));
++    if (s_deko_error_fd >= 0 && n > 0) {
++        size_t len = (size_t)n < sizeof(buf) ? (size_t)n : sizeof(buf)-1;
++        (void)write(s_deko_error_fd, buf, len);
++        (void)fsync(s_deko_error_fd);
++    }
++    /* deko3d owns fatal handling after the callback returns. */
++}
++static void phase11_submit(DkCmdList list, unsigned image) {
++    atomic_store(&s_diag_list, (uintptr_t)list);
++    atomic_store(&s_diag_slot, (unsigned)s_slot);
++    atomic_store(&s_diag_image, image);
++    atomic_fetch_add(&s_diag_submit, 1);
++    dkQueueSubmitCommands(s_queue, list);
++}
+ 
+ #define RENDER_W (FB_W * s_scale)
+ #define RENDER_H (FB_H * s_scale)
+@@ -400,7 +429,7 @@
+     dkCmdBufReportCounter(s_cmd, DkCounter_Timestamp, stamp_addr(s_slot, 1));
+     dkCmdBufSignalFence(s_cmd, &slot->fence, true);
+     slot->fence_armed = 1;
+-    dkQueueSubmitCommands(s_queue, dkCmdBufFinishList(s_cmd));
++    phase11_submit(dkCmdBufFinishList(s_cmd), UINT32_MAX);
+     dkQueueFlush(s_queue);
+     s_slot = (s_slot + 1) % SLOT_COUNT;
+     slot_begin();
+@@ -1607,8 +1636,9 @@
+     dkCmdBufReportCounter(s_cmd, DkCounter_Timestamp, stamp_addr(s_slot, 1));
+     dkCmdBufSignalFence(s_cmd, &slot->fence, true);
+     slot->fence_armed = 1;
+-    dkQueueSubmitCommands(s_queue, dkCmdBufFinishList(s_cmd));
++    phase11_submit(dkCmdBufFinishList(s_cmd), (unsigned)image);
+     dkQueuePresentImage(s_queue, s_swapchain, image);
++    atomic_fetch_add(&s_diag_frame, 1);
+     s_slot = (s_slot + 1) % SLOT_COUNT;
+     if (gpu_overloaded()) render_scale_lower();
+     slot_begin();
+@@ -1641,6 +1671,8 @@
+ 
+     DkDeviceMaker dm;
+     dkDeviceMakerDefaults(&dm);
++    s_deko_error_fd = open("deko-error.txt", O_WRONLY | O_CREAT | O_TRUNC, 0666);
++    dm.cbDebug = phase11_deko_error;
+     s_device = dkDeviceCreate(&dm);
+     if (!s_device) return 0;
+ 
+@@ -1758,4 +1790,5 @@
+     ge_set_gpu_hooks(NULL);
+     dkQueueWaitIdle(s_queue);
+     dkSwapchainDestroy(s_swapchain);
+-}
++    if (s_deko_error_fd >= 0) { close(s_deko_error_fd); s_deko_error_fd = -1; }
++}
+--- a/src/rt/switch/switch_main.c
++++ b/src/rt/switch/switch_main.c
+@@ -78,7 +78,7 @@
+     mkdir("memstick", 0777);
+     mkdir("fs", 0777);
+     if (!diag_open()) return 1;
+-    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: hardware-preview-2; base=39489fe; rt=O2 guest=O0; stock clocks; log cap 2 MiB; title=%s base=%s entry=%s\n", NK_SWITCH_TITLE, NK_SWITCH_BASE, NK_SWITCH_ENTRY);
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: hardware-preview-3-debug-quad; rt=O2 guest=O0; stock clocks; log cap 2 MiB; title=%s base=%s entry=%s\n", NK_SWITCH_TITLE, NK_SWITCH_BASE, NK_SWITCH_ENTRY);
+     if (access("game.iso", R_OK) != 0) { fprintf(stderr, "SHREK_NX_DIAGNOSTIC: game.iso unavailable\n"); fflush(stderr); return 1; }
+     if (access(NK_SWITCH_TITLE "_image.bin", R_OK) != 0) { fprintf(stderr, "SHREK_NX_DIAGNOSTIC: guest image unavailable\n"); fflush(stderr); return 1; }
+     fprintf(stderr, "SHREK_NX_DIAGNOSTIC: inputs present; invoking runtime\n");
+--- a/src/rt/hle_input.c
++++ b/src/rt/hle_input.c
+@@ -319,10 +319,12 @@
+ #ifdef __SWITCH__
+     {
+         static uint32_t last_btn = UINT32_MAX;
++        static int last_lx = 128, last_ly = 128;
+         CtrlSample latest = s_ctrl_ring[(s_ctrl_w - 1 + CTRL_RING) % CTRL_RING];
+-        if (latest.btn != last_btn) {
+-            fprintf(stderr, "SHREK_NX_CTRL: kind=%s%s samples=%d psp=%08x lx=%u ly=%u\n", peek ? "peek" : "read", negate ? "-negative" : "-positive", avail, latest.btn, latest.lx, latest.ly);
+-            last_btn = latest.btn;
++        int dx = (int)latest.lx - last_lx, dy = (int)latest.ly - last_ly;
++        if (latest.btn != last_btn || dx >= 24 || dx <= -24 || dy >= 24 || dy <= -24) {
++            fprintf(stderr, "SHREK_NX_CTRL: kind=%s%s samples=%d psp=%08x lx=%u ly=%u mode=%u cycle=%u buf=%08x\n", peek ? "peek" : "read", negate ? "-negative" : "-positive", avail, latest.btn, latest.lx, latest.ly, s_ctrl_sampling_mode, s_ctrl_sampling_cycle, buf);
++            last_btn = latest.btn; last_lx = latest.lx; last_ly = latest.ly;
+         }
+     }
+ #endif
