@@ -1,9 +1,9 @@
 {
   "last_checkpoint_before_snapshot": "75c706751248a92264eff29fd3209aeb58ce3448",
-  "phase": "phase-11-hardware-test-002",
-  "current_task": "simbolizar User Break do Hardware Preview 2 com ELF correspondente e investigar estabilidade/desempenho",
+  "phase": "phase-11-hardware-preview-3",
+  "current_task": "Hardware Test #003: testar variante principal e coletar diagnóstico gráfico",
   "last_relevant_command": "make -j1 CC=gcc PYTHON=python3 GAME_NAME=shrek GAME_ELF=<BOOT privado> GAME_BASE=0x08804000 GAME_ENTRY=0x08804678 BUILD_DIR=build/shrek-aot RECOMP_OPT=-O0 RUNTIME_OPT=-O0 CODEGEN_USER_ARGS=--aot-vfpu-quad all",
-  "last_result": "Teste físico #002 em 2026-12-04: menu digital funcional e corrida iniciada (volta 1/3); FPS baixo, piscadas, analógico sem resposta perceptível e crash 2359-0001. Causa ainda não confirmada.",
+  "last_result": "Teste #002: Quad AOT experimental identificado pelo Module ID, menu funcional e corrida iniciada; User Break localizado em Queue::flush (DkResult_Fail). Preview 3 com três variantes preparado localmente, ainda sem teste físico.",
   "changed_files": [
     "docs/PHASE10.md",
     "docs/RESUME.md",
@@ -71,22 +71,23 @@
     "23 unidades quad AOT Switch compilaram e ligaram; fontes com zero chamadas VFPU, ELF com cinco símbolos proibidos",
     "teste sintético ARM64 via QEMU passou em O0/O2 com 128 funções e 12 endereços",
     "teste sintético Switch-base passou com ASan/UBSan x86-64",
-    "Hardware Test #002: inicialização, menu digital interativo e carregamento de corrida observados fisicamente; não valida corrida completa"
+    "Hardware Test #002: inicialização, menu digital interativo e carregamento de corrida observados fisicamente; não valida corrida completa",
+    "Phase 11: onze testes públicos e regressões locais de entrada, callback gráfico, logger, lifecycle e ATRAC relatados como aprovados; sem validação física do Preview 3"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
   ],
   "blockers": [
-    "Crash do Preview 2 durante corrida: simbolização com ELF exato pendente",
-    "Analógico detectado no HID mas sem resposta perceptível no jogo; instrumentação sceCtrl incompleta",
-    "FPS físico não medido; desempenho insuficiente e piscadas durante gameplay",
-    "Variantes guest -O2 e quad AOT da Phase 10 ainda não testadas fisicamente; interpretadores permanecem no ELF",
-    "Corrida completa desktop/Switch, saída limpa, saves e fidelidade audiovisual não validados"
+    "Causa inicial da falha da fila deko3d não determinada; Preview 3 não corrige comprovadamente o crash",
+    "Resposta analógica no jogo pendente; logging por eixo ampliado",
+    "FPS real, piscadas e estabilidade pendentes",
+    "Quad AOT experimental chegou à corrida, mas strict-AOT integral não comprovado",
+    "Corrida completa desktop e Switch pendentes"
   ],
   "active_processes": [
-    "Estado dos processos locais não verificado nesta atualização remota; conferir antes de reiniciar builds."
+    "Estado local não verificado nesta atualização remota."
   ],
-  "next_action": "Preservar evidências privadas do teste #002, verificar ELF/NRO correspondente e simbolizar a pilha do User Break; depois integrar correções comprovadas e testar perfis Phase 10 isoladamente. Progresso acumulativo 25%, marcos físicos 35% e 40% alcançados fora da sequência.",
+  "next_action": "Executar primeiro NRO principal Preview 3; preservar log.txt, deko-error.txt e eventual relatório Atmosphère antes de reiniciar. Comparar variantes isoladamente e verificar sincronização do checkpoint local e233ab3.",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
