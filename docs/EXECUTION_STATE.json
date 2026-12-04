@@ -1,12 +1,16 @@
 {
-  "last_checkpoint_before_snapshot": "bfa140a",
-  "phase": "phase-10-hardware-test",
-  "current_task": "teste físico comparativo Preview 2 e quad AOT experimental",
-  "last_relevant_command": "make -C /tmp/shrek-hardware-quad-rebuild-20261203/ben10 -f Makefile.switch -j1 PACKAGE_DIR=/tmp/shrek-phase10-generated-aot OPT_RT=-O2 OPT_GEN=-O0",
-  "last_result": "build incremental exit 0; pacote completo verificado; não executado no console",
+  "last_checkpoint_before_snapshot": "e161615",
+  "phase": "phase-11-hardware-diagnostics",
+  "current_task": "teste físico comparativo e diagnóstico de falha de fila de GPU",
+  "last_relevant_command": "make -C /tmp/shrek-phase11-debug/ben10 -f Makefile.switch -j1 PACKAGE_DIR=/tmp/shrek-phase10-generated-aot OPT_RT=-O2 OPT_GEN=-O0",
+  "last_result": "duas variantes deko3d debug compiladas e conferidas; crash físico anterior corresponde ao Quad AOT; causa subjacente pendente",
   "changed_files": [
+    "patches/switch-hardware-preview3-debug.patch",
+    "tools/test_phase11_control_log.py",
+    "tools/test_phase11_deko_callback.py",
+    "docs/HARDWARE_PHASE11.md",
     "docs/RESUME.md",
-    "docs/PHASE10.md",
+    "docs/PROGRESS.md",
     "docs/EXECUTION_STATE.json"
   ],
   "passed_tests": [
@@ -70,19 +74,22 @@
     "baseline e quad AOT desktop compartilham 210 objetos runtime idênticos; 13209 funções iguais após normalização",
     "smoke desktop pareado: dois frames idênticos, abertura de packfile/vídeo e saída 0 a 1800 vblanks",
     "uma função gerada testada no ARM64 QEMU com 100 pares de endereços e memória/interpretação simuladas",
-    "build incremental ARM64 quad AOT, ELF AArch64, NRO0/ASET/NACP, dados do pacote e integridade de 22 arquivos do Preview 2"
+    "build incremental ARM64 quad AOT, ELF AArch64, NRO0/ASET/NACP, dados do pacote e integridade de 22 arquivos do Preview 2",
+    "Phase 11: 11 testes públicos; regressões host de callback, eixos, logger, GE, áudio e ATRAC ASan/UBSan; dois builds Switch e estrutura validados"
   ],
   "failed_tests": [
-    "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
+    "regressão de A2 falhou no baseline e passou com correção; ver logs privados",
+    "unittest discover -s tools incompatível com scripts CLI existentes; suíte correta -s tests passou"
   ],
   "blockers": [
-    "Preview 2 ainda não testado fisicamente; controles, sincronização GE, áudio e encerramento em libnx pendentes",
-    "motivos das piscadas, lentidão e mensagem de erro físico ainda não comprovados",
-    "build contém interpretação e não é strict-AOT",
-    "corrida e gameplay no Switch não validados"
+    "causa original do erro da fila gráfica não identificada",
+    "analógico não validado no gameplay",
+    "flicker e desempenho insuficiente no console",
+    "nenhum dos NROs Preview 3 testado fisicamente",
+    "não é strict-AOT; corrida completa não validada"
   ],
   "active_processes": [],
-  "next_action": "executar Preview 2 e quad AOT no Switch com as mesmas configurações; salvar log distinto após cada execução",
+  "next_action": "Hardware Test #003: executar variante principal, preservar log.txt, deko-error.txt e relatório Atmosphère antes de comparar variante O2",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -133,6 +140,9 @@
     "original/private/phase10/desktop-paired-baseline/",
     "original/private/phase10/desktop-paired-quad-aot/",
     "original/private/phase10/desktop-paired-frames.json",
-    "dist/Shrek-Racing-NX-Hardware-Quad-AOT-20261203/"
+    "dist/Shrek-Racing-NX-Hardware-Quad-AOT-20261203/",
+    "original/private/hardware-test-002/",
+    "dist/Shrek-Racing-NX-Hardware-Preview-3/",
+    "dist/Shrek-Racing-NX-Hardware-Preview-3-Atualizacao/"
   ]
 }

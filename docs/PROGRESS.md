@@ -1,3 +1,7 @@
+# Fase 11 — 04/12/2026
+
+Menu funcional e início de corrida 3D confirmados no Switch físico. Corrida não concluída; crash gráfico, resposta analógica e desempenho permanecem pendentes. O progresso editorial segue 25%; menu físico é marco fora de ordem. Ver `HARDWARE_PHASE11.md`.
+
 # Progresso — 2026-11-26
 
 ## Fase 7 — ensaio de aceleração recuperado

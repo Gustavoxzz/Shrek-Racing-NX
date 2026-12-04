@@ -1,3 +1,7 @@
+# Phase 11 — teste físico e Preview 3
+
+Hardware #002 chegou a corrida 3D no Switch; não completou. O Module ID do crash corresponde ao Quad AOT de 03/12, não ao Preview 2 rotulado no log. Crash DkResult_Fail em Queue::flush; causa subjacente pendente. Pacote diagnóstico e variante O2 em `dist/Shrek-Racing-NX-Hardware-Preview-3/`; ver `HARDWARE_PHASE11.md`. Salvar `log.txt` e `deko-error.txt` depois de cada teste.
+
 # Build para teste físico — 03/12/2026
 
 Pacote completo privado `dist/Shrek-Racing-NX-Hardware-Quad-AOT-20261203/` preparado; leia seu LEIA-ME. É experimental, inclui VFPU quad AOT, ainda contém interpretadores e não foi testado no console. Faça primeiro o teste comparativo do Preview 2 e salve os logs de cada execução. O Preview 2 e seus 22 arquivos verificados continuam íntegros. Ver `PHASE10.md` para o build e limitações.
