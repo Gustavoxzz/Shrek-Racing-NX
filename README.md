@@ -20,15 +20,17 @@
 ---
 
 > [!WARNING]
-> **Projeto experimental em desenvolvimento.** Ainda não existe uma versão jogável ou instalável para usuários. Um ELF/NRO ARM64 foi produzido em laboratório, mas contém caminhos de interpretação e configurações herdadas do Ben 10 NX. Não foi validado em um Nintendo Switch físico e não deve ser distribuído ou instalado como versão funcional do port.
+> **Projeto experimental em desenvolvimento.** O Hardware Preview 2 iniciou em um Nintendo Switch físico, permitiu navegar pelo menu e carregar uma corrida. O desempenho ainda é insuficiente, há falhas gráficas e um crash durante a corrida. O build contém interpretação temporária e não é strict-AOT. Não existe release jogável para distribuição.
 
 <div align="center">
 
 ## 🏁 Port Development Tracker
 
-[![Progresso estimado do desenvolvimento: 25% — menu principal desktop](docs/assets/port-progress.svg)](#-progresso)
+[![Progresso acumulativo: 25% — menu funcional e primeira corrida iniciada no Switch](docs/assets/port-progress.svg)](#-progresso)
 
-**25% do desenvolvimento geral · 0% de gameplay validado no Switch físico**
+**25% de progresso acumulativo · marco físico de 40% alcançado individualmente**
+
+**04/12/2026 — primeira corrida iniciada no Nintendo Switch físico.**
 
 </div>
 
@@ -76,7 +78,7 @@ Leia mais em [Arquitetura](docs/ARCHITECTURE.md) e [Matriz de compatibilidade](d
 
 ## 🚧 Progresso
 
-**Fase atual:** bring-up experimental do runtime, investigação de áudio/vídeo e preparação da integração nativa com o Switch.
+**Fase atual:** Hardware Test #002 concluído parcialmente; investigação do crash durante a primeira corrida, desempenho, controles analógicos e integração dos experimentos AOT.
 
 | Marco | Estado | Evidência |
 | :--- | :---: | :--- |
@@ -87,11 +89,11 @@ Leia mais em [Arquitetura](docs/ARCHITECTURE.md) e [Matriz de compatibilidade](d
 | Runtime Windows x86-64 | 🟡 | Build ligado e smoke test com áudio/vídeo dummy |
 | Primeiro framebuffer | 🟡 | Logotipo capturado offscreen em 480×272; fidelidade pendente |
 | Reprodução das introduções | 🟡 | Introduções percorridas; menu alcançado offscreen |
-| ELF/NRO para Switch | 🟡 | Link experimental; não validado para instalação |
-| VFPU strict-AOT | 🟡 | Protótipo isolado para `lv.q` / `sv.q`, sem integração final |
-| Áudio ATRAC3+ | 🟡 | Refill corrigido em protótipo; áudio real ainda não validado |
-| Menu e primeira corrida | 🟡 | Menu navegável com entradas programadas; corrida pendente |
-| Switch físico, saves e desempenho | ⚪ | Testes pendentes |
+| ELF/NRO para Switch | 🟢 | Preview 2 executado em hardware físico; não é release funcional |
+| VFPU strict-AOT | 🟡 | Variante experimental elimina 5.670 ocorrências estáticas quad; cinco símbolos de interpretação permanecem no ELF |
+| Áudio ATRAC3+ | 🟡 | Correções experimentais; áudio ouvido no Switch, fidelidade e estabilidade pendentes |
+| Menu e primeira corrida | 🟡 | Menu interativo e corrida iniciada em Switch físico; volta 1/3, sem conclusão |
+| Switch físico, saves e desempenho | 🟠 | FPS insuficiente, piscadas, crash e analógicos pendentes; saves não validados |
 
 🟢 Evidência técnica obtida para o escopo indicado · 🟡 Parcial/experimental · 🟠 Bloqueio em investigação · ⚪ Pendente
 
@@ -111,11 +113,11 @@ Inspirado na [metodologia do PortWatch VI](https://portwatch-vi.xyz/#method), es
 | Primeiro framebuffer com conteúdo reconhecível no desktop | **20%** | ✅ Evidência obtida |
 | Menu principal reconhecível no desktop | **25%** | ✅ Evidência offscreen com protótipo |
 | Primeira corrida completa e controlável no desktop | 30% | ⬜ Pendente |
-| Inicialização do jogo no Switch físico | 35% | ⬜ Pendente |
-| Menu funcional no Switch físico | 40% | ⬜ Pendente |
+| Inicialização do jogo no Switch físico | 35% | ✅ Alcançado fora da sequência |
+| Menu funcional no Switch físico | 40% | ✅ Alcançado fora da sequência |
 | Primeira corrida completa e controlável no Switch físico, com strict-AOT auditado | 50% | ⬜ Pendente |
 
-Os marcos são cumulativos: atingir uma linha já inclui os pontos anteriores. Marcos incompletos não aumentam a pontuação. O menu foi alcançado offscreen com o patch ATRAC experimental e respondeu a entradas programadas; áudio real e fidelidade visual continuam pendentes.
+Os marcos são cumulativos: atingir uma linha já inclui os pontos anteriores. Marcos incompletos não aumentam a pontuação. O menu desktop respondeu a entradas programadas; no Switch, a inicialização e o menu funcional já foram observados, assim como o início de uma corrida. Como a corrida desktop completa ainda está pendente, os marcos físicos de 35% e 40% são registrados separadamente, sem alterar a regra acumulativa.
 
 #### Etapa 2 — Do port jogável ao port completo (50 pontos adicionais)
 
@@ -134,15 +136,19 @@ A escala e o gráfico são atualizados manualmente quando novas evidências são
 
 ### 🎯 Próximos marcos
 
-- [ ] Identificar a origem da recusa ATRAC3+ e validar integridade e alinhamento dos frames.
+- [x] Reproduzir e corrigir experimentalmente o problema de refill ATRAC3+; validar fidelidade integral ainda pendente.
 - [ ] Validar cores, temporização e sincronização audiovisual contra a referência.
 - [ ] Completar uma corrida no desktop e validar controles interativos.
 - [ ] Integrar e validar a tradução AOT das instruções VFPU restantes.
 - [ ] Remover caminhos, configurações e outros acoplamentos específicos do Ben 10.
-- [ ] Validar a inicialização e o gameplay no Switch físico.
+- [x] Confirmar inicialização, menu interativo e início de corrida no Switch físico.
+- [ ] Simbolizar e corrigir o crash durante a corrida; investigar piscadas e analógicos.
+- [ ] Medir FPS real e testar as variantes otimizadas de ARM64/VFPU no console.
 - [ ] Tornar o ambiente de build reproduzível e validar controles, áudio, saves e estabilidade.
 
-A recusa de decodificação `GHA amplitude mode 0` já foi observada, mas sua relação causal com a pausa na execução ainda não foi demonstrada.
+### 🏎️ Hardware Test #002 — 04/12/2026
+
+O Preview 2 (`-O2` runtime / `-O0` guest, GE síncrono) apresentou menu funcional, controles digitais e cenário 3D em corrida. A captura privada mostra volta 1/3 e cronômetro em 00:06.13. Persistem FPS muito baixo, piscadas, ausência de resposta analógica perceptível e crash. O relatório do Atmosphère registra `User Break`, erro `2359-0001`; a causa exata ainda não foi identificada. Os experimentos Phase 10 não foram utilizados neste teste. Veja [Progresso](docs/PROGRESS.md) e [Phase 10](docs/PHASE10.md).
 
 📋 [Relatório de progresso](docs/PROGRESS.md) · [Próximos passos](docs/NEXT_STEPS.md) · [Problemas conhecidos](docs/KNOWN_ISSUES.md)
 
