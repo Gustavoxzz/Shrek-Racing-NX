@@ -1,16 +1,19 @@
 {
-  "last_checkpoint_before_snapshot": "cd2bf7a",
-  "phase": "phase-10",
-  "current_task": "validar build desktop com gerador VFPU quad AOT e patches ATRAC",
+  "last_checkpoint_before_snapshot": "75c706751248a92264eff29fd3209aeb58ce3448",
+  "phase": "phase-11-hardware-test-002",
+  "current_task": "simbolizar User Break do Hardware Preview 2 com ELF correspondente e investigar estabilidade/desempenho",
   "last_relevant_command": "make -j1 CC=gcc PYTHON=python3 GAME_NAME=shrek GAME_ELF=<BOOT privado> GAME_BASE=0x08804000 GAME_ENTRY=0x08804678 BUILD_DIR=build/shrek-aot RECOMP_OPT=-O0 RUNTIME_OPT=-O0 CODEGEN_USER_ARGS=--aot-vfpu-quad all",
-  "last_result": "build quad Switch ligado; fontes sem chamadas VFPU, ELF ainda contém cinco símbolos de interpretação; teste ARM64 sintético via QEMU passou",
+  "last_result": "Teste físico #002 em 2026-12-04: menu digital funcional e corrida iniciada (volta 1/3); FPS baixo, piscadas, analógico sem resposta perceptível e crash 2359-0001. Causa ainda não confirmada.",
   "changed_files": [
     "docs/PHASE10.md",
     "docs/RESUME.md",
     "docs/EXECUTION_STATE.json",
     "patches/vfpu-quad-switchbase-phase10.patch",
     "tools/test_vfpu_quad_switchbase.py",
-    "tools/test_vfpu_quad_arm64_execute.py"
+    "tools/test_vfpu_quad_arm64_execute.py",
+    "README.md",
+    "docs/assets/port-progress.svg",
+    "docs/PROGRESS.md"
   ],
   "passed_tests": [
     "native-core-tests exit 0 com skips",
@@ -67,21 +70,23 @@
     "fontes quad AOT da base Switch mantêm 13209 funções sem outras diferenças após normalizar 5670 linhas",
     "23 unidades quad AOT Switch compilaram e ligaram; fontes com zero chamadas VFPU, ELF com cinco símbolos proibidos",
     "teste sintético ARM64 via QEMU passou em O0/O2 com 128 funções e 12 endereços",
-    "teste sintético Switch-base passou com ASan/UBSan x86-64"
+    "teste sintético Switch-base passou com ASan/UBSan x86-64",
+    "Hardware Test #002: inicialização, menu digital interativo e carregamento de corrida observados fisicamente; não valida corrida completa"
   ],
   "failed_tests": [
     "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
   ],
   "blockers": [
-    "Preview 2 ainda não testado fisicamente; controles, sincronização GE, áudio e encerramento em libnx pendentes",
-    "motivos das piscadas, lentidão e mensagem de erro físico ainda não comprovados",
-    "build contém interpretação e não é strict-AOT",
-    "corrida e gameplay no Switch não validados"
+    "Crash do Preview 2 durante corrida: simbolização com ELF exato pendente",
+    "Analógico detectado no HID mas sem resposta perceptível no jogo; instrumentação sceCtrl incompleta",
+    "FPS físico não medido; desempenho insuficiente e piscadas durante gameplay",
+    "Variantes guest -O2 e quad AOT da Phase 10 ainda não testadas fisicamente; interpretadores permanecem no ELF",
+    "Corrida completa desktop/Switch, saída limpa, saves e fidelidade audiovisual não validados"
   ],
   "active_processes": [
-    "build desktop quad AOT com timeout de 1800s; log original/private/phase10/desktop-aot-build.log"
+    "Estado dos processos locais não verificado nesta atualização remota; conferir antes de reiniciar builds."
   ],
-  "next_action": "verificar build desktop e executar smoke controlado com AOT; comparar resultados sem declarar strict-AOT",
+  "next_action": "Preservar evidências privadas do teste #002, verificar ELF/NRO correspondente e simbolizar a pilha do User Break; depois integrar correções comprovadas e testar perfis Phase 10 isoladamente. Progresso acumulativo 25%, marcos físicos 35% e 40% alcançados fora da sequência.",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
