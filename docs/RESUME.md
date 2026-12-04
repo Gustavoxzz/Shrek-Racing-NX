@@ -8,17 +8,29 @@ Esta identificação corrige as referências históricas ao Preview 2 como build
 
 ## Hardware Test #002 — 04/12/2026
 
-O Hardware Preview 2 (runtime -O2, guest -O0, GE síncrono, clocks originais) foi executado em Nintendo Switch físico. Segundo relato do responsável, log e captura privados, o menu respondeu aos comandos digitais, a seleção e o carregamento da pista funcionaram e a corrida chegou à volta 1/3 com cronômetro em 00:06.13. A captura demonstra renderização do cenário 3D, personagens, adversários e HUD; não demonstra fidelidade integral nem FPS.
+A variante Quad AOT experimental de 03/12 (runtime -O2, guest -O0, GE síncrono, clocks originais) foi executada em Nintendo Switch físico. Segundo relato do responsável, log e captura privados, o menu respondeu aos comandos digitais, a seleção e o carregamento da pista funcionaram e a corrida chegou à volta 1/3 com cronômetro em 00:06.13. A captura demonstra renderização do cenário 3D, personagens, adversários e HUD; não demonstra fidelidade integral nem FPS.
 
 - Controles digitais funcionais; o analógico esquerdo é detectado pelo HID, mas não respondeu perceptivelmente no jogo. O logger sceCtrl atual só emite registros quando a máscara digital muda, portanto não permite estimar a frequência de entrega de eixos.
 - Piscadas e desempenho muito baixo durante a corrida, sem medição de FPS real.
-- O jogo sofreu interrupção durante o gameplay. O relatório do Atmosphère identifica o módulo do port, erro 2359-0001 e User Break. A causa ainda não foi simbolizada; investigar backend gráfico e pilha de chamadas usando o ELF exato do Preview 2.
-- Os experimentos Phase 10 de guest -O2 e VFPU quad AOT são separados e não foram testados neste ensaio. A variante quad elimina 5670 ocorrências estáticas de fallback identificadas nas fontes, mas conserva cinco símbolos de interpretação no ELF. Ver [Phase 10](PHASE10.md).
+- O jogo sofreu interrupção durante o gameplay. O relatório do Atmosphère identifica o módulo do port, erro 2359-0001 e User Break. A simbolização do ELF correspondente identificou `Queue::flush` e `DkResult_Fail`; a causa inicial permanece pendente.
+- O experimento guest -O2 é separado e não foi testado neste ensaio; a variante VFPU quad AOT foi usada neste teste. A variante quad elimina 5670 ocorrências estáticas de fallback identificadas nas fontes, mas conserva cinco símbolos de interpretação no ELF. Ver [Phase 10](PHASE10.md).
 - Próximas prioridades: simbolizar o crash, corrigir os defeitos comprovados, validar o caminho analógico, medir gargalos reais, investigar piscadas e testar os perfis otimizados isoladamente. Preservar os Previews 1 e 2 e os dados privados; não distribuir NROs derivados nem capturas.
 
 **Marcos físicos 35% (inicialização) e 40% (menu funcional) alcançados individualmente.** Primeira corrida completa desktop (30%) e corrida completa Switch com strict-AOT (50%) continuam pendentes. A pontuação editorial acumulativa permanece 25%. Não há release jogável ou strict-AOT.
 
-O snapshot e os registros históricos abaixo descrevem sessões anteriores. Reconcilie processos e artefatos locais antes de repetir builds; a última comparação desktop pareada foi relatada como concluída com dois frames idênticos, mas confirme os logs privados. A próxima investigação deve começar com o ELF correspondente ao Preview 2, nunca com um ELF experimental diferente. Não há confirmação de cópia local dos novos relatórios neste ambiente.
+O snapshot e os registros históricos abaixo descrevem sessões anteriores. Reconcilie processos e artefatos locais antes de repetir builds; a última comparação desktop pareada foi relatada como concluída com dois frames idênticos, mas confirme os logs privados. A investigação usou o ELF Quad AOT confirmado pelo Module ID; as evidências originais foram copiadas para a área privada.
+
+# Build para teste físico — 03/12/2026
+
+Pacote completo privado `dist/Shrek-Racing-NX-Hardware-Quad-AOT-20261203/` preparado; leia seu LEIA-ME. É experimental, inclui VFPU quad AOT, ainda contém interpretadores e não foi testado no console. Faça primeiro o teste comparativo do Preview 2 e salve os logs de cada execução. O Preview 2 e seus 22 arquivos verificados continuam íntegros. Ver `PHASE10.md` para o build e limitações.
+
+# Phase 10 — comparação pareada
+
+Baseline desktop e quad AOT usam 210 objetos de runtime idênticos; os 13209 corpos gerados diferem somente nas 5670 linhas quad normalizadas. Smoke determinístico offscreen: packfile e vídeo abertos, saída 0 em 1800 vblanks e dois frames iguais nos mesmos pontos. Isso não prova execução de uma quad nem gameplay; ver `PHASE10.md`. O teste físico #002 segue usando Preview 2.
+
+# Phase 10 — smoke desktop quad AOT
+
+O build desktop Nakagawa quad AOT ligou e alcançou vídeo inicial offscreen com áudio dummy, encerrando controladamente em 1800 vblanks. Uma referência anterior alcançou os mesmos marcos; as capturas não são equivalentes pixel a pixel e sua instrumentação difere. Um segundo baseline pareado está sendo compilado em cópia isolada; verificar processo e log antes de repetir. Ver `PHASE10.md`. Nenhuma prova de gameplay ou strict-AOT.
 
 # Phase 10 — execução sintética ARM64
 

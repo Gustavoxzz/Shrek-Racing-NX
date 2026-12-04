@@ -1,0 +1,73 @@
+--- a/Makefile.switch
++++ b/Makefile.switch
+@@ -16 +16 @@
+-APP_NAME    ?= Shrek Racing NX - Quad AOT Experiment
++APP_NAME    ?= Shrek Racing NX - Preview 3 Debug
+@@ -61 +61 @@
+-LIBS    := -ldeko3d -lnx -lm
++LIBS    := -ldeko3dd -lnx -lm
+--- a/src/rt/switch/ge_dk.c
++++ b/src/rt/switch/ge_dk.c
+@@ -14,0 +15,2 @@
++#include <fcntl.h>
++#include <stdatomic.h>
+@@ -254,0 +257,27 @@
++/* This emergency path does not use the normal logger mutex or query deko3d. */
++static int s_deko_error_fd = -1;
++static _Atomic unsigned s_diag_submit, s_diag_frame, s_diag_slot, s_diag_image;
++static _Atomic uintptr_t s_diag_list;
++static _Atomic unsigned s_diag_reported;
++static void phase11_deko_error(void *user, const char *context, DkResult result, const char *message) {
++    (void)user;
++    if (result == DkResult_Success || atomic_exchange(&s_diag_reported, 1)) return;
++    char buf[768];
++    int n = snprintf(buf, sizeof(buf), "DEKO_FATAL context=%.120s result=%u message=%.300s frames=%u submit=%u slot=%u image=%u list=0x%llx\n",
++        context ? context : "?", (unsigned)result, message ? message : "?",
++        atomic_load(&s_diag_frame), atomic_load(&s_diag_submit), atomic_load(&s_diag_slot),
++        atomic_load(&s_diag_image), (unsigned long long)atomic_load(&s_diag_list));
++    if (s_deko_error_fd >= 0 && n > 0) {
++        size_t len = (size_t)n < sizeof(buf) ? (size_t)n : sizeof(buf)-1;
++        (void)write(s_deko_error_fd, buf, len);
++        (void)fsync(s_deko_error_fd);
++    }
++    /* deko3d owns fatal handling after the callback returns. */
++}
++static void phase11_submit(DkCmdList list, unsigned image) {
++    atomic_store(&s_diag_list, (uintptr_t)list);
++    atomic_store(&s_diag_slot, (unsigned)s_slot);
++    atomic_store(&s_diag_image, image);
++    atomic_fetch_add(&s_diag_submit, 1);
++    dkQueueSubmitCommands(s_queue, list);
++}
+@@ -403 +432 @@
+-    dkQueueSubmitCommands(s_queue, dkCmdBufFinishList(s_cmd));
++    phase11_submit(dkCmdBufFinishList(s_cmd), UINT32_MAX);
+@@ -1610 +1639 @@
+-    dkQueueSubmitCommands(s_queue, dkCmdBufFinishList(s_cmd));
++    phase11_submit(dkCmdBufFinishList(s_cmd), (unsigned)image);
+@@ -1611,0 +1641 @@
++    atomic_fetch_add(&s_diag_frame, 1);
+@@ -1643,0 +1674,2 @@
++    s_deko_error_fd = open("deko-error.txt", O_WRONLY | O_CREAT | O_TRUNC, 0666);
++    dm.cbDebug = phase11_deko_error;
+@@ -1761 +1793,2 @@
+-}
++    if (s_deko_error_fd >= 0) { close(s_deko_error_fd); s_deko_error_fd = -1; }
++}
+--- a/src/rt/switch/switch_main.c
++++ b/src/rt/switch/switch_main.c
+@@ -81 +81 @@
+-    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: hardware-preview-2; base=39489fe; rt=O2 guest=O0; stock clocks; log cap 2 MiB; title=%s base=%s entry=%s\n", NK_SWITCH_TITLE, NK_SWITCH_BASE, NK_SWITCH_ENTRY);
++    fprintf(stderr, "SHREK_NX_DIAGNOSTIC: hardware-preview-3-debug-quad; rt=O2 guest=O0; stock clocks; log cap 2 MiB; title=%s base=%s entry=%s\n", NK_SWITCH_TITLE, NK_SWITCH_BASE, NK_SWITCH_ENTRY);
+--- a/src/rt/hle_input.c
++++ b/src/rt/hle_input.c
+@@ -321,0 +322 @@
++        static int last_lx = 128, last_ly = 128;
+@@ -323,3 +324,4 @@
+-        if (latest.btn != last_btn) {
+-            fprintf(stderr, "SHREK_NX_CTRL: kind=%s%s samples=%d psp=%08x lx=%u ly=%u\n", peek ? "peek" : "read", negate ? "-negative" : "-positive", avail, latest.btn, latest.lx, latest.ly);
+-            last_btn = latest.btn;
++        int dx = (int)latest.lx - last_lx, dy = (int)latest.ly - last_ly;
++        if (latest.btn != last_btn || dx >= 24 || dx <= -24 || dy >= 24 || dy <= -24) {
++            fprintf(stderr, "SHREK_NX_CTRL: kind=%s%s samples=%d psp=%08x lx=%u ly=%u mode=%u cycle=%u buf=%08x\n", peek ? "peek" : "read", negate ? "-negative" : "-positive", avail, latest.btn, latest.lx, latest.ly, s_ctrl_sampling_mode, s_ctrl_sampling_cycle, buf);
++            last_btn = latest.btn; last_lx = latest.lx; last_ly = latest.ly;

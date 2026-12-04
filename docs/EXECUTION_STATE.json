@@ -1,8 +1,8 @@
 {
-  "last_checkpoint_before_snapshot": "75c706751248a92264eff29fd3209aeb58ce3448",
+  "last_checkpoint_before_snapshot": "e233ab3 + 975229a (merge em andamento)",
   "phase": "phase-11-hardware-preview-3",
   "current_task": "Hardware Test #003: testar variante principal e coletar diagnóstico gráfico",
-  "last_relevant_command": "make -j1 CC=gcc PYTHON=python3 GAME_NAME=shrek GAME_ELF=<BOOT privado> GAME_BASE=0x08804000 GAME_ENTRY=0x08804678 BUILD_DIR=build/shrek-aot RECOMP_OPT=-O0 RUNTIME_OPT=-O0 CODEGEN_USER_ARGS=--aot-vfpu-quad all",
+  "last_relevant_command": "make -C /tmp/shrek-phase11-debug/ben10 -f Makefile.switch -j1 PACKAGE_DIR=/tmp/shrek-phase10-generated-aot OPT_RT=-O2 OPT_GEN=-O0",
   "last_result": "Teste #002: Quad AOT experimental identificado pelo Module ID, menu funcional e corrida iniciada; User Break localizado em Queue::flush (DkResult_Fail). Preview 3 com três variantes preparado localmente, ainda sem teste físico.",
   "changed_files": [
     "docs/PHASE10.md",
@@ -13,7 +13,11 @@
     "tools/test_vfpu_quad_arm64_execute.py",
     "README.md",
     "docs/assets/port-progress.svg",
-    "docs/PROGRESS.md"
+    "docs/PROGRESS.md",
+    "patches/switch-hardware-preview3-debug.patch",
+    "tools/test_phase11_control_log.py",
+    "tools/test_phase11_deko_callback.py",
+    "docs/HARDWARE_PHASE11.md"
   ],
   "passed_tests": [
     "native-core-tests exit 0 com skips",
@@ -72,22 +76,36 @@
     "teste sintético ARM64 via QEMU passou em O0/O2 com 128 funções e 12 endereços",
     "teste sintético Switch-base passou com ASan/UBSan x86-64",
     "Hardware Test #002: inicialização, menu digital interativo e carregamento de corrida observados fisicamente; não valida corrida completa",
-    "Phase 11: onze testes públicos e regressões locais de entrada, callback gráfico, logger, lifecycle e ATRAC relatados como aprovados; sem validação física do Preview 3"
+    "Phase 11: onze testes públicos e regressões locais de entrada, callback gráfico, logger, lifecycle e ATRAC relatados como aprovados; sem validação física do Preview 3",
+    "smoke desktop quad AOT offscreen até 1800 vblanks com leitura de packfile e vídeo; saída 0",
+    "comparação ARM64 sintética via QEMU repetida três vezes em O0/O2",
+    "baseline e quad AOT desktop compartilham 210 objetos runtime idênticos; 13209 funções iguais após normalização",
+    "smoke desktop pareado: dois frames idênticos, abertura de packfile/vídeo e saída 0 a 1800 vblanks",
+    "uma função gerada testada no ARM64 QEMU com 100 pares de endereços e memória/interpretação simuladas",
+    "build incremental ARM64 quad AOT, ELF AArch64, NRO0/ASET/NACP, dados do pacote e integridade de 22 arquivos do Preview 2",
+    "Phase 11: 11 testes públicos; regressões host de callback, eixos, logger, GE, áudio e ATRAC ASan/UBSan; dois builds Switch e estrutura validados",
+    "terceiro NRO baseline -O0 preserva objetos gerados do Preview 2; NRO/NACP/ELF e cópia incremental verificados"
   ],
   "failed_tests": [
-    "regressão de A2 falhou no baseline e passou com correção; ver logs privados"
+    "regressão de A2 falhou no baseline e passou com correção; ver logs privados",
+    "unittest discover -s tools incompatível com scripts CLI existentes; suíte correta -s tests passou"
   ],
   "blockers": [
     "Causa inicial da falha da fila deko3d não determinada; Preview 3 não corrige comprovadamente o crash",
     "Resposta analógica no jogo pendente; logging por eixo ampliado",
     "FPS real, piscadas e estabilidade pendentes",
     "Quad AOT experimental chegou à corrida, mas strict-AOT integral não comprovado",
-    "Corrida completa desktop e Switch pendentes"
+    "Corrida completa desktop e Switch pendentes",
+    "causa original do erro da fila gráfica não identificada",
+    "analógico não validado no gameplay",
+    "flicker e desempenho insuficiente no console",
+    "nenhum dos NROs Preview 3 testado fisicamente",
+    "não é strict-AOT; corrida completa não validada"
   ],
   "active_processes": [
     "Estado local não verificado nesta atualização remota."
   ],
-  "next_action": "Executar primeiro NRO principal Preview 3; preservar log.txt, deko-error.txt e eventual relatório Atmosphère antes de reiniciar. Comparar variantes isoladamente e verificar sincronização do checkpoint local e233ab3.",
+  "next_action": "Hardware Test #003: testar variante principal; preservar log.txt, deko-error.txt e relatório Atmosphère antes de comparar variantes.",
   "artifacts": [
     "original/private/phase6-trace/",
     "original/private/phase5-atrac/",
@@ -124,12 +142,22 @@
     "dist/Shrek-Racing-NX-Hardware-Preview-2-Atualizacao/",
     "patches/switch-hardware-preview2.patch",
     "original/private/phase10/",
-    "patches/switch-hardware-preview2.patch",
     "dist/Shrek-Racing-NX-ARM64-O2-Experimental/",
     "patches/vfpu-quad-switchbase-phase10.patch",
     "/var/tmp/shrek-nx-toolchain/bundle/rootfs/tmp/shrek-phase10-generated-aot",
     "original/private/phase10/shrek-racing-nx-quad-aot.nro",
     "/var/tmp/shrek-phase10-qemu/root/usr/bin/qemu-aarch64",
-    "/var/tmp/shrek-phase10-desktop-aot"
+    "/var/tmp/shrek-phase10-desktop-aot",
+    "/var/tmp/shrek-phase10-desktop-baseline",
+    "original/private/phase10/desktop-smoke-baseline/",
+    "original/private/phase10/desktop-smoke-quad-aot/",
+    "original/private/phase10/qemu-synthetic-timings.json",
+    "original/private/phase10/desktop-paired-baseline/",
+    "original/private/phase10/desktop-paired-quad-aot/",
+    "original/private/phase10/desktop-paired-frames.json",
+    "dist/Shrek-Racing-NX-Hardware-Quad-AOT-20261203/",
+    "original/private/hardware-test-002/",
+    "dist/Shrek-Racing-NX-Hardware-Preview-3/",
+    "dist/Shrek-Racing-NX-Hardware-Preview-3-Atualizacao/"
   ]
 }
